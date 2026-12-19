@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harshal Bhambhani | AI Engineer</title>
+    <meta
+      name="description"
+      content="Harshal Bhambhani, AI Engineer. Voice and LLM agents for regulated finance, each project with a live demo and its system design."
+    />
+    <meta name="theme-color" content="#f4f7f8" />
+    <meta property="og:title" content="Harshal Bhambhani | AI Engineer" />
+    <meta property="og:description" content="Voice and LLM agents for regulated finance, with live demos." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved or system theme before first paint (no flash).
+      ;(function () {
+        var t = null
+        try {
+          t = localStorage.getItem('hb-theme')
+        } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', t)
+        if (t === 'dark') {
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', '#0f1418')
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>This site needs JavaScript for its interactive demos. Contact: bhambhaniharshal@gmail.com</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

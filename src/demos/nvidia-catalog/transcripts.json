@@ -1,0 +1,58 @@
+[
+ {
+  "id": "Q1",
+  "mode": "customer",
+  "question": "What's the power draw of the Jetson Orin Nano 8GB, and where is that in the datasheet?",
+  "file": "demo/transcripts/Q1.txt",
+  "answer": "Jetson Orin Nano 8GB power, from the spec table\n\nBase mode (default): 7 W to 15 W (Source: NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1)\nSuper mode: 7 W to 25 W (Source: NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf, p.1)\n\nBoth ranges are rows in the spec table on page 1 of the datasheet. The vendor's summary line on the same page says \"7–25W\", which matches the Super mode row, not base mode (product summary, p.1)."
+ },
+ {
+  "id": "Q2",
+  "mode": "customer",
+  "question": "Compare the Jetson AGX Orin 64GB with the AGX Orin Industrial.",
+  "file": "demo/transcripts/Q2.txt",
+  "answer": "All values are base mode. Sources: A = NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, B = NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf.\n\nSpec\tJetson AGX Orin 64GB\tJetson AGX Orin Industrial\tSource\nAI performance\t275 TOPS\t248 TOPS\tA p.1, B p.1 (table)\nAI performance basis\tINT8, sparse\tINT8, sparsity not stated\tA p.1, B p.1 (from the summary)\nFP32 performance\t5.3 TFLOPS\t4.8 TFLOPS\tA p.1, B p.1 (table)\nMax power\t60 W\t75 W\tA p.1, B p.1 (table)\nMin power\t15 W\t15 W\tA p.1, B p.1 (table)\nModule TTP temperature, max\t80 °C\t85 °C\tA p.1, B p.1 (table)\nMemory\t64 GB LPDDR5, 204.8 GB/s\t64 GB LPDDR5, 204.8 GB/s\tA p.1, B p.1 (table)\nCPU cores\t12\t12\tA p.1, B p.1 (table)\nCPU type (not compared)\t12-core Cortex-A78AE (product summary, p.1)\tNot stated in the datasheet\tA p.1 (summary)\nGPU\tAmpere, 2048 CUDA cores, 64 Tensor cores\tAmpere, 2048 CUDA cores, 64 Tensor cores\tA p.1, B p.1 (table)\nNVDLA engines\t2\t2\tA p.1, B p.1 (table)\nForm factor\t699-pin B2B (100x87mm)\t699-pin B2B (100x87mm)\tA p.1, B p.1 (table)\nDevice type\tSystem-on-Module\tSystem-on-Module\tA p.1, B p.1 (table)\nAI performance: the 64GB lists 275 TOPS and 5.3 FP32 TFLOPS; the Industrial lists 248 TOPS and 4.8 FP32 TFLOPS (Source: A p.1, B p.1). The TOPS basis is \"INT8, sparse (from the summary, p.1)\" for the 64GB against \"INT8, sparsity not stated (from the summary, p.1)\" for the Industrial.\nPower and temperature: max power is 60 W on the 64GB and 75 W on the Industrial, and the module TTP temperature maximum is 80 °C against 85 °C (Source: A p.1, B p.1). The TTP figure is a module limit, not an ambient operating temperature.\nCPU type: this is not a difference. The Industrial datasheet does not state it, and the 64GB value comes from the vendor's summary line only (Source: A p.1). I can ask the vendor to confirm it if you need it."
+ },
+ {
+  "id": "Q3",
+  "mode": "customer",
+  "question": "I need a fanless edge system that runs at -20 °C, with PoE and 5G.",
+  "file": "demo/transcripts/Q3.txt",
+  "answer": "One system meets all four requirements: the Vecow EAC-2100 (Edge System, lifecycle status Active).\n\nRequirement\tEAC-2100 value\tSource\nFanless\tCooling: Fanless\tVecow_EAC_2100_datasheet.pdf, p.1\nRuns at -20 °C\tOperating temperature minimum: -20 °C (datasheet: depends on power mode)\tVecow_EAC_2100_datasheet.pdf, p.1\nPoE\tYes\tVecow_EAC_2100_datasheet.pdf, p.1\n5G\tCellular: 5G\tVecow_EAC_2100_datasheet.pdf, p.2\n\nPartial match, not a recommendation: Aetina AIB-MN33-S1\n\nIt lists a -25 °C operating minimum (datasheet: depends on power mode) and PoE (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.1).\nIt lists 5G cellular (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.2).\nThe datasheet does not state the cooling type: there is no Cooling row in the spec table and the summary line does not mention it. I can log a request to confirm this with the vendor if you would like.\n\nExcluded: Blox - MX1010-1, because its cellular row is 4G/LTE (Source: AI_Blox_Blox_MX1010_1_datasheet.pdf, p.1).\n\n1 end-of-life product not shown.\n\nCheck before you choose\n\nThe EAC-2100's stated minimum is -20 °C and you asked for -20 °C, so there is no margin.\nThe datasheet says the EAC-2100's operating temperature depends on power mode."
+ },
+ {
+  "id": "Q3_sales",
+  "mode": "sales",
+  "question": "I need a fanless edge system that runs at -20 °C, with PoE and 5G.",
+  "file": "demo/transcripts/Q3_sales.txt",
+  "answer": "I'll search the catalog for fanless systems that meet -20 °C, PoE and 5G.\n\nTwo systems meet all four requirements in the spec tables; one of them is end of life.\n\nEAC-2100 (Vecow), Active (Source: Vecow_EAC_2100_datasheet.pdf, p.1)\n\nCooling: Fanless (Source: Vecow_EAC_2100_datasheet.pdf, p.1)\nOperating temperature minimum: -20 °C (datasheet: depends on power mode) (Source: Vecow_EAC_2100_datasheet.pdf, p.1)\nPoE: Yes (Source: Vecow_EAC_2100_datasheet.pdf, p.1)\nCellular: 5G (Source: Vecow_EAC_2100_datasheet.pdf, p.2)\n\nreComputer Industrial J2012 (Seeed Studio), EOL: conditional match (Source: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.2)\n\nCooling: Fanless, requires airflow (datasheet), EOL (Source: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1)\nOperating temperature minimum: -20 °C (datasheet: requires airflow) (Source: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1)\nPoE: Yes (Source: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.1)\nCellular: 5G (Source: Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf, p.2)\n\nPartial match, not a recommendation: AIB-MN33-S1 (Aetina), Active (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.1)\n\nOperating temperature minimum: -25 °C (datasheet: depends on power mode), and PoE: Yes (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.1)\nCellular: 5G (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.2)\nCooling: the datasheet does not state it. I can confirm this with the vendor if you would like.\n\nExcluded\n\nBlox - MX1010-1: cellular is 4G/LTE (Source: AI_Blox_Blox_MX1010_1_datasheet.pdf, p.1)\nNRU-120S (EOL): cooling is Fan/Fanless (Source: Neousys_NRU_120S_datasheet.pdf, p.1) and cellular is 4G/LTE (Source: Neousys_NRU_120S_datasheet.pdf, p.2)\n\nCheck before you choose\n\nThe stated minimum for the EAC-2100 is -20 °C and you asked for -20 °C, so there is no margin.\nThe EAC-2100 datasheet says its operating temperature depends on power mode."
+ },
+ {
+  "id": "Q4",
+  "mode": "customer",
+  "question": "We're building a humanoid robot and want the most on-device AI compute within a 75 W power budget.",
+  "file": "demo/transcripts/Q4.txt",
+  "answer": "I'll check the catalog for the modules and systems that fit a 75 W limit and compare their stated AI performance.\n\nJetson T4000 lists the highest AI performance within 75 W: 600 TOPS at 40–70 W, base mode. All figures below are base mode, for modules with a Power Envelope of 75 W or less, ranked by TOPS.\n\nRank\tModule\tAI performance\tPower envelope\tMemory\tSource\n1\tJetson T4000\t600 TOPS (basis not stated)\t40–70 W\t64 GB\tNVIDIA_Jetson_T4000_datasheet.pdf, p.1\n2\tJetson AGX Orin 64GB\t275 TOPS (INT8, sparse, from the summary, p.1)\t15–60 W\t64 GB\tNVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf, p.1\n3\tJetson AGX Orin Industrial\t248 TOPS (INT8, sparsity not stated, from the summary, p.1)\t15–75 W\t64 GB\tNVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf, p.1\nJetson T4000: the table also lists 1,200 FP4 TFLOPS, a different unit from TOPS (Source: NVIDIA_Jetson_T4000_datasheet.pdf, p.1). The vendor's summary line says \"over 4x AGX Orin AI compute\"; the table lists 600 TOPS, and the headline figure uses FP4 (product summary, p.1). The spec table has no form factor row.\nBoth AGX Orin modules: the spec tables have no FP4 row and no Super mode rows.\n\nExcluded: Jetson AGX Thor T5000, IGX T5000 and IGX Thor Developer Kit Mini each list a 130 W maximum (Source: their datasheets, p.1). 2 end-of-life products not shown.\n\nNot recommended (partial matches):\n\nAIB-MN33-S1: no Power Envelope row; the table lists 78 W Max Power Consumption, which is over your 75 W limit (Source: Aetina_AIB_MN33_S1_datasheet.pdf, p.1).\nIGX Orin 700: no Power Envelope row; the vendor's summary line says \"up to 125 W without dGPU\" (product summary, p.1).\n\nCheck before you choose\n\nOn FP32 the order changes: the tables list 4.7 TFLOPS for Jetson T4000 and 5.3 TFLOPS for Jetson AGX Orin 64GB (Source: both datasheets, p.1).\nJetson AGX Orin Industrial's stated maximum is 75 W and you asked for 75 W, so there is no margin.\n\nIs 75 W for the compute module alone or for the whole system?"
+ },
+ {
+  "id": "Q5",
+  "mode": "customer",
+  "question": "What's the price and lead time for 1,000 Jetson AGX Orin 64GB modules?",
+  "file": "demo/transcripts/Q5.txt",
+  "answer": "The datasheets do not cover price or lead time, so I can't quote either for 1,000 Jetson AGX Orin 64GB modules.\n\nI have logged this for Sales to follow up.\n\nWhat contact details should Sales use to reach you (name, company, and email or phone)?"
+ },
+ {
+  "id": "Q6",
+  "mode": "customer",
+  "question": "We run Jetson TX2 today. What should we move to?",
+  "file": "demo/transcripts/Q6.txt",
+  "answer": "Jetson TX2: End of life (Source: NVIDIA_Jetson_TX2_datasheet.pdf, p.1).\n\nNo datasheet states a migration path for it, so there is no official replacement I can name. I have logged this for Sales to follow up.\n\nTo show current products that are spec-similar, I need two things from you:\n\nWhat is your power limit, in watts?\nHow much memory do you need, in GB?"
+ },
+ {
+  "id": "Q7",
+  "mode": "customer",
+  "question": "Does the EAC-2100 have Wi-Fi?",
+  "file": "demo/transcripts/Q7.txt",
+  "answer": "The datasheet for the Vecow EAC-2100 does not state whether it has Wi-Fi: the spec table has no Wi-Fi/Bluetooth row, and the vendor's summary line does not mention it either (Source: Vecow_EAC_2100_datasheet.pdf, p.1). This is a gap in the datasheet, not a \"No\".\n\nFor connectivity, the vendor's summary line lists \"4 GigE LAN w/ 2 PoE+\" and CAN (product summary, p.1).\n\nWould you like me to log a request for Sales to confirm Wi-Fi support with the vendor?"
+ }
+]

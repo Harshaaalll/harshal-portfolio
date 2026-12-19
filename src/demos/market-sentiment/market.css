@@ -1,0 +1,61 @@
+.ms { --ms-pos: #0b7262; --ms-neg: #b0405c; --ms-neu: #9a6418; }
+[data-theme='dark'] .ms { --ms-pos: #5fc7b2; --ms-neg: #ee8aa2; --ms-neu: #e3b064; }
+.ms-add { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.5rem; margin-bottom: 0.5rem; }
+.ms-tsel { width: auto; }
+@media (max-width: 480px) { .ms-add { grid-template-columns: minmax(0, 1fr) auto; } .ms-add .dk-input:first-of-type { grid-column: 1 / -1; } }
+.ms-live { margin: 0 0 0.6rem; }
+.ms-feed { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; max-height: 34rem; overflow-y: auto; padding-right: 0.25rem; }
+.ms-item { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'meta score' 'hl score' 'bar bar'; gap: 0.15rem 0.75rem; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); padding: 0.5rem 0.7rem; cursor: pointer; transition: border-color 0.2s, transform 0.2s var(--ease, ease); }
+.ms-item:hover { border-color: var(--accent); transform: translateX(2px); }
+.ms-item.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.ms-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ms-meta { grid-area: meta; color: var(--muted); font-size: 0.72rem; }
+.ms-hl { grid-area: hl; font-size: 0.88rem; line-height: 1.4; }
+.ms-item .ms-score { grid-area: score; align-self: center; }
+.ms-item .ms-sbar { grid-area: bar; }
+.ms-score { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; }
+.ms-score.is-positive { color: var(--ms-pos); }
+.ms-score.is-negative { color: var(--ms-neg); }
+.ms-score.is-neutral { color: var(--muted); }
+.ms-sbar { position: relative; display: block; height: 4px; border-radius: 999px; background: var(--border); margin-top: 0.3rem; }
+.ms-sbar::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: var(--muted); }
+.ms-sbar span { position: absolute; top: 0; bottom: 0; border-radius: 999px; transition: width 0.5s var(--ease, ease), left 0.5s var(--ease, ease); }
+.ms-sbar .is-pos { background: var(--ms-pos); }
+.ms-sbar .is-neg { background: var(--ms-neg); }
+.ms-aggrow { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+@media (max-width: 420px) { .ms-aggrow { grid-template-columns: minmax(0, 1fr); } }
+.ms-gauge { margin: 0; text-align: center; }
+.ms-gauge svg { width: 100%; max-width: 240px; }
+.ms-gauge figcaption { margin-top: 0.2rem; }
+.ms-arc { fill: none; stroke-width: 14; stroke-linecap: round; }
+.ms-neg { stroke: var(--ms-neg); }
+.ms-neu { stroke: var(--ms-neu); }
+.ms-pos { stroke: var(--ms-pos); }
+.ms-needle { transform-box: view-box; transform-origin: 100px 100px; transition: transform 0.9s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.ms-needle line { stroke: var(--text); stroke-width: 3; stroke-linecap: round; }
+.ms-hub { fill: var(--text); }
+.ms-axis { fill: var(--muted); font-size: 10px; font-family: var(--font-mono); }
+.ms-n { font-size: 8.5px; }
+.ms-counts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; font-size: 0.85rem; }
+.ms-trend { width: 100%; height: auto; margin-top: 0.75rem; }
+.ms-grid { stroke: var(--border); stroke-dasharray: 3 4; }
+.ms-zero { stroke: var(--muted); stroke-width: 1; }
+.ms-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ms-draw 0.9s var(--ease, ease) forwards; }
+@keyframes ms-draw { to { stroke-dashoffset: 0; } }
+.ms-pt { stroke: var(--surface); stroke-width: 2; transition: cy 0.5s var(--ease, ease); }
+.ms-pt.is-pos { fill: var(--ms-pos); }
+.ms-pt.is-neg { fill: var(--ms-neg); }
+.ms-pt.is-neu { fill: var(--ms-neu); }
+.ms-tickers { margin-top: 0.75rem; }
+.ms-tickers .ms-score { font-size: 0.72rem; }
+.ms-tokens { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; line-height: 1.9; }
+.ms-tok { padding: 0 0.3rem; border-radius: 4px; font-size: 0.95rem; }
+.ms-tok sub { font-size: 0.65rem; margin-left: 0.15rem; vertical-align: baseline; }
+.ms-tok.is-pos { background: color-mix(in srgb, var(--ms-pos) 22%, transparent); }
+.ms-tok.is-neg { background: color-mix(in srgb, var(--ms-neg) 22%, transparent); }
+.ms-summary p { margin: 0.35rem 0 0; font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ms-needle, .ms-sbar span, .ms-pt, .ms-item { transition: none; }
+  .ms-line { animation: none; stroke-dashoffset: 0; }
+  .ms-item:hover { transform: none; }
+}

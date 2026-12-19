@@ -1,0 +1,62 @@
+/* Shared look for the 2025 demos. Identical copies live in each 2025 demo folder, so loading
+   more than one is harmless. Demo-specific rules use their own prefix in their own CSS file. */
+.d25 { --d25-ok: var(--accent); --d25-warn: #c9862b; --d25-bad: #c2546f; display: grid; gap: 1rem; }
+.d25 *, .d25 *::before, .d25 *::after { box-sizing: border-box; }
+.d25-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.d25-grid.d25-wide-left { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+@media (max-width: 860px) { .d25-grid, .d25-grid.d25-wide-left { grid-template-columns: minmax(0, 1fr); } }
+.d25-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .06); min-width: 0;
+}
+.d25-h { margin: 0 0 .6rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.d25-title { margin: 0 0 .4rem; font-size: 1.05rem; }
+.d25-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.d25-note { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: .4rem 0 0; }
+.d25-chip {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: .8rem; line-height: 1.4;
+}
+.d25-chip[data-tone='ok'] { border-color: var(--d25-ok); background: var(--accent-soft); }
+.d25-chip[data-tone='warn'] { border-color: var(--d25-warn); background: color-mix(in srgb, var(--d25-warn) 14%, var(--surface)); }
+.d25-chip[data-tone='bad'] { border-color: var(--d25-bad); background: color-mix(in srgb, var(--d25-bad) 14%, var(--surface)); }
+.d25-dot { width: .55rem; height: .55rem; border-radius: 50%; background: var(--muted); flex: none; }
+[data-tone='ok'] > .d25-dot { background: var(--d25-ok); }
+[data-tone='warn'] > .d25-dot { background: var(--d25-warn); }
+[data-tone='bad'] > .d25-dot { background: var(--d25-bad); }
+.d25-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; padding: 2px; background: var(--bg); flex-wrap: wrap; }
+.d25-seg button {
+  border: 0; background: transparent; color: var(--text); padding: .35rem .8rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem;
+}
+.d25-seg button[aria-pressed='true'] { background: var(--accent); color: var(--surface); }
+.d25-seg button:focus-visible, .d25 button:focus-visible, .d25 input:focus-visible, .d25 textarea:focus-visible, .d25 select:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.d25-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.d25-table th, .d25-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.d25-table th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.d25-table td.num, .d25-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.d25-scroll { overflow-x: auto; max-width: 100%; }
+.d25-bar { height: .55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+.d25-bar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; transition: width .5s ease; }
+.d25-mono { font-family: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; font-size: .82rem; }
+.d25-textarea, .d25-input, .d25-select {
+  width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .7rem;
+}
+.d25-textarea { min-height: 10rem; resize: vertical; font-size: .88rem; line-height: 1.5; }
+.d25-field { display: grid; gap: .3rem; font-size: .85rem; color: var(--muted); }
+.d25-field > span { font-weight: 600; }
+.d25-range { width: 100%; accent-color: var(--accent); }
+.d25-empty { display: grid; place-items: center; text-align: center; min-height: 10rem; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; padding: 1rem; }
+.d25-steps { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0; }
+.d25-steps li { font-size: .8rem; padding: .25rem .6rem; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+.d25-steps li.is-done { color: var(--text); border-color: var(--accent); }
+.d25-steps li.is-active { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.d25-fade { animation: d25-in .4s ease both; }
+@keyframes d25-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.d25-pulse { animation: d25-pulse 1.4s ease-in-out infinite; }
+@keyframes d25-pulse { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) {
+  .d25-fade, .d25-pulse { animation: none; }
+  .d25-bar > span { transition: none; }
+}

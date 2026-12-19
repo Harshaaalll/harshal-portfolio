@@ -1,0 +1,67 @@
+/* Design tokens (SPEC §3). Every other style reads from these. */
+:root,
+[data-theme='light'] {
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --surface-2: #eef3f4;
+  --text: #0f1f24;
+  --muted: #4b5d63;
+  --border: #dbe4e7;
+  --accent: #0e6b5c;
+  --accent-soft: #e3f1ed;
+  --accent-contrast: #ffffff;
+  --term-bg: #0f1f24;
+  --term-text: #d9ece6;
+  --term-muted: #8fb3a9;
+  --skills-bg: #0b3d34;
+  --skills-text: #e8f5f0;
+  --skills-muted: #a9cfc4;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 14px 32px rgb(0 0 0 / 0.1);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1418;
+  --surface: #161d22;
+  --surface-2: #1b242a;
+  --text: #e8eef0;
+  --muted: #9fb0b6;
+  --border: #26323a;
+  --accent: #7fd1bd;
+  --accent-soft: #16302b;
+  --accent-contrast: #0f1418;
+  --term-bg: #0a0e11;
+  --term-text: #d9ece6;
+  --term-muted: #8fb3a9;
+  --skills-bg: #0d2e28;
+  --skills-text: #e8f5f0;
+  --skills-muted: #a9cfc4;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 32px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+:root {
+  /* Project accent stripes */
+  --pa-teal: #0e8a76;
+  --pa-violet: #6d5bd0;
+  --pa-amber: #c9862b;
+  --pa-blue: #2f6fbf;
+  --pa-rose: #c2546f;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --pill: 999px;
+
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+  --fs-h1: clamp(2.4rem, 5vw, 4rem);
+  --fs-h2: 2.2rem;
+  --fs-eyebrow: 0.72rem;
+
+  --maxw: 1160px;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

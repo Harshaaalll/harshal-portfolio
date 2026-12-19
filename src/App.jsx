@@ -1,0 +1,26 @@
+import { lazy, Suspense } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import ScrollManager from './components/ScrollManager.jsx'
+import { Loading } from './components/DemoStatus.jsx'
+import Home from './pages/Home.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+const DemoPage = lazy(() => import('./pages/DemoPage.jsx'))
+const SystemDesignPage = lazy(() => import('./pages/SystemDesignPage.jsx'))
+
+export default function App() {
+  return (
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <ScrollManager />
+      <Suspense fallback={<div className="container page-loading"><Loading label="Loading…" /></div>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/projects/:slug" element={<DemoPage />} />
+          <Route path="/projects/:slug/system-design" element={<SystemDesignPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
+    </>
+  )
+}

@@ -1,0 +1,29 @@
+.afm-banner { margin: 0; font-size: .88rem; color: var(--muted); border-left: 3px solid #2f6fbf; padding-left: .7rem; }
+.afm-form { display: grid; gap: .8rem; }
+.afm-train { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.afm-train-stats { margin-top: .6rem; }
+.afm-loss { width: 220px; max-width: 100%; height: 56px; display: block; margin-top: .3rem; }
+.afm-loss polyline { fill: none; stroke: var(--accent); stroke-width: 2; }
+.afm-price { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 750; letter-spacing: -.03em; margin: 0; color: var(--text); }
+.afm-base { margin: 0 0 .5rem; font-size: .9rem; }
+.afm-contrib ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.afm-contrib li { display: grid; grid-template-columns: minmax(7rem, 11rem) 1fr 3.4rem; gap: .6rem; align-items: center; font-size: .86rem; }
+.afm-label { overflow-wrap: anywhere; }
+.afm-track { position: relative; height: .8rem; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+.afm-track::after { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: .6; }
+.afm-fill { position: absolute; top: 0; bottom: 0; transition: width .5s ease; animation: afm-grow .6s ease both; }
+.afm-fill.up { background: #c2546f; border-radius: 0 999px 999px 0; }
+.afm-fill.down { background: var(--accent); border-radius: 999px 0 0 999px; }
+@keyframes afm-grow { from { width: 0; } }
+.afm-pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.afm-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .6rem; }
+.afm-compare > div { display: grid; gap: .15rem; border: 1px solid var(--border); border-radius: 10px; padding: .6rem; background: var(--bg); }
+.afm-compare span { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.afm-compare strong { font-size: 1.3rem; }
+.afm-compare small { color: var(--muted); font-size: .78rem; }
+@media (max-width: 520px) {
+  .afm-contrib li { grid-template-columns: 1fr 3.4rem; }
+  .afm-track { grid-column: 1 / -1; grid-row: 2; }
+  .afm-compare { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .afm-fill { transition: none; animation: none; } }

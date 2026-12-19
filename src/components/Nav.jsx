@@ -1,0 +1,28 @@
+import { Link } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle.jsx'
+import { links } from '../lib/links.js'
+
+export default function Nav() {
+  return (
+    <header className="nav">
+      <div className="container nav-inner">
+        <Link to="/" className="wordmark" aria-label="Harshal, home">
+          Harshal<span aria-hidden="true">.</span>
+        </Link>
+        <nav aria-label="Main">
+          <ul className="nav-links">
+            <li><Link to="/#projects">Projects</Link></li>
+            <li><Link to="/#skills">Skills</Link></li>
+            <li><Link to="/#about">About</Link></li>
+            <li>
+              <a href={links.resume} target="_blank" rel="noopener noreferrer">
+                Résumé <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </header>
+  )
+}

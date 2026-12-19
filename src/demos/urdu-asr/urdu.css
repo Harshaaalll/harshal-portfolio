@@ -1,0 +1,45 @@
+.ua-ur { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, serif; font-size: 1.15rem; line-height: 2.1; }
+.ua-clips { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.ua-clip { display: grid; gap: 0.2rem; width: 100%; text-align: left; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); padding: 0.6rem 0.75rem; cursor: pointer; transition: border-color 0.2s, background 0.2s; }
+.ua-clip:hover { border-color: var(--accent); }
+.ua-clip.is-on { border-color: var(--accent); background: var(--accent-soft); }
+.ua-clip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ua-wave { width: 100%; height: 28px; margin-bottom: 0.2rem; }
+.ua-wave rect { fill: var(--muted); opacity: 0.45; transform-origin: center; transform-box: fill-box; }
+.ua-wave.is-active rect { fill: var(--pa-violet); opacity: 0.9; animation: ua-pulse 1.2s ease-in-out infinite alternate; }
+[data-theme='dark'] .ua-wave.is-active rect { fill: #b3a8f0; }
+@keyframes ua-pulse { from { transform: scaleY(0.55); } to { transform: scaleY(1); } }
+.ua-switch { display: flex; gap: 0.6rem; align-items: center; cursor: pointer; position: relative; font-size: 0.88rem; }
+.ua-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ua-knob { flex: none; width: 2.1rem; height: 1.2rem; border-radius: 999px; background: var(--border); position: relative; transition: background 0.2s; }
+.ua-knob::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.2rem - 4px); height: calc(1.2rem - 4px); border-radius: 50%; background: var(--surface); box-shadow: 0 1px 2px rgb(0 0 0 / 0.25); transition: transform 0.2s var(--ease, ease); }
+.ua-switch input:checked + .ua-knob { background: var(--accent); }
+.ua-switch input:checked + .ua-knob::after { transform: translateX(0.9rem); }
+.ua-switch input:focus-visible + .ua-knob { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ua-steps { list-style: none; margin: 0; padding: 0 0 0 1rem; border-left: 2px solid var(--border); display: grid; gap: 0.9rem; }
+.ua-step { position: relative; opacity: 0; transform: translateY(8px); transition: opacity 0.4s var(--ease, ease), transform 0.4s var(--ease, ease); }
+.ua-step.is-in { opacity: 1; transform: none; }
+.ua-step::before { content: ''; position: absolute; left: calc(-1rem - 7px); top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.ua-step.is-off { opacity: 0.55; }
+.ua-step.is-off::before { border-color: var(--border); }
+.ua-step-h { display: flex; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; align-items: center; font-weight: 650; font-size: 0.88rem; margin-bottom: 0.3rem; }
+.ua-changes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
+.ua-changes li { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.ua-pair { font-size: 1rem; line-height: 1.8; }
+.ua-pair del { color: var(--muted); }
+.ua-pair ins { text-decoration: none; font-weight: 650; color: var(--accent); }
+.ua-out, .ua-diff { margin: 0.2rem 0; padding: 0.3rem 0.6rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm, 8px); }
+.ua-tok { display: inline-block; padding: 0 0.25rem; margin: 0 0.1rem; border-radius: 4px; }
+.ua-tok small { font-size: 0.7em; color: var(--muted); }
+.ua-sub { background: color-mix(in srgb, var(--pa-amber) 28%, transparent); }
+.ua-del { text-decoration: line-through; background: color-mix(in srgb, var(--pa-rose) 22%, transparent); }
+.ua-ins { background: color-mix(in srgb, var(--pa-blue) 22%, transparent); }
+.ua-legend { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0.3rem 0 0.75rem; }
+.ua-wer { display: grid; gap: 0.7rem; }
+.ua-wer-h { justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.25rem; }
+.ua-wer > div:first-child .dk-bar > span { background: var(--pa-rose); }
+@media (prefers-reduced-motion: reduce) {
+  .ua-wave.is-active rect { animation: none; }
+  .ua-step { transition: none; }
+  .ua-knob, .ua-knob::after { transition: none; }
+}

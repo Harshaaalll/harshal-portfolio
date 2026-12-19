@@ -1,0 +1,1845 @@
+{
+"source": "catalog/nvidia_marketplace_catalog.xlsx (Products, Sources, Facts, QA_Flags sheets), github.com/Harshaaalll/nvidia-marketplace-catalog-demo",
+"products": [
+{
+"id": "aib-mn33-s1",
+"name": "AIB-MN33-S1",
+"file": "Aetina_AIB_MN33_S1_datasheet.pdf",
+"v": {
+"product_type": "Edge System",
+"manufacturer": "Aetina",
+"module_family": "Jetson Orin NX",
+"compute_module": "Jetson Orin NX 8GB",
+"lifecycle_status": "Active",
+"ai_perf_tops": 70,
+"ai_perf_super_tops": 117,
+"max_power_consumption_w": 78,
+"memory_gb": 8,
+"op_temp_min_c": -25,
+"op_temp_max_c": 80,
+"op_temp_condition": "Depends on power mode",
+"cellular": "5G",
+"wifi_bluetooth": "Yes",
+"poe": "Yes",
+"poe_budget_w": 30,
+"ethernet_ports": 3
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+"manufacturer": {
+"p": 1,
+"t": "table"
+},
+"module_family": {
+"p": 2,
+"t": "table"
+},
+"compute_module": {
+"p": 2,
+"t": "table"
+},
+"lifecycle_status": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 2,
+"t": "table"
+},
+"ai_perf_super_tops": {
+"p": 2,
+"t": "table"
+},
+"max_power_consumption_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_condition": {
+"p": 1,
+"t": "table"
+},
+"cellular": {
+"p": 2,
+"t": "table"
+},
+"wifi_bluetooth": {
+"p": 2,
+"t": "table"
+},
+"poe": {
+"p": 1,
+"t": "table"
+},
+"poe_budget_w": {
+"p": 1,
+"t": "table"
+},
+"ethernet_ports": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Aetina Mini Series palm-sized carrier board + Jetson Orin NX 8GB (Super Mode) platform, 117 TOPS, 1x GbE + 2x GbE PoE PSE (802.3af, 30W total), 2x 4-lane MIPI CSI-2, HDMI 2.0, 3x USB Type-A + OTG Type-C, CAN FD, RS-232/422/485, 7x GPIO, M.2 B/E/M-key with 128GB NVMe, 12-24 VDC, -25 to +80 °C."
+},
+{
+"id": "blox-mx1010-1",
+"name": "Blox - MX1010-1",
+"file": "AI_Blox_Blox_MX1010_1_datasheet.pdf",
+"v": {
+"product_type": "Edge System",
+"manufacturer": "AI Blox",
+"module_family": "Jetson Nano",
+"cooling": "Fanless",
+"op_temp_min_c": -25,
+"op_temp_max_c": 60,
+"cellular": "4G/LTE",
+"wifi_bluetooth": "Yes",
+"poe": "Yes",
+"ethernet_ports": 1,
+"ip_rating": "IP67"
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+"manufacturer": {
+"p": 1,
+"t": "table"
+},
+"module_family": {
+"p": 2,
+"t": "table"
+},
+"cooling": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+},
+"cellular": {
+"p": 1,
+"t": "table"
+},
+"wifi_bluetooth": {
+"p": 1,
+"t": "table"
+},
+"poe": {
+"p": 1,
+"t": "table"
+},
+"ethernet_ports": {
+"p": 1,
+"t": "table"
+},
+"ip_rating": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "AI Blox BLOX edge AI system; supported Jetson families: Jetson Nano; cooling: Fanless."
+},
+{
+"id": "eac-2100",
+"name": "EAC-2100",
+"file": "Vecow_EAC_2100_datasheet.pdf",
+"v": {
+"product_type": "Edge System",
+"manufacturer": "Vecow",
+"module_family": "Jetson Xavier NX",
+"lifecycle_status": "Active",
+"ai_perf_tops": 21,
+"memory_gb": 8,
+"cooling": "Fanless",
+"op_temp_min_c": -20,
+"op_temp_max_c": 65,
+"op_temp_condition": "Depends on power mode",
+"cellular": "5G",
+"poe": "Yes",
+"ethernet_ports": 4
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+"manufacturer": {
+"p": 1,
+"t": "table"
+},
+"module_family": {
+"p": 2,
+"t": "table"
+},
+"lifecycle_status": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 2,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+},
+"cooling": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_condition": {
+"p": 1,
+"t": "table"
+},
+"cellular": {
+"p": 2,
+"t": "table"
+},
+"poe": {
+"p": 1,
+"t": "table"
+},
+"ethernet_ports": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Vecow EAC-2100 fanless edge AI system on Jetson Xavier NX (21 TOPS); 4 GMSL2 Fakra-Z, 4 GigE LAN w/ 2 PoE+, CAN, 9-50V."
+},
+{
+"id": "igx-orin-700",
+"name": "IGX Orin 700",
+"file": "NVIDIA_IGX_Orin_700_datasheet.pdf",
+"v": {
+"product_type": "Board Kit",
+"manufacturer": "NVIDIA",
+"module_family": "IGX Orin",
+"ai_perf_tops": 1705,
+"memory_gb": 64
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "IGX Orin MicroATX board kit with dGPU support, functional safety, integrated dual 100Gb/s ConnectX-7 and BMC; up to 1705 TOPS, 64GB LPDDR5 with ECC, up to 125 W without dGPU, 10-year lifecycle (until 2033)."
+},
+{
+"id": "igx-t5000",
+"name": "IGX T5000",
+"file": "NVIDIA_IGX_T5000_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "IGX Thor",
+"power_min_w": 40,
+"power_max_w": 130,
+"memory_gb": 128
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "IGX Thor system-on-module (P/N 900-23834-0080-000) for custom carrier boards with optional functional safety; a separate SKU from Jetson T5000 (P/N 900-13834-0080-001) but form-factor and pin-compatible with it. 2070 FP4 TFLOPS (sparse), 2560-core Blackwell GPU, 14-core Neoverse-V3AE, 128GB LPDDR5X, 4x 25GbE, 699-pin B2B, 40-130 W; no dGPU support (use IGX T7000)."
+},
+{
+"id": "igx-thor-developer-kit-mini",
+"name": "IGX Thor Developer Kit Mini",
+"file": "NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf",
+"v": {
+"product_type": "Developer Kit",
+"manufacturer": "NVIDIA",
+"module_family": "IGX Thor",
+"power_min_w": 40,
+"power_max_w": 130,
+"memory_gb": 128
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Compact IGX Thor development kit for robotic safety built on the IGX T5000 module; 2070 FP4 TFLOPS (sparse), 128GB LPDDR5X, QSFP28 4x25GbE, 5GbE RJ45, Wi-Fi 6E, safety MCU, 40-130 W. Size 243.19 x 112.40 x 56.88 mm (height includes feet, carrier board, module and thermal solution)."
+},
+{
+"id": "jetson-agx-orin-32gb",
+"name": "Jetson AGX Orin 32GB",
+"file": "NVIDIA_Jetson_AGX_Orin_32GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson AGX Orin",
+"ai_perf_tops": 200,
+"ai_perf_super_tops": 241,
+"ai_perf_basis": "INT8 TOPS (sparse, Base)",
+"ai_perf_basis_summary": "INT8 TOPS (sparse)",
+"power_min_w": 15,
+"power_max_w": 40,
+"power_super_min_w": 15,
+"power_super_max_w": 60,
+"memory_gb": 32
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Ampere SoM; up to 200 INT8 TOPS (sparse), 1792 CUDA + 56 Tensor cores, 8-core Cortex-A78AE, 32GB LPDDR5, 15–40W."
+},
+{
+"id": "jetson-agx-orin-64gb",
+"name": "Jetson AGX Orin 64GB",
+"file": "NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson AGX Orin",
+"ai_perf_tops": 275,
+"ai_perf_basis_summary": "INT8 TOPS (sparse)",
+"power_min_w": 15,
+"power_max_w": 60,
+"memory_gb": 64
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Flagship Ampere SoM; up to 275 INT8 TOPS (sparse), 2048 CUDA + 64 Tensor cores, 12-core Cortex-A78AE, 64GB LPDDR5 (204.8 GB/s), dual NVDLA, 15–60W."
+},
+{
+"id": "jetson-agx-orin-industrial",
+"name": "Jetson AGX Orin Industrial",
+"file": "NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson AGX Orin",
+"ai_perf_tops": 248,
+"ai_perf_basis_summary": "INT8 TOPS",
+"power_min_w": 15,
+"power_max_w": 75,
+"memory_gb": 64
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Industrial-grade Ampere SoM; up to 248 INT8 TOPS, 2048 CUDA + 64 Tensor cores, 64GB LPDDR5, extended temp, 15–75W; pin-compatible with AGX Orin."
+},
+{
+"id": "jetson-agx-thor-t5000",
+"name": "Jetson AGX Thor T5000",
+"file": "NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Thor",
+"ai_perf_tops": 1035,
+"power_min_w": 40,
+"power_max_w": 130,
+"memory_gb": 128
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Flagship Blackwell-generation SoM for physical AI/humanoid robotics; up to 2070 FP4 TFLOPS, 128GB LPDDR5X (273 GB/s), PCIe Gen5, 25GbE, dual NVDEC/NVENC, MIG-capable."
+},
+{
+"id": "jetson-agx-xavier-32gb",
+"name": "Jetson AGX Xavier 32GB",
+"file": "NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson AGX Xavier",
+"ai_perf_tops": 32,
+"ai_perf_basis_summary": "INT8 TOPS",
+"power_min_w": 10,
+"power_max_w": 30,
+"memory_gb": 32
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Volta SoM; up to 32 INT8 TOPS, 512 CUDA + 64 Tensor cores, 8-core Carmel, 32GB LPDDR4x, 10–30W."
+},
+{
+"id": "jetson-nano",
+"name": "Jetson Nano",
+"file": "NVIDIA_Jetson_Nano_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Nano",
+"power_min_w": 5,
+"power_max_w": 10,
+"memory_gb": 4
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Entry Maxwell SoM; 472 GFLOPS FP16, 128 CUDA cores, 4-core Cortex-A57, 4GB LPDDR4 (25.6 GB/s), 5–10W; for entry edge AI/IoT."
+},
+{
+"id": "jetson-orin-nano-8gb",
+"name": "Jetson Orin Nano 8GB",
+"file": "NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Orin Nano",
+"ai_perf_tops": 40,
+"ai_perf_super_tops": 67,
+"ai_perf_super_basis_summary": "INT8 TOPS",
+"power_min_w": 7,
+"power_max_w": 15,
+"power_super_min_w": 7,
+"power_super_max_w": 25,
+"memory_gb": 8
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Entry Ampere SoM; up to 67 INT8 TOPS (Super mode), 1024 CUDA + 32 Tensor cores, 6-core Cortex-A78AE, 8GB LPDDR5 (102 GB/s), 7–25W."
+},
+{
+"id": "jetson-orin-nano-super-developer-kit",
+"name": "Jetson Orin Nano Super Developer Kit",
+"file": "NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf",
+"v": {
+"product_type": "Developer Kit",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Orin Nano",
+"ai_perf_tops": 40,
+"ai_perf_super_tops": 67,
+"power_min_w": 7,
+"power_max_w": 15,
+"power_super_min_w": 7,
+"power_super_max_w": 25,
+"memory_gb": 8,
+"op_temp_min_c": 0,
+"op_temp_max_c": 35
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_tops": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Compact dev kit (67 TOPS Super mode), $249; reference carrier compatible with all Orin NX/Orin Nano modules."
+},
+{
+"id": "jetson-orin-nx-16gb",
+"name": "Jetson Orin NX 16GB",
+"file": "NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Orin NX",
+"ai_perf_tops": 100,
+"ai_perf_super_tops": 157,
+"ai_perf_super_basis_summary": "INT8 TOPS",
+"power_min_w": 10,
+"power_max_w": 25,
+"power_super_min_w": 10,
+"power_super_max_w": 40,
+"memory_gb": 16
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_super_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_super_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Compact Ampere SoM; up to 157 INT8 TOPS (Super mode), 1024 CUDA + 32 Tensor cores, 8-core Cortex-A78AE, 16GB LPDDR5, 10–40W."
+},
+{
+"id": "jetson-t4000",
+"name": "Jetson T4000",
+"file": "NVIDIA_Jetson_T4000_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Thor",
+"ai_perf_tops": 600,
+"power_min_w": 40,
+"power_max_w": 70,
+"memory_gb": 64
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Mid-tier Blackwell Thor SoM; up to 1200 FP4 TFLOPS, 64GB memory, 40–70W — over 4x AGX Orin AI compute with high energy efficiency."
+},
+{
+"id": "jetson-tx2",
+"name": "Jetson TX2",
+"file": "NVIDIA_Jetson_TX2_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson TX2",
+"lifecycle_status": "EOL",
+"power_min_w": 7.5,
+"power_max_w": 15,
+"memory_gb": 8
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"lifecycle_status": {
+"p": 1,
+"t": "table"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Pascal SoM; 1.33 TFLOPS FP16, 256 CUDA cores, dual-Denver + 4-core Cortex-A57, 8GB LPDDR4, 7.5–15W."
+},
+{
+"id": "jetson-xavier-nx-16gb",
+"name": "Jetson Xavier NX 16GB",
+"file": "NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf",
+"v": {
+"product_type": "System-on-Module",
+"manufacturer": "NVIDIA",
+"module_family": "Jetson Xavier NX",
+"ai_perf_tops": 21,
+"ai_perf_basis_summary": "INT8 TOPS",
+"power_min_w": 10,
+"power_max_w": 20,
+"memory_gb": 16
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "Copied from the Device Type row."
+},
+"manufacturer": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+"module_family": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 1,
+"t": "table"
+},
+"ai_perf_basis_summary": {
+"p": 1,
+"t": "summary"
+},
+"power_min_w": {
+"p": 1,
+"t": "table"
+},
+"power_max_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Compact Volta SoM; up to 21 INT8 TOPS, 384 CUDA + 48 Tensor cores, 6-core Carmel, 16GB LPDDR4x, 10–20W."
+},
+{
+"id": "nru-120s",
+"name": "NRU-120S",
+"file": "Neousys_NRU_120S_datasheet.pdf",
+"v": {
+"product_type": "Edge System",
+"manufacturer": "Neousys",
+"module_family": "Jetson AGX Xavier",
+"compute_module": "Jetson AGX Xavier 32GB",
+"lifecycle_status": "EOL",
+"ai_perf_tops": 22,
+"ai_perf_basis": "INT8 TOPS (dense)",
+"max_power_consumption_w": 30,
+"memory_gb": 32,
+"cooling": "Fan/Fanless",
+"op_temp_min_c": -25,
+"op_temp_max_c": 70,
+"op_temp_condition": "Depends on power mode, Depends on installed peripherals",
+"cellular": "4G/LTE",
+"wifi_bluetooth": "Yes",
+"poe": "Yes",
+"ethernet_ports": 4
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+"manufacturer": {
+"p": 1,
+"t": "table"
+},
+"module_family": {
+"p": 2,
+"t": "table"
+},
+"compute_module": {
+"p": 2,
+"t": "table"
+},
+"lifecycle_status": {
+"p": 2,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 2,
+"t": "table"
+},
+"ai_perf_basis": {
+"p": 2,
+"t": "table"
+},
+"max_power_consumption_w": {
+"p": 1,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+},
+"cooling": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_condition": {
+"p": 1,
+"t": "table"
+},
+"cellular": {
+"p": 2,
+"t": "table"
+},
+"wifi_bluetooth": {
+"p": 2,
+"t": "table"
+},
+"poe": {
+"p": 1,
+"t": "table"
+},
+"ethernet_ports": {
+"p": 1,
+"t": "table"
+}
+},
+"summary": "Neousys NRU-120S belongs to NRU-120S Series and lists these compliance or environmental test references: CE, FCC Class A, EN 55032, EN 55035, MIL-STD-810G."
+},
+{
+"id": "recomputer-industrial-j2012",
+"name": "reComputer Industrial J2012",
+"file": "Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf",
+"v": {
+"product_type": "Edge System",
+"manufacturer": "Seeed Studio",
+"module_family": "Jetson Xavier NX",
+"compute_module": "Jetson Xavier NX 16GB",
+"lifecycle_status": "EOL",
+"ai_perf_tops": 21,
+"memory_gb": 16,
+"cooling": "Fanless",
+"op_temp_min_c": -20,
+"op_temp_max_c": 60,
+"op_temp_condition": "Requires airflow",
+"cellular": "5G",
+"wifi_bluetooth": "Yes",
+"poe": "Yes",
+"ethernet_ports": 2,
+"ip_rating": "IP40"
+},
+"src": {
+"product_type": {
+"p": 1,
+"t": "derived",
+"rule": "The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+"manufacturer": {
+"p": 1,
+"t": "table"
+},
+"module_family": {
+"p": 2,
+"t": "table"
+},
+"compute_module": {
+"p": 2,
+"t": "table"
+},
+"lifecycle_status": {
+"p": 2,
+"t": "table"
+},
+"ai_perf_tops": {
+"p": 2,
+"t": "table"
+},
+"memory_gb": {
+"p": 1,
+"t": "table"
+},
+"cooling": {
+"p": 1,
+"t": "table"
+},
+"op_temp_min_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_max_c": {
+"p": 1,
+"t": "table"
+},
+"op_temp_condition": {
+"p": 1,
+"t": "table"
+},
+"cellular": {
+"p": 2,
+"t": "table"
+},
+"wifi_bluetooth": {
+"p": 2,
+"t": "table"
+},
+"poe": {
+"p": 1,
+"t": "table"
+},
+"ethernet_ports": {
+"p": 1,
+"t": "table"
+},
+"ip_rating": {
+"p": 2,
+"t": "table"
+}
+},
+"summary": "Seeed fanless rugged industrial edge AI computer on Jetson (Xavier NX); 2x RJ45 (PoE opt), RS232/422/485+CAN, IP40, shock 50G, -20~60C, 128GB NVMe, JetPack."
+}
+],
+"flags": [
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "aib-mn33-s1",
+"key": "product_type",
+"msg": "'Edge System' is derived, not printed. Rule: The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "aib-mn33-s1",
+"key": "cooling",
+"msg": "The datasheet table has no 'Cooling' row. The value is not stated."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "aib-mn33-s1",
+"key": "summary_claim_w",
+"msg": "Stated only in the summary line: \"30W\". No table row states it."
+},
+{
+"type": "summary_vs_table_conflict",
+"audience": "customer",
+"id": "aib-mn33-s1",
+"key": "ai_perf",
+"msg": "The summary line says \"117 TOPS\". The table lists 70 TOPS in base mode and 117 TOPS in Super mode (p.2). The summary figure matches the Super mode row. The table values are used, each with its mode."
+},
+{
+"type": "variant_not_in_catalog",
+"audience": "sales",
+"id": "aib-mn33-s1",
+"key": "compute_module",
+"msg": "The table names the module 'Jetson Orin NX 8GB' (p.2). That variant has no datasheet in this catalog. Same-family module in the catalog: Jetson Orin NX 16GB. Its specs are not this product's specs."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "blox-mx1010-1",
+"key": "product_type",
+"msg": "'Edge System' is derived, not printed. Rule: The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "blox-mx1010-1",
+"key": "ai_perf",
+"msg": "The datasheet table has no 'Max AI Performance (TOPS)' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "blox-mx1010-1",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "blox-mx1010-1",
+"key": "memory",
+"msg": "The datasheet table has no 'Memory' row. The value is not stated."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "eac-2100",
+"key": "product_type",
+"msg": "'Edge System' is derived, not printed. Rule: The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "eac-2100",
+"key": "wifi_bluetooth",
+"msg": "The datasheet table has no 'WiFi/Bluetooth' row. The value is not stated."
+},
+{
+"type": "variant_not_in_catalog",
+"audience": "sales",
+"id": "eac-2100",
+"key": "memory",
+"msg": "The table lists 8 GB of memory (p.1) and the module family 'Jetson Xavier NX'. The catalog's Jetson Xavier NX module has a different memory size (Jetson Xavier NX 16GB: 16 GB). The product uses a variant that has no datasheet in this catalog."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "power",
+"msg": "The datasheet table has no 'Power Envelope' row. The value is not stated."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "lifecycle_until_year",
+"msg": "Stated only in the summary line: \"until 2033\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_claim_w",
+"msg": "Stated only in the summary line: \"125 W\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_kw_bmc",
+"msg": "Stated only in the summary line: \"integrated dual 100Gb/s ConnectX-7 and BMC\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_kw_dgpu",
+"msg": "Stated only in the summary line: \"IGX Orin MicroATX board kit with dGPU support\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_kw_dgpu",
+"msg": "Stated only in the summary line: \"up to 125 W without dGPU\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_kw_ecc",
+"msg": "Stated only in the summary line: \"64GB LPDDR5 with ECC\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-orin-700",
+"key": "summary_kw_functional_safety",
+"msg": "Stated only in the summary line: \"functional safety\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "ai_perf",
+"msg": "The datasheet table has no 'Max AI Performance (TOPS)' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "non_comparable_basis",
+"audience": "customer",
+"id": "igx-t5000",
+"key": "fp4",
+"msg": "The table lists an FP4 figure of 2,070 TFLOPS (p.1) and no TOPS row. FP4 TFLOPS and TOPS are different units, so this product is not ranked against TOPS figures."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"14-core Neoverse-V3AE\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "part_number",
+"msg": "Stated only in the summary line: \"P/N 900-23834-0080-000\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "summary_kw_dgpu",
+"msg": "Stated only in the summary line: \"no dGPU support (use IGX T7000)\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "summary_kw_functional_safety",
+"msg": "Stated only in the summary line: \"IGX Thor system-on-module (P/N 900-23834-0080-000) for custom carrier boards with optional functional safety\". No table row states it."
+},
+{
+"type": "unresolved_reference",
+"audience": "sales",
+"id": "igx-t5000",
+"key": "pin_compatible_with",
+"msg": "The summary line says \"a separate SKU from Jetson T5000 (P/N 900-13834-0080-001) but form-factor and pin-compatible with it\". The pattern cannot tell which product \"it\" refers to. The link is kept with no target."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "igx-thor-developer-kit-mini",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA IGX', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-thor-developer-kit-mini",
+"key": "ai_perf",
+"msg": "The datasheet table has no 'Max AI Performance (TOPS)' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "igx-thor-developer-kit-mini",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "non_comparable_basis",
+"audience": "customer",
+"id": "igx-thor-developer-kit-mini",
+"key": "fp4",
+"msg": "The table lists an FP4 figure of 2,070 TFLOPS (p.1) and no TOPS row. FP4 TFLOPS and TOPS are different units, so this product is not ranked against TOPS figures."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-thor-developer-kit-mini",
+"key": "summary_kw_safety_mcu",
+"msg": "Stated only in the summary line: \"safety MCU\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "igx-thor-developer-kit-mini",
+"key": "summary_kw_wifi",
+"msg": "Stated only in the summary line: \"Wi-Fi 6E\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-agx-orin-32gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-orin-32gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "non_comparable_basis",
+"audience": "customer",
+"id": "jetson-agx-orin-32gb",
+"key": "ai_perf_basis",
+"msg": "The table states the basis \"INT8 TOPS (sparse, Base)\" (p.1). Another product states a different basis (NRU-120S: INT8 TOPS (dense)). TOPS figures on different bases are not like for like."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-agx-orin-32gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"8-core Cortex-A78AE\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-agx-orin-64gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-orin-64gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-agx-orin-64gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"12-core Cortex-A78AE\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-agx-orin-industrial",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-orin-industrial",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-agx-orin-industrial",
+"key": "summary_kw_extended_temp",
+"msg": "Stated only in the summary line: \"extended temp\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-agx-thor-t5000",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-thor-t5000",
+"key": "form_factor",
+"msg": "The datasheet table has no 'Form Factor' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-thor-t5000",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-agx-thor-t5000",
+"key": "summary_kw_pcie_gen",
+"msg": "Stated only in the summary line: \"PCIe Gen5\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-agx-xavier-32gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-agx-xavier-32gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-agx-xavier-32gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"8-core Carmel\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-nano",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-nano",
+"key": "ai_perf",
+"msg": "The datasheet table has no 'Max AI Performance (TOPS)' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-nano",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-nano",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"4-core Cortex-A57\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-nano",
+"key": "summary_claim_gflops_fp16",
+"msg": "Stated only in the summary line: \"472 GFLOPS FP16\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-orin-nano-8gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-orin-nano-8gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-orin-nano-8gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"6-core Cortex-A78AE\". No table row states it."
+},
+{
+"type": "summary_vs_table_conflict",
+"audience": "customer",
+"id": "jetson-orin-nano-8gb",
+"key": "memory_bw",
+"msg": "The summary line says \"102 GB/s\". The table lists 68 GB/s in base mode and 102 GB/s in Super mode (p.1). The summary figure matches the Super mode row. The table values are used, each with its mode."
+},
+{
+"type": "summary_vs_table_conflict",
+"audience": "customer",
+"id": "jetson-orin-nano-8gb",
+"key": "power",
+"msg": "The summary line says \"7–25W\". The table lists 7–15 W in base mode and 7–25 W in Super mode (p.1). The summary figure matches the Super mode row. The table values are used, each with its mode."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-orin-nano-super-developer-kit",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-orin-nano-super-developer-kit",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-orin-nano-super-developer-kit",
+"key": "price_usd_list",
+"msg": "Stated only in the summary line: \"$249\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-orin-nx-16gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-orin-nx-16gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-orin-nx-16gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"8-core Cortex-A78AE\". No table row states it."
+},
+{
+"type": "summary_vs_table_conflict",
+"audience": "customer",
+"id": "jetson-orin-nx-16gb",
+"key": "power",
+"msg": "The summary line says \"10–40W\". The table lists 10–25 W in base mode and 10–40 W in Super mode (p.1). The summary figure matches the Super mode row. The table values are used, each with its mode."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-t4000",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-t4000",
+"key": "form_factor",
+"msg": "The datasheet table has no 'Form Factor' row. The value is not stated."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-t4000",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "vendor_claim_check",
+"audience": "customer",
+"id": "jetson-t4000",
+"key": "fp4",
+"msg": "The summary line says \"over 4x AGX Orin AI compute\". The table lists 600 TOPS for Jetson T4000 (p.1). The Jetson AGX Orin tables list 200 TOPS for Jetson AGX Orin 32GB; 275 TOPS for Jetson AGX Orin 64GB; 248 TOPS for Jetson AGX Orin Industrial. On the same unit that is 2.2x to 3.0x. The table also lists an FP4 figure of 1,200 TFLOPS for Jetson T4000. FP4 TFLOPS and TOPS are different units, so the headline figure and the TOPS rows are not on the same unit."
+},
+{
+"type": "vendor_claim_check",
+"audience": "customer",
+"id": "jetson-t4000",
+"key": "vendor_claim",
+"msg": "The summary line says \"over 4x AGX Orin AI compute\". The table lists 600 TOPS for Jetson T4000 (p.1). The Jetson AGX Orin tables list 200 TOPS for Jetson AGX Orin 32GB; 275 TOPS for Jetson AGX Orin 64GB; 248 TOPS for Jetson AGX Orin Industrial. On the same unit that is 2.2x to 3.0x. The table also lists an FP4 figure of 1,200 TFLOPS for Jetson T4000. FP4 TFLOPS and TOPS are different units, so the headline figure and the TOPS rows are not on the same unit."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-tx2",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "lifecycle_eol",
+"audience": "sales",
+"id": "jetson-tx2",
+"key": "lifecycle_status",
+"msg": "The table lists Lifecycle Status: EOL (p.1)."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-tx2",
+"key": "ai_perf",
+"msg": "The datasheet table has no 'Max AI Performance (TOPS)' row. The value is not stated."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-tx2",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"dual-Denver + 4-core Cortex-A57\". No table row states it."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-tx2",
+"key": "summary_claim_tflops_fp16",
+"msg": "Stated only in the summary line: \"1.33 TFLOPS FP16\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "jetson-xavier-nx-16gb",
+"key": "manufacturer",
+"msg": "'NVIDIA' is derived, not printed. Rule: The table has no Manufacturer row. The Compute Platforms row reads 'NVIDIA Jetson', so the maker is NVIDIA."
+},
+{
+"type": "missing_core_spec",
+"audience": "sales",
+"id": "jetson-xavier-nx-16gb",
+"key": "lifecycle_status",
+"msg": "The datasheet table has no 'Lifecycle Status' row. The product is treated as available. Confirm its status before quoting."
+},
+{
+"type": "summary_only_fact",
+"audience": "sales",
+"id": "jetson-xavier-nx-16gb",
+"key": "cpu_type",
+"msg": "Stated only in the summary line: \"6-core Carmel\". No table row states it."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "nru-120s",
+"key": "product_type",
+"msg": "'Edge System' is derived, not printed. Rule: The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+{
+"type": "lifecycle_eol",
+"audience": "sales",
+"id": "nru-120s",
+"key": "lifecycle_status",
+"msg": "The table lists Lifecycle Status: EOL (p.2)."
+},
+{
+"type": "non_comparable_basis",
+"audience": "customer",
+"id": "nru-120s",
+"key": "ai_perf_basis",
+"msg": "The table states the basis \"INT8 TOPS (dense)\" (p.2). Another product states a different basis (Jetson AGX Orin 32GB: INT8 TOPS (sparse, Base)). TOPS figures on different bases are not like for like."
+},
+{
+"type": "derived_value",
+"audience": "sales",
+"id": "recomputer-industrial-j2012",
+"key": "product_type",
+"msg": "'Edge System' is derived, not printed. Rule: The table has no Device Type row and has a Manufacturer row, so the product is a partner edge system."
+},
+{
+"type": "lifecycle_eol",
+"audience": "sales",
+"id": "recomputer-industrial-j2012",
+"key": "lifecycle_status",
+"msg": "The table lists Lifecycle Status: EOL (p.2)."
+}
+]
+}

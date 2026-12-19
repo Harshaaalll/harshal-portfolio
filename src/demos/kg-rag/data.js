@@ -1,0 +1,72 @@
+// FICTIONAL legal corpus written for this demo. The cases, parties, courts' holdings and statutes are
+// invented; they are not Indian law and must not be relied on.
+
+export const STATUTES = [
+  { id: 'S1', name: 'Consumer Goods Fairness Act, s.14', text: 'A seller must replace or refund goods with a manufacturing defect reported within the warranty period.' },
+  { id: 'S2', name: 'Consumer Goods Fairness Act, s.22', text: 'Compensation for mental agony is payable only where the seller acted in bad faith.' },
+  { id: 'S3', name: 'Urban Tenancy Act, s.9', text: 'A landlord may recover possession for a bona fide personal need after giving notice.' },
+  { id: 'S4', name: 'Urban Tenancy Act, s.11', text: 'A tenant who pays rent may not be evicted except for bona fide need or misuse of the premises.' },
+  { id: 'S5', name: 'Industrial Workers Act, s.25', text: 'A worker may be dismissed for misconduct only after a domestic inquiry with a fair opportunity to be heard.' },
+  { id: 'S6', name: 'Personal Data Protection Code, s.6', text: 'Personal data may be processed only with consent; a data fiduciary is liable for a breach caused by its negligence.' },
+]
+
+const c = (id, name, year, court, outcome, statutes, links, facts, holding) => ({ id, name, year, court, outcome, statutes, links, facts, holding })
+
+export const CASES = [
+  c('C1', 'Mehra v. Starline Appliances', 2009, 'High Court', 'allowed', ['S1'], [],
+    'A refrigerator stopped cooling within months of purchase and the seller refused a replacement.',
+    'A defect that appears in normal use within the warranty period is a manufacturing defect; the seller must replace or refund.'),
+  c('C2', 'Fernandes v. Brightway Motors', 2014, 'Supreme Court', 'allowed', ['S1'], [['C1', 'cites']],
+    'A new car had a recurring engine defect that several repairs failed to fix.',
+    'Repeated failed repairs show a manufacturing defect, and the buyer is entitled to a full refund.'),
+  c('C3', 'Iyer v. Coolbreeze Electronics', 2016, 'High Court', 'dismissed', ['S1'], [['C1', 'distinguishes']],
+    'An air conditioner was damaged by a voltage surge in the building.',
+    'Damage from an external surge is not a manufacturing defect, so no refund is due.'),
+  c('C4', 'Banerjee v. Quickcart Retail', 2019, 'Supreme Court', 'allowed', ['S1', 'S2'], [['C2', 'cites'], ['C5', 'overrules']],
+    'An online seller delayed the refund for a defective phone for months while denying the defect.',
+    'Refund ordered; compensation for mental agony is not automatic and is granted here only because the seller acted in bad faith.'),
+  c('C5', 'Khan v. Homestyle Furnishings', 2012, 'High Court', 'allowed', ['S2'], [],
+    'A sofa set delivered with a broken frame was replaced late.',
+    'Compensation for mental agony follows automatically whenever defective goods are supplied.'),
+  c('C6', 'Rao v. Desai', 2008, 'High Court', 'allowed', ['S3'], [],
+    'A landlord sought the ground floor to set up a clinic for his son, a newly qualified doctor.',
+    'A genuine need of a family member is a bona fide personal need, and eviction is allowed after notice.'),
+  c('C7', 'Pillai v. Joseph', 2013, 'Supreme Court', 'dismissed', ['S3', 'S4'], [['C6', 'distinguishes']],
+    'A landlord claimed personal need but had re-let other flats at higher rent the same year.',
+    'Bona fide need must be genuine and present, not a pretext for higher rent; eviction refused.'),
+  c('C8', 'Gupta v. Mathur', 2017, 'High Court', 'dismissed', ['S4'], [['C7', 'cites']],
+    'A landlord sought to evict a tenant who paid rent regularly, in order to renovate the flat.',
+    'Renovation alone is not a ground to evict a tenant who pays rent.'),
+  c('C9', 'Sharma v. Kohli', 2021, 'Supreme Court', 'allowed', ['S3'], [['C6', 'cites'], ['C7', 'cites']],
+    'A landlord needed the flat for his elderly mother who could no longer climb stairs elsewhere.',
+    'Housing an elderly parent is a bona fide need; eviction allowed with reasonable time to vacate.'),
+  c('C10', "Workers' Union v. Apex Textiles", 2010, 'Supreme Court', 'allowed', ['S5'], [],
+    'Workers were dismissed for alleged sabotage without any domestic inquiry.',
+    'A dismissal without a domestic inquiry is void, and the workers are reinstated.'),
+  c('C11', 'Naidu v. Metro Transport Corp', 2015, 'High Court', 'allowed', ['S5'], [['C10', 'cites']],
+    'An inquiry was held but the bus conductor was not allowed to cross-examine witnesses.',
+    'An inquiry without a real hearing is no inquiry; the dismissal is set aside.'),
+  c('C12', 'Thomas v. Silverline Logistics', 2018, 'High Court', 'dismissed', ['S5'], [['C10', 'distinguishes']],
+    'A warehouse supervisor was dismissed for theft after a fair inquiry with full hearing.',
+    'Where misconduct is proven in a fair inquiry, the dismissal stands.'),
+  c('C13', 'Kapoor v. HealthPlus Labs', 2020, 'High Court', 'allowed', ['S6'], [],
+    'A diagnostic lab left patient test reports on an unsecured public server.',
+    'Leaving personal data unprotected is negligence; the lab must pay compensation.'),
+  c('C14', 'Menon v. Swiftpay Wallet', 2022, 'Supreme Court', 'allowed', ['S6'], [['C13', 'cites']],
+    'A payments wallet shared customer data with marketing partners without consent.',
+    'Sharing personal data without consent breaches the Code; the wallet is liable.'),
+  c('C15', 'Das v. Cityline Telecom', 2023, 'High Court', 'dismissed', ['S6'], [['C13', 'distinguishes']],
+    'Hackers stole customer data from a telecom company in a sophisticated attack despite reasonable safeguards.',
+    'A breach despite reasonable security is not negligence; the company is not liable.'),
+  c('C16', 'Verma v. Starline Appliances', 2021, 'High Court', 'allowed', ['S1', 'S6'], [['C14', 'cites'], ['C1', 'cites']],
+    'An appliance maker\'s service app exposed customer addresses after a defective washing machine was reported.',
+    'The defective machine must be replaced, and exposing addresses without safeguards is a separate data breach.'),
+]
+
+export const SAMPLE_QUESTIONS = [
+  'Can I get a refund for a phone with a manufacturing defect?',
+  'Can a landlord evict a tenant who pays rent just to renovate?',
+  'Is a dismissal valid without a domestic inquiry?',
+  'Is a company liable when hackers steal customer data?',
+  'Is compensation for mental agony automatic?',
+]

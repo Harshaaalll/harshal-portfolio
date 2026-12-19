@@ -1,0 +1,38 @@
+.lma-banner { margin: 0; font-size: .88rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.lma-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; }
+.lma-head .d25-h { margin: 0; }
+.lma-text { min-height: 18rem; }
+.lma-doc { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .5rem; max-height: 38rem; overflow: auto; padding-right: .3rem; }
+.lma-clause { border: 1px solid var(--border); border-left: 4px solid var(--border); border-radius: 10px; padding: .6rem .75rem; background: var(--bg); transition: border-color .3s, background .3s, opacity .3s; }
+.lma-clause p { margin: .3rem 0 0; font-size: .88rem; line-height: 1.55; }
+.lma-clause.is-flagged { border-left-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--surface)); }
+.lma-clause.is-filtered { border-left-color: var(--c); border-left-style: dashed; opacity: .8; }
+.lma-clause.is-plain { opacity: .72; }
+.lma-clause-top { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; justify-content: space-between; }
+.lma-tag { border-color: var(--c); font-size: .75rem; }
+.lma-hits { color: var(--muted); font-size: .78rem !important; font-style: italic; }
+.lma-side { position: sticky; top: 1rem; }
+@media (max-width: 860px) { .lma-side { position: static; } }
+.lma-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .8rem; }
+.lma-metrics > div { border: 1px solid var(--border); border-radius: 10px; padding: .6rem; display: grid; gap: .1rem; background: var(--bg); }
+.lma-metrics span { font-size: .75rem; color: var(--muted); }
+.lma-metrics strong { font-size: 1.6rem; letter-spacing: -.02em; }
+.lma-metrics small { color: var(--muted); }
+.lma-chart { margin: .6rem 0 0; }
+.lma-chart svg { width: 100%; height: auto; display: block; }
+.lma-axis { stroke: var(--border); stroke-width: 1; }
+.lma-tick { fill: var(--muted); font-size: 9px; }
+.lma-line-recall { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.lma-line-fp { fill: none; stroke: #c2546f; stroke-width: 2; stroke-dasharray: 4 3; }
+.lma-marker { stroke: var(--text); stroke-width: 1.5; transition: x1 .2s, x2 .2s; }
+.lma-chart-key { display: flex; flex-wrap: wrap; gap: .8rem; font-size: .75rem; color: var(--muted); }
+.lma-chart-key i { display: inline-block; width: .9rem; height: 3px; margin-right: .3rem; vertical-align: middle; }
+.k-recall { background: var(--accent); }
+.k-fp { background: #c2546f; }
+.lma-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; font-size: .86rem; }
+.lma-list li { display: grid; grid-template-columns: auto 1fr; column-gap: .5rem; align-items: center; }
+.lma-list li .muted { grid-column: 2; font-size: .78rem; }
+.lma-swatch { width: .6rem; height: .6rem; border-radius: 3px; background: var(--c); grid-row: span 2; }
+.lma-legend { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-top: 1rem; font-size: .75rem; color: var(--muted); }
+.lma-legend i { display: inline-block; width: .6rem; height: .6rem; border-radius: 3px; background: var(--c); margin-right: .3rem; }
+@media (prefers-reduced-motion: reduce) { .lma-clause, .lma-marker { transition: none; } }
