@@ -8,6 +8,7 @@
 //   'browser'  = everything runs live in the visitor's browser
 //   'mixed'    = deterministic parts live in the browser; LLM/model parts replay a recorded or prepared run (labelled)
 //   'replay'   = a recorded walkthrough (labelled)
+// liveApp: optional link to the project's own deployed app, shown as an "Open live app" button.
 // origin: 'personal' | 'work' (built at an employer: the demo is a re-creation on public or fictional data) | 'academic' | 'assignment'
 
 export const projects = [
@@ -65,8 +66,8 @@ export const projects = [
     category: 'Voice AI evals',
     origin: 'personal',
     summary:
-      'An evaluation kit for a Hinglish payment-reminder voice agent: deterministic rule checks, an LLM judge checked against human labels, and retrieval evals.',
-    tags: ['Rule checks', 'LLM judge', 'Hinglish'],
+      'Test a Hinglish collections voice bot before customers do. AI callers phone the bot, every broken rule is pinned to the exact turn, and the run ends in a Green, Yellow or Red go-live verdict. Underneath is an evaluation kit: rule checks, an LLM judge checked against human labels, and retrieval evals.',
+    tags: ['AI callers', 'Go-live verdict', 'Hinglish'],
     metrics: [
       { id: 'PJ-03', value: '43.5%', label: 'fewer prompt tokens' },
       { id: 'PJ-03', value: '119/120', label: 'correct actions' },
@@ -74,6 +75,7 @@ export const projects = [
     ],
     stack: ['FastAPI', 'pgvector', 'Langfuse', 'LLM evals'],
     repo: 'https://github.com/Harshaaalll/Voice_Agent_Audit',
+    liveApp: 'https://voice-agent-audit-y1g9.vercel.app/#/',
     status: 'building',
     demoMode: 'mixed',
     accent: 'violet',

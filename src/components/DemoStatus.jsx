@@ -30,6 +30,11 @@ export function DemoInProgress({ project, steps }) {
         <Link className="btn btn-primary" to="/#projects">
           <span aria-hidden="true">←</span> Back to all projects
         </Link>
+        {project.liveApp && (
+          <a className="btn" href={project.liveApp} target="_blank" rel="noopener noreferrer">
+            Open live app <span aria-hidden="true">↗</span>
+          </a>
+        )}
         {project.repo && (
           <a className="btn" href={project.repo} target="_blank" rel="noopener noreferrer">
             Read the code <span aria-hidden="true">↗</span>

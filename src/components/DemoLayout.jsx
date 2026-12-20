@@ -26,6 +26,11 @@ export default function DemoLayout({ project: p, view = 'demo', children }) {
                 Launch demo <span aria-hidden="true">↗</span>
               </Link>
             )}
+            {p.liveApp && (
+              <a className="btn btn-sm" href={p.liveApp} target="_blank" rel="noopener noreferrer">
+                Live app <span aria-hidden="true">↗</span>
+              </a>
+            )}
             {p.repo && (
               <a className="btn btn-sm" href={p.repo} target="_blank" rel="noopener noreferrer">
                 Code <span aria-hidden="true">↗</span>

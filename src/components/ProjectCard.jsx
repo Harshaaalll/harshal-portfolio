@@ -59,6 +59,12 @@ export default function ProjectCard({ project: p }) {
               System design <span aria-hidden="true">↗</span>
             </Link>
           )}
+          {p.liveApp && (
+            <a className="btn btn-sm" href={p.liveApp} target="_blank" rel="noopener noreferrer">
+              Open live app <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
           {p.repo && (
             <a className="btn btn-sm" href={p.repo} target="_blank" rel="noopener noreferrer">
               Code <span aria-hidden="true">↗</span>
