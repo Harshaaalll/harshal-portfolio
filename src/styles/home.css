@@ -13,7 +13,7 @@
   height: 64px;
 }
 .wordmark {
-  font-weight: 650;
+  font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: -0.03em;
   color: var(--text);
@@ -41,7 +41,7 @@
 }
 .hero h1 {
   font-size: var(--fs-h1);
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.04;
   margin: var(--s-4) 0 var(--s-5);
@@ -138,7 +138,7 @@
 .project-card.reveal:not(.is-visible) { transform: translateY(12px); }
 .project-text { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
 .project-meta { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
-.project-title { font-size: var(--fs-h3); font-weight: 600; letter-spacing: -0.025em; }
+.project-title { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.025em; }
 .project-title a { color: var(--text); }
 .project-role { display: grid; gap: 0.125rem; }
 .project-role-name { font-weight: 500; font-size: 0.95rem; }
@@ -189,7 +189,7 @@
 .cover-fallback-title {
   position: relative;
   font-size: clamp(1.8rem, 3.4vw, 2.8rem);
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: -0.035em;
   line-height: 1;
   margin-top: var(--s-2);
@@ -214,7 +214,7 @@
   flex-wrap: wrap;
   margin-bottom: var(--s-8);
 }
-.skills-head h2 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.025em; }
+.skills-head h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; }
 .skills-head p { color: var(--skills-muted); margin-top: var(--s-2); }
 .skills-tabs .tab { color: var(--skills-muted); border-color: var(--skills-rule); }
 .skills-tabs .tab:hover { color: var(--skills-text); background: var(--skills-chip-bg); border-color: var(--skills-accent); }
@@ -240,13 +240,13 @@
   background: var(--skills-chip-bg);
   color: var(--skills-text);
   padding: var(--s-2) var(--s-3);
-  border-radius: var(--pill);
+  border-radius: var(--radius-chip);
   font-size: 0.86rem;
   cursor: pointer;
   transition: background-color var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
 }
 .skill-chip:hover { background: var(--skills-chip-hover); }
-.skill-chip[aria-pressed='true'] { background: var(--skills-accent); color: var(--skills-on-accent); border-color: var(--skills-accent); font-weight: 600; }
+.skill-chip[aria-pressed='true'] { background: var(--skills-accent); color: var(--skills-on-accent); border-color: var(--skills-accent); font-weight: 500; }
 
 /* The detail is a column beside the chips, set off by a hairline rule (no box inside the panel). */
 .skill-detail {
@@ -262,11 +262,11 @@
   color: var(--skills-accent);
   font-weight: 500;
 }
-.skill-detail h3 { font-size: 1.35rem; font-weight: 600; margin: var(--s-1) 0 var(--s-3); }
+.skill-detail h3 { font-size: 1.35rem; font-weight: 500; margin: var(--s-1) 0 var(--s-3); }
 .skill-detail-lead { color: var(--skills-muted); font-size: var(--fs-small); }
 .skill-detail ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
 .skill-detail li { display: grid; gap: 0.125rem; }
-.skill-detail a { color: var(--skills-text); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--skills-accent) 60%, transparent); text-underline-offset: 3px; }
+.skill-detail a { color: var(--skills-text); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--skills-accent) 60%, transparent); text-underline-offset: 3px; }
 .skill-detail-role { color: var(--skills-muted); font-size: var(--fs-small); }
 
 /* About */
@@ -275,7 +275,7 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--s-12);
 }
-.about h2 { font-size: var(--fs-h2); font-weight: 600; letter-spacing: -0.025em; }
+.about h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; }
 .about-lead { font-size: 1.2rem; color: var(--muted); margin-top: var(--s-4); max-width: 34ch; }
 .about-body { display: grid; gap: var(--s-4); align-content: start; }
 .about-links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
@@ -290,7 +290,7 @@
 .footer a { color: var(--text); font-weight: 500; }
 
 .not-found { padding: 6rem var(--gutter); display: grid; gap: var(--s-4); justify-items: start; }
-.not-found h1 { font-size: var(--fs-h2); font-weight: 600; }
+.not-found h1 { font-size: var(--fs-h2); font-weight: 500; }
 
 @media (max-width: 900px) {
   .hero-inner, .about { grid-template-columns: 1fr; gap: var(--s-8); }

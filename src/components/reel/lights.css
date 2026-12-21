@@ -1,0 +1,56 @@
+/* Lights out + projector on (animated theme switch). JS: switchTheme() in src/lib/theme.js adds the classes
+   below to <html> for the length of one switch; nothing here runs on its own.
+
+   html.lights-out   Going dark (View Transitions API): the old page dims like a room when the lights go off,
+                     then the dark page fades up. About half a second in all.
+   html.lights-up    Going light: a quick crossfade.
+   html.lights-power Right after going dark: the projector "clicks on". The lamp (beam) flickers up and the wall
+                     brightens. Starts from a dim state, never from invisible.
+
+   Filter and opacity only. Everything sits inside prefers-reduced-motion: no-preference, and switchTheme()
+   never adds these classes under reduce, so the theme simply swaps. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root.lights-out::view-transition-old(root) {
+    animation: lights-dim calc(var(--dur-long, 420ms) - var(--dur-micro, 120ms)) var(--ease) both;
+  }
+  :root.lights-out::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: lights-fade-up var(--dur-short, 220ms) var(--ease) calc(var(--dur-long, 420ms) - var(--dur-micro, 120ms)) both;
+  }
+
+  :root.lights-up::view-transition-old(root),
+  :root.lights-up::view-transition-new(root) {
+    animation-duration: var(--dur-short, 220ms);
+    animation-timing-function: var(--ease);
+  }
+
+  .lights-power .projector-lamp {
+    animation: lights-lamp var(--dur-long, 420ms) var(--ease) both;
+  }
+  .lights-power .projector-screen {
+    animation: lights-wall var(--dur-long, 420ms) var(--ease) both;
+  }
+
+  @keyframes lights-dim {
+    from { filter: none; }
+    to { filter: brightness(0.3); }
+  }
+  @keyframes lights-fade-up {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  /* A projector bulb catching: up, a short dip, then steady. */
+  @keyframes lights-lamp {
+    0% { opacity: 0.15; }
+    35% { opacity: 0.9; }
+    50% { opacity: 0.45; }
+    100% { opacity: 1; }
+  }
+  @keyframes lights-wall {
+    0% { filter: brightness(0.45); }
+    35% { filter: brightness(0.95); }
+    50% { filter: brightness(0.7); }
+    100% { filter: none; }
+  }
+}

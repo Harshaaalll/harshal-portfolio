@@ -88,8 +88,8 @@ export function Cover({ id, accent, dark = false, title, sub, size = 64, css = '
       <rect width="640" height="400" fill={`url(#${c}-vig)`} />
       {children}
       <rect x="36" y="34" width="22" height="4" fill={a} />
-      <text x="66" y="40" fontFamily={MONO} fontSize="13" letterSpacing="2.4" fill={a} fontWeight="600">
-        {sub.toUpperCase()}
+      <text x="66" y="40" fontFamily={MONO} fontSize="14" fill={a} fontWeight="500">
+        {sub}
       </text>
       <g transform={`translate(34 ${y0}) scale(0.86 1)`}>
         {lines.map((t, i) => (

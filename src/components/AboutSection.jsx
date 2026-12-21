@@ -2,6 +2,8 @@ import { useId, useState } from 'react'
 import { links } from '../lib/links.js'
 import { useReveal } from '../lib/motion.js'
 import Mark from './Mark.jsx'
+import ScrollLit from './anim/ScrollLit.jsx'
+import Sticker from './anim/Sticker.jsx'
 import './AboutSection.css'
 
 export default function AboutSection() {
@@ -13,7 +15,11 @@ export default function AboutSection() {
       <div ref={ref} className="container about">
         <div>
           <h2 id="about-h">Harshal Bhambhani</h2>
-          <p className="about-lead">I build voice and LLM agents for finance, where every answer has to <Mark>respect a rule</Mark>.</p>
+          <p className="about-lead">
+            I build voice
+            <Sticker kind="wave" tilt={-4} /> and LLM agents for finance, where every answer has to{' '}
+            <Mark>respect a rule</Mark>.
+          </p>
         </div>
         <div className="about-body">
           <div className="theme-toggle about-length" role="group" aria-label="About text length">
@@ -58,22 +64,22 @@ export default function AboutSection() {
   )
 }
 
-/** The original About text, unchanged. */
+/** The original About text, unchanged. Each paragraph lights word by word as it scrolls (ScrollLit). */
 export function ShortBio() {
   return (
     <>
-      <p>
+      <ScrollLit>
         I am an AI Engineer at OTO Capital. I build voice and LLM agents, and the checks that keep them{' '}
         <Mark>inside policy</Mark>.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         Before that I interned at Standard Chartered, where I built an NLP pipeline that helps auditors find the
         clauses that matter in long loan agreements.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         I studied Electrical and Electronics Engineering, with a minor in Computing &amp; Intelligence, at BITS Pilani Hyderabad, class of 2026. I like work where
         the hard part is the process, not the model.
-      </p>
+      </ScrollLit>
     </>
   )
 }
@@ -93,34 +99,34 @@ export function ShortBio() {
 export function LongBio() {
   return (
     <>
-      <p>
+      <ScrollLit>
         I am an AI Engineer at OTO Capital in Bangalore. I build a real-time voice agent for loan-collection calls,
         on Gemini Live with Pipecat, FastAPI and PostgreSQL. It is live for 5 lenders in 10 languages.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         Most of my work sits around the model, not inside it. A plain Python gate approves or refuses every tool call
         the model wants to make, before it runs. Every defect we find in a live call is fixed and then pinned by a
         regression check, so it cannot quietly come back. Changes go through a seeded call simulator and A/B tests,
         and every call logs telemetry we can read later. I also audited human collector calls against RBI rules, so
         the agent never learns a practice that is not allowed.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         Before OTO, I was a Data Science Intern at Standard Chartered Global Business Services. I built an NLP pipeline
         on Dataiku that finds the clauses that matter in long LMA loan agreements: a fine-tuned DistilBERT catches
         rare clauses, and SBERT search shows reviewers the closest matches first. Earlier, as a Machine Learning
         Engineer Intern at DG Liger Consulting, I built a RAG chatbot over client PDFs and shrank the model so it
         runs on a laptop without a GPU.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         On my own time I work on the same problems from other sides. RegRAG answers questions on RBI rules with page
         citations and says &quot;not found&quot; when the sources do not back an answer. Sanwaad is a LangGraph
         multi-agent flow for complaints, where a person approves every action that moves money. Voice Agent Audit is
         an evaluation kit for a Hinglish payment-reminder voice agent. Each has a working demo on this site.
-      </p>
-      <p>
+      </ScrollLit>
+      <ScrollLit>
         I studied Electrical and Electronics Engineering, with a minor in Computing &amp; Intelligence, at BITS Pilani
         Hyderabad, class of 2026. I like work where the hard part is the process, not the model.
-      </p>
+      </ScrollLit>
     </>
   )
 }

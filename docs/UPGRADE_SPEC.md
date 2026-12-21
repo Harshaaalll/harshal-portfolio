@@ -366,3 +366,39 @@ Nobody edits: `src/data/projects.js`, `src/data/oldPortfolio.js`, `src/demos/**/
 - D2 Project list: **compact rows**. All projects render as one line each (`src/components/ProjectRow.jsx`): name, role, first result, Demo link, and a Details button that opens the full ProjectCard, so no content is lost. Filters still work on all projects.
 - D3 Flagships: **keep 4** (Sanwaad, RegRAG, Voice Agent Audit, Negotiation Gate).
 - D7 Avatar: **keep for now**; possible redraw later with the Hairline skill.
+
+## Animations and polish, round 2 (2026-12-21)
+
+Harshal approved both lists below. Where they differ from the earlier "rejected" notes in this spec (no parallax, no loops), these decisions win, and only for the cases named here.
+
+### A. Unslop polish pass (light slop, polish mode)
+
+Unslop's second look found only light slop, so this is a polish pass: palette, type family, layout and content stay.
+
+- **Weights.** Headings drop from 600–650 to 500 (`h1`–`h4` base, `.section-head h2`, hero h1, project, skills, about, not-found, demo and system-design titles, Start here titles, diagram titles). Hierarchy comes from size and colour. 600 stays only for rare emphasis: button labels, key figures (`.metric strong`, `.kpi dd`, step numbers) and the wordmark. Nothing is above 600.
+- **Radius by size.** New token `--radius-chip: 8px`. `.chip`, `.skill-chip` and `.wf-chip` use it instead of `--pill`. Tabs and the segmented theme/about toggles keep `--radius-ctl` (10px). Real pills remain only for status badges (`.pill`, `.mode-badge`, `.prepared-label`).
+- **No italic.** `.flow-note` and `.flow-footnote` (system design pages) are plain; the note keeps the accent colour, the footnote stays muted.
+- **Cover labels.** The small descriptor in every project cover (`src/covers/Frame.jsx`) is set as written, in sentence case, with normal tracking and weight 500, instead of uppercase with 2.4 tracking.
+- **Start here.** The bullet dot before the selected "Preview" is gone. Selection shows as accent text with a 2px underline and the row's surface step.
+
+### B. Eight animations from Harshal's references
+
+1. Lights out + projector on (theme switch dims the page, then the projector beam and wall come up; View Transitions when available).
+2. Push-in to the demo (the projector wall scales up into the demo page via react-router `viewTransition`; plain navigation otherwise; middle-click and keyboard unaffected).
+3. Hand-drawn name (an original sketchy "Harshal" line that draws in once; the real name text stays in the DOM).
+4. Say-hello marquee above the home footer contacts, with a visible Pause/Play button, pause on hover, focus and off screen, static under reduced motion.
+5. Scroll-lit About text (CSS scroll-driven, inside `@supports` and no-preference; reads as one normal paragraph to screen readers).
+6. Flip-book projector steps (a short 3D page flip instead of a fade).
+7. Sticker pops (small original SVG stickers beside 2–4 key words; decorative, `aria-hidden`).
+8. Subtle hero parallax (avatar and terminal move at most ~12px with scroll and fine pointer; off on touch and reduced motion).
+
+Every one of them: static final state under `prefers-reduced-motion: reduce`, transform/opacity/clip-path/filter only, content visible if JS or the feature is missing, one easing curve (`--ease`) and the duration tokens, no horizontal overflow at 360px, both themes.
+
+### Guard allowlist (`src/styles/designRules.test.js`)
+
+The guard still bans looping decoration and parallax everywhere. Two narrow exceptions, each tied to one file:
+
+- **`src/components/anim/marquee.css`** may use `infinite`, but only inside `@media (prefers-reduced-motion: no-preference)`. The file must also have an `animation-play-state: paused` state (driven by the Pause button, hover and focus). Any `infinite` outside that block fails, as does any loop in any other stylesheet (the demo `.spinner` remains the only other allowed loop).
+- **`src/components/anim/parallax.css`** is the only stylesheet allowed to mention parallax. It may move things with `transform` only (no top/left/width/height/margin rules or transitions), each `translate` stays within 12px, and it must contain a `prefers-reduced-motion` rule. Every other stylesheet under `src/` fails if it mentions parallax.
+
+The guard now also scans `src/components/motion/*.css` and `src/components/anim/*.css` for loops, and adds a "polish pass" block that checks decision A (heading weights, no italic, chip radius, cover labels, no Preview dot).

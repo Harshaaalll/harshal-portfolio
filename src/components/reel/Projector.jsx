@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { projectBySlug } from '../../data/projects.js'
 import { projectorSteps } from '../../data/reel/projectorSteps.js'
 import { usePausableLoop, useInView, useReducedMotion } from '../../lib/motion/index.js'
 import ProjectCover from '../ProjectCover.jsx'
+import { pushIn, shouldPushIn } from './pushin-transition.js'
 import './projector.css'
+import './pushin.css'
 
 // A small projector throws a flip-book walkthrough of the selected demo onto a wall (F2).
 // Frames: 0 = the project's cover, 1..n = the demo's own steps (copied into projectorSteps.js, so the home page
 // never loads a demo bundle), n + 1 = the result: two metrics read from projects.js.
 // One pass every 3 s, then it rests on the result. Never auto-advances under reduced motion.
+// Frames change with a short page flip (projector.css). "Run the demo" pushes in to the demo page
+// (pushin-transition.js); the lamp powers on after a switch to dark (reel/lights.css).
 
 const INTERVAL = 3000
 
@@ -53,6 +57,9 @@ export default function Projector({ slug }) {
   const [focused, setFocused] = useState(false)
   const [announce, setAnnounce] = useState('')
   const userPaused = useRef(false)
+  const wallRef = useRef(null)
+  const pushing = useRef(false)
+  const navigate = useNavigate()
 
   const { index, setIndex, playing, setPlaying } = usePausableLoop({
     steps: total,
@@ -97,6 +104,20 @@ export default function Projector({ slug }) {
     if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
   }
 
+  const to = `/projects/${p.slug}`
+  const onRun = (e) => {
+    if (pushing.current) {
+      e.preventDefault()
+      return
+    }
+    if (!wallRef.current || !shouldPushIn(e, { doc: globalThis.document, reduced })) return
+    e.preventDefault()
+    pushing.current = true
+    pushIn({ wall: wallRef.current, stage: ref.current, navigate, to }).finally(() => {
+      pushing.current = false
+    })
+  }
+
   const caption = CAPTIONS[p.demoMode] || 'Walkthrough of the demo steps.'
   const chips = (p.metrics || []).slice(0, 2)
 
@@ -113,8 +134,10 @@ export default function Projector({ slug }) {
     >
       <div className="projector-rig">
         <ProjectorDevice />
-        <div className="projector-beam" aria-hidden="true" />
-        <div className="projector-screen">
+        <div className="projector-lamp" aria-hidden="true">
+          <div className="projector-beam" />
+        </div>
+        <div className="projector-screen" ref={wallRef}>
           <Frame key={`${slug}-${frame}`} p={p} frame={frame} total={total} steps={steps} chips={chips} />
         </div>
       </div>
@@ -134,7 +157,7 @@ export default function Projector({ slug }) {
           Next <span aria-hidden="true">→</span>
         </button>
         <span className="projector-count">{frameLabel(frame, total)}</span>
-        <Link className="btn btn-primary projector-run" to={`/projects/${p.slug}`}>
+        <Link className="btn btn-primary projector-run" to={to} onClick={onRun}>
           Run the demo
         </Link>
       </div>
@@ -148,7 +171,7 @@ export default function Projector({ slug }) {
 }
 
 export function Frame({ p, frame, total, steps, chips }) {
-  const cls = 'projector-frame m-flip-enter'
+  const cls = 'projector-frame m-flip-enter projector-flip'
   if (frame === 0) {
     return (
       <div className={`${cls} projector-frame-cover`}>

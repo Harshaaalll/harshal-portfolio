@@ -30,10 +30,10 @@ function rules(css) {
   return [...stripComments(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }))
 }
 
-/** Bodies of every `@media (prefers-reduced-motion: reduce)` block. */
-function reducedBlocks(src) {
+/** [start, end) ranges of the bodies of every `@media (prefers-reduced-motion: <value>)` block. */
+function motionMediaRanges(src, value) {
   const out = []
-  for (const m of src.matchAll(/@media \(prefers-reduced-motion: reduce\)\s*\{/g)) {
+  for (const m of src.matchAll(new RegExp(`@media \\(prefers-reduced-motion: ${value}\\)\\s*\\{`, 'g'))) {
     let depth = 1
     let i = m.index + m[0].length
     const start = i
@@ -42,9 +42,17 @@ function reducedBlocks(src) {
       else if (src[i] === '}') depth--
       i++
     }
-    out.push(src.slice(start, i))
+    out.push([start, i])
   }
-  return out.join('\n')
+  return out
+}
+/** Bodies of every `@media (prefers-reduced-motion: reduce)` block. */
+const reducedBlocks = (src) => motionMediaRanges(src, 'reduce').map(([a, b]) => src.slice(a, b)).join('\n')
+/** The stylesheet with every `@media (prefers-reduced-motion: no-preference)` block cut out. */
+function outsideNoPreference(src) {
+  let out = src
+  for (const [a, b] of motionMediaRanges(src, 'no-preference').reverse()) out = out.slice(0, a) + out.slice(b)
+  return out
 }
 
 const PAGE_CSS = ['src/styles/global.css', 'src/styles/home.css', 'src/styles/demo.css']
@@ -73,13 +81,30 @@ describe('labels are sentence case', () => {
 describe('no looping decoration', () => {
   // The demo loading spinner is the one allowed loop (it means "busy" and has a reduced-motion stop).
   const ALLOW = ['.spinner']
-  const files = existing(['src/styles/global.css', 'src/styles/home.css', 'src/styles/motion.css', ...cssIn('src/components/reel')])
+  // Round 2 allowlist (UPGRADE_SPEC "Animations and polish, round 2"): the Say-hello marquee may loop,
+  // but only in its own stylesheet, only inside @media (prefers-reduced-motion: no-preference),
+  // and only with a paused state for its Pause button, hover and focus. Nothing else may loop.
+  const MARQUEE = 'src/components/anim/marquee.css'
+  const files = existing(['src/styles/global.css', 'src/styles/home.css', 'src/styles/motion.css', ...cssIn('src/components/reel'), ...cssIn('src/components/motion'), ...cssIn('src/components/anim')])
   it.each(files)('%s has no infinite animation', (file) => {
-    const bad = rules(read(file))
+    const src = file === MARQUEE ? outsideNoPreference(read(file)) : read(file)
+    const bad = rules(src)
       .filter((r) => /\binfinite\b/.test(r.body))
       .filter((r) => !ALLOW.includes(r.sel))
       .map((r) => r.sel)
     expect(bad).toEqual([])
+  })
+  it.skipIf(!existsSync(at(MARQUEE)))('the marquee loop can be paused and only runs for no-preference', () => {
+    const src = stripComments(read(MARQUEE))
+    const inside = motionMediaRanges(src, 'no-preference').map(([a, b]) => src.slice(a, b)).join('\n')
+    expect(inside, 'the loop lives inside the no-preference block').toMatch(/\binfinite\b/)
+    expect(src).toMatch(/animation-play-state:\s*paused/)
+    // Hover and focus pause may come from CSS (:hover, :focus-within) or a class/attribute the component sets.
+    expect(src).toMatch(/:hover|:focus-within|paused/)
+  })
+  it('the allowlist stays narrow: the outside-no-preference helper really cuts the block', () => {
+    const css = '.a { animation: x 1s infinite; }\n@media (prefers-reduced-motion: no-preference) {\n  .b { animation: y 1s infinite; }\n}'
+    expect(rules(outsideNoPreference(css)).filter((r) => /infinite/.test(r.body)).map((r) => r.sel)).toEqual(['.a'])
   })
   it('pulse, drift and grid-drift are gone, and the status pill has no dot', () => {
     const css = read('src/styles/global.css') + read('src/styles/home.css')
@@ -130,6 +155,65 @@ describe('colours come from tokens', () => {
     expect(contrast(tok(block, 'room-muted'), tok(block, 'room-bg'))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(tok(block, 'warn-text'), tok(block, 'warn-bg'))).toBeGreaterThanOrEqual(4.5)
     expect(contrast(tok(block, 'text'), tok(block, 'note-bg'))).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+describe('parallax only where it was chosen', () => {
+  // Round 2 allowlist: the hero parallax (avatar and terminal, a few pixels) lives in one stylesheet,
+  // moves only with transform, stays within 12px and is off under reduced motion. No parallax elsewhere.
+  const PARALLAX = 'src/components/anim/parallax.css'
+  const allCss = walk('src', (f) => f.endsWith('.css'))
+  it.each(allCss.filter((f) => f !== PARALLAX))('%s has no parallax', (file) => {
+    expect(stripComments(read(file))).not.toMatch(/parallax/i)
+  })
+  it.skipIf(!existsSync(at(PARALLAX)))('parallax.css moves with transform only, at most 12px, and respects reduced motion', () => {
+    const src = stripComments(read(PARALLAX))
+    // No layout properties in rules or keyframes.
+    for (const r of rules(src)) expect(r.body, r.sel).not.toMatch(/(^|[\s;])(top|left|right|bottom|width|height|margin[\w-]*)\s*:/)
+    expect(src).not.toMatch(/transition:[^;]*\b(all|top|left|width|height|margin)\b/)
+    expect(src).toMatch(/prefers-reduced-motion/)
+    for (const m of src.matchAll(/translate[XYZ3d]*\(([^)]*)\)/g)) {
+      for (const px of m[1].matchAll(/(-?\d+(?:\.\d+)?)px/g)) expect(Math.abs(Number(px[1])), m[0]).toBeLessThanOrEqual(12)
+    }
+  })
+})
+
+describe('polish pass (round 2, decision A)', () => {
+  const OWNED = [...PAGE_CSS, 'src/components/motion/StartHere.css']
+  const HEADING = /(^|[\s,>])(h[1-4])\b|title|headline|wordmark/
+  it.each(OWNED)('%s: headings are weight 500 (600 at most, never 650+)', (file) => {
+    for (const r of rules(read(file))) {
+      const w = r.body.match(/font-weight:\s*(\d+)/)
+      if (!w) continue
+      expect(Number(w[1]), r.sel).toBeLessThanOrEqual(600)
+      if (HEADING.test(r.sel) && !/wordmark/.test(r.sel)) expect(Number(w[1]), r.sel).toBe(500)
+    }
+  })
+  it.each(OWNED)('%s has no italic', (file) => {
+    expect(stripComments(read(file))).not.toMatch(/font-style:\s*italic/)
+  })
+  it('chips are small rounded rectangles, not pills; tabs use the control radius', () => {
+    expect(read('src/styles/tokens.css')).toMatch(/--radius-chip:\s*8px/)
+    const all = [...rules(read('src/styles/global.css')), ...rules(read('src/styles/home.css')), ...rules(read('src/styles/demo.css'))]
+    for (const sel of ['.chip', '.skill-chip', '.wf-chip']) {
+      const r = all.find((x) => x.sel === sel)
+      expect(r, sel).toBeTruthy()
+      expect(r.body, sel).toMatch(/border-radius:\s*var\(--radius-chip\)/)
+    }
+    expect(all.find((x) => x.sel === '.tab').body).toMatch(/border-radius:\s*var\(--radius-ctl\)/)
+  })
+  it('cover descriptor labels are sentence case with normal tracking', () => {
+    const frame = read('src/covers/Frame.jsx')
+    expect(frame).not.toMatch(/toUpperCase\(\)/)
+    expect(frame).not.toMatch(/letterSpacing="[\d.]+"/)
+    for (const f of walk('src/covers', (p) => p.endsWith('.jsx'))) {
+      for (const m of read(f).matchAll(/\bsub="([^"]+)"/g)) expect(m[1], f).not.toMatch(/^[^a-z]*$/)
+    }
+  })
+  it('the selected Preview link has no bullet dot', () => {
+    const css = read('src/components/motion/StartHere.css')
+    expect(css).not.toMatch(/\.start-preview[^{]*::?before/)
+    expect(css).toMatch(/\.start-row\.is-selected\s*\{[^}]*background:\s*var\(--surface-2\)/)
   })
 })
 

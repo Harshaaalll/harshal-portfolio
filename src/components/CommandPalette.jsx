@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { projects } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
 import { links } from '../lib/links.js'
-import { useTheme } from '../lib/theme.js'
+import { switchTheme, useTheme } from '../lib/theme.js'
 import {
   buildPaletteItems,
   closePalette,
@@ -36,7 +36,7 @@ export default function CommandPalette() {
 
 export function PaletteDialog() {
   const navigate = useNavigate()
-  const [theme, setTheme] = useTheme()
+  const [theme] = useTheme()
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const dialogRef = useRef(null)
@@ -73,8 +73,8 @@ export function PaletteDialog() {
   const run = (item) => {
     if (!item) return
     closePalette()
-    if (item.action === 'theme-dark') setTheme('dark')
-    else if (item.action === 'theme-light') setTheme('light')
+    if (item.action === 'theme-dark') switchTheme('dark')
+    else if (item.action === 'theme-light') switchTheme('light')
     else if (item.href) window.open(item.href, '_blank', 'noopener,noreferrer')
     else if (item.to) navigate(item.to)
   }

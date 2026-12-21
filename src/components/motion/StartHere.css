@@ -35,7 +35,7 @@
 
 .start-title {
   font-size: var(--fs-h3, 1.35rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   margin: 0;
   text-wrap: balance;
@@ -70,7 +70,8 @@
   margin-top: var(--s-4, 1rem);
 }
 
-/* Quiet text actions: Preview (a toggle) and the secondary links. */
+/* Quiet text actions: Preview (a toggle) and the secondary links.
+   The selected Preview shows as accent text with a solid underline, and its row as a surface step: no dot. */
 .start-link {
   display: inline-flex;
   align-items: center;
@@ -93,13 +94,7 @@
 .start-preview[aria-pressed='true'] {
   color: var(--accent);
   text-decoration-color: currentColor;
-}
-.start-preview[aria-pressed='true']::before {
-  content: '';
-  width: 0.5em;
-  height: 0.5em;
-  border-radius: 50%;
-  background: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .start-stage { min-width: 0; }

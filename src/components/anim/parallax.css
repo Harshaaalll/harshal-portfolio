@@ -1,0 +1,44 @@
+/* Subtle parallax (usePointerParallax + .a-parallax / .a-depth). All parallax rules live here.
+   - Pointer: the .a-parallax host gets --px / --py (-1..1) from the hook; each .a-depth layer
+     translates by --px × --depth × --par-max (default 6px). Static rule, no keyframes.
+   - Scroll: as a layer leaves the top of the viewport it drifts by --depth × --par-scroll (6px).
+   A layer moves at most about 12px in all. Fine pointers only, never under reduced motion; the
+   pointer uses the `translate` property and the scroll uses `transform`, so they add up cleanly. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .a-parallax .a-depth {
+    translate:
+      calc(var(--px, 0) * var(--depth, 1) * var(--par-max, 6px))
+      calc(var(--py, 0) * var(--depth, 1) * var(--par-max, 6px));
+    transition: translate var(--dur-long, 420ms) var(--ease);
+  }
+  @supports (animation-timeline: view()) {
+    .a-parallax .a-depth {
+      animation: a-par-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    @keyframes a-par-scroll {
+      from { transform: none; }
+      to { transform: translateY(calc(var(--depth, 1) * var(--par-scroll, 6px))); }
+    }
+  }
+}
+
+/* Hero: the avatar is the far layer, the profile card on its screen sits a little nearer. */
+.a-depth-near { --depth: -0.5; }
+
+/* Colophon demo: two labelled layers. */
+.a-par-demo {
+  display: grid;
+  gap: var(--s-2, 8px);
+  justify-items: start;
+}
+.a-par-demo .a-depth {
+  padding: var(--s-2, 8px) var(--s-3, 12px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm, 8px);
+  background: var(--surface);
+}
+.a-par-demo .a-depth-near { background: var(--surface-2); }
+
+.motion-off .a-depth { translate: none; transform: none; animation: none; transition: none; }

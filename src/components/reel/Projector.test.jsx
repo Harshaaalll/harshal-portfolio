@@ -116,3 +116,36 @@ describe('Projector under reduced motion', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+describe('Projector motion: lamp, flip-book, push-in', () => {
+  const css = read('./projector.css').replace(/\/\*[\s\S]*?\*\//g, '')
+
+  it('wraps the beam in a decorative lamp and gives the wall nothing extra to announce', () => {
+    const html = render(h(Projector, { slug: 'sanwaad' }))
+    expect(html).toMatch(/<div class="projector-lamp" aria-hidden="true"><div class="projector-beam"><\/div><\/div>/)
+    expect(html).toContain('<div class="projector-screen">')
+  })
+
+  it('Run the demo stays a real link (new tab and middle click still work)', () => {
+    const html = render(h(Projector, { slug: 'regrag' }))
+    expect(html).toMatch(/<a class="btn btn-primary projector-run" href="\/projects\/regrag"[^>]*>Run the demo<\/a>/)
+    expect(read('./Projector.jsx')).toMatch(/shouldPushIn\(e, \{ doc: globalThis\.document, reduced \}\)/)
+  })
+
+  it('frames flip around the left edge, only without reduced motion, never from invisible', () => {
+    const frame = renderToStaticMarkup(
+      h(Frame, { p: projectBySlug.sanwaad, frame: 1, total: 6, steps: projectorSteps.sanwaad.steps, chips: [] }),
+    )
+    expect(frame).toContain('class="projector-frame m-flip-enter projector-flip"')
+    const block = css.slice(css.indexOf('@media (prefers-reduced-motion: no-preference)'))
+    expect(block).toMatch(/\.projector-screen > \.projector-flip\.m-flip-enter \{[^}]*transform-origin: left center;[^}]*animation-name: pj-flip;[^}]*var\(--dur-long, 420ms\)/)
+    const kf = css.match(/@keyframes pj-flip\s*\{\s*from\s*\{([^}]*)\}/)[1]
+    expect(kf).toMatch(/opacity: 0\.3/)
+    expect(kf).toMatch(/perspective\(900px\) rotateY\(75deg\)/)
+    expect(css.indexOf('pj-flip')).toBeGreaterThan(css.indexOf('@media (prefers-reduced-motion: no-preference)'))
+  })
+
+  it('hides the lamp with the beam on narrow screens', () => {
+    expect(css).toMatch(/@media \(max-width: 900px\)[\s\S]*\.projector-lamp \{ display: none; \}/)
+  })
+})

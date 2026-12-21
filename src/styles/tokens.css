@@ -103,7 +103,9 @@
 
   --radius: 14px;
   --radius-sm: 8px;
-  /* Buttons, tabs and segmented controls. Pills (--pill) are for chips and status only. */
+  /* Radius by size: chips 8, buttons, tabs and segmented controls 10, cards 14.
+     Pills (--pill) are for status badges only (a real pill: one short word in a hairline). */
+  --radius-chip: 8px;
   --radius-ctl: 10px;
   --pill: 999px;
 
@@ -111,7 +113,8 @@
   /* Numbers, the terminal card and code. Self-hosted via @fontsource-variable/jetbrains-mono. */
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 
-  /* Type scale: weights are 400 / 500 / 600 (display heads 650) */
+  /* Type scale: weights are 400 / 500; 600 only for rare emphasis (button labels, key figures, the wordmark).
+     Hierarchy comes from size and colour, so headings are 500. */
   --fs-h1: clamp(2.4rem, 5vw, 4rem);
   --fs-h2: clamp(1.7rem, 3.2vw, 2.4rem);
   --fs-h3: 1.6rem;

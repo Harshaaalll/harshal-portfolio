@@ -1,11 +1,20 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import CopyEmail from './reel/CopyEmail.jsx'
+import SayHello from './anim/SayHello.jsx'
 import { links } from '../lib/links.js'
 
 const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>
 
-/** Shared by Home, demo pages, system design pages, the colophon and 404, so contact is one click from anywhere. */
-export default function Footer() {
+const isHome = (path) => path === '/' || path.startsWith('/hi/')
+
+/**
+ * Shared by Home, demo pages, system design pages, the colophon and 404, so contact is one click from anywhere.
+ * The "Say hello" strip sits above the contact links on the home page only (`/` and `/hi/:company`);
+ * pass `sayHello` to force it on or off.
+ */
+export default function Footer({ sayHello }) {
+  const { pathname } = useLocation()
+  const showHello = sayHello ?? isHome(pathname)
   const toTop = (e) => {
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -14,6 +23,7 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-stack">
+        {showHello && <SayHello />}
         <div className="footer-contact">
           <CopyEmail compact />
           <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
@@ -38,8 +48,8 @@ export default function Footer() {
           </a>
         </div>
         <p className="footer-colophon">
-          Built with an anti-slop design audit, one shared motion library and one scroll scene. Demos run in your
-          browser where they can. <Link to="/colophon">How this site is built</Link>
+          Built with an anti-slop design audit and one shared motion library. Demos run in your browser where they
+          can. <Link to="/colophon">How this site is built</Link>
         </p>
       </div>
     </footer>

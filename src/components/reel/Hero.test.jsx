@@ -44,6 +44,27 @@ describe('Hero shortcut to proof', () => {
   it('wraps the profile card in the avatar, plus a badge for phones', () => {
     expect(html).toContain('class="avatar"')
     expect(html).toContain('class="avatar-badge"')
-    expect(html).toMatch(/class="avatar-lid"><figure class="terminal"/)
+    expect(html).toMatch(/class="avatar-lid"><div class="a-depth a-depth-near"><figure class="terminal"/)
+  })
+})
+
+describe('Hero animations (round 2)', () => {
+  it('keeps the sub sentence as plain text with two decorative stickers beside rulebook and the test phrase', () => {
+    const sub = html.match(/<p class="hero-sub[^>]*>([\s\S]*?)<\/p>/)[1]
+    expect(text(sub).replace(/ \./, '.')).toBe('I read the rulebook first, then build agents that work inside it, and test them until I trust them.')
+    const stickers = [...sub.matchAll(/<span class="a-sticker a-sticker-(\w+)"[^>]*aria-hidden="true"/g)].map((m) => m[1])
+    expect(stickers).toEqual(['rulebook', 'check'])
+    expect(sub).toMatch(/rulebook<span class="a-sticker/)
+  })
+  it('makes the avatar card a parallax host with a far and a near layer', () => {
+    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:5"><div class="a-depth"><div class="avatar">/)
+    expect(src).toContain('usePointerParallax(cardRef)')
+  })
+  it('draws the name under the card, below the h1 in the DOM, with a text alternative', () => {
+    const sign = html.match(/<p class="a-sign">([\s\S]*?)<\/p>/)
+    expect(sign).not.toBeNull()
+    expect(sign[1]).toMatch(/<span class="sr-only">Harshal<\/span><svg class="a-sign-svg"[^>]*aria-hidden="true"/)
+    expect(html.indexOf('a-sign')).toBeGreaterThan(html.indexOf('</h1>'))
+    expect(html.indexOf('a-sign')).toBeGreaterThan(html.indexOf('class="avatar"'))
   })
 })

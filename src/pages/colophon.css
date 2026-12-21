@@ -3,7 +3,7 @@
 .colo-head { padding-top: var(--s-12, 3rem); }
 .colo-head h1 {
   font-size: var(--fs-h2, 2.2rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -18,7 +18,7 @@
 .colo-section { padding-top: var(--s-12, 3rem); }
 .colo-section h2 {
   font-size: var(--fs-h3, 1.4rem);
-  font-weight: 600;
+  font-weight: 500;
 }
 .colo-rules {
   margin: var(--s-4, 1rem) 0 0;

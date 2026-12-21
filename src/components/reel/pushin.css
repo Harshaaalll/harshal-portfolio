@@ -1,0 +1,25 @@
+/* Push-in to the demo. JS: pushIn() in pushin-transition.js. Nothing here applies until JS adds the classes.
+   .projector.is-pushing  lifts the projector band above the page while its wall scales up to fill the viewport.
+   html.is-pushin         names the old (zoomed) wall so the view transition keeps it on top and fades it out,
+                          still growing a little, while the demo page fades in underneath. The demo title row
+                          (.pushin-target in DemoLayout) is not named: morphing the full-screen wall down into a
+                          small title read as zoom in, then zoom out. */
+
+.projector.is-pushing { position: relative; z-index: 70; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-pushin .projector-screen { view-transition-name: pushin-wall; }
+
+  :root.is-pushin::view-transition-group(pushin-wall) { animation: none; }
+  :root.is-pushin::view-transition-old(pushin-wall) {
+    animation: pushin-out var(--dur-long, 420ms) var(--ease) both;
+  }
+  @keyframes pushin-out {
+    to { opacity: 0; transform: scale(1.06); }
+  }
+  :root.is-pushin::view-transition-old(root),
+  :root.is-pushin::view-transition-new(root) {
+    animation-duration: var(--dur-short, 220ms);
+    animation-timing-function: var(--ease);
+  }
+}

@@ -4,7 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 import Nav from '../components/Nav.jsx'
 import Footer from '../components/Footer.jsx'
 import { links } from '../lib/links.js'
-import { stagger, usePausableLoop, useReveal, useInView } from '../lib/motion/index.js'
+import { stagger, usePausableLoop, useReveal, useInView, usePointerParallax } from '../lib/motion/index.js'
+import Signature from '../components/anim/Signature.jsx'
+import Sticker from '../components/anim/Sticker.jsx'
+import ScrollLit from '../components/anim/ScrollLit.jsx'
+import SayHello from '../components/anim/SayHello.jsx'
+import '../components/anim/parallax.css'
 import './colophon.css'
 
 const REPO = `${links.github}/harshal-portfolio`
@@ -89,6 +94,17 @@ function FlipDemo({ motionOff }) {
   )
 }
 
+function ParallaxDemo({ motionOff }) {
+  const ref = useRef(null)
+  usePointerParallax(ref, { enabled: !motionOff })
+  return (
+    <div ref={ref} className="a-parallax a-par-demo colo-sample">
+      <span className="a-depth">Far layer</span>
+      <span className="a-depth a-depth-near">Near layer</span>
+    </div>
+  )
+}
+
 export function ColophonContent() {
   const [motionOff, setMotionOff] = useState(false)
   const [replay, setReplay] = useState(0)
@@ -98,7 +114,8 @@ export function ColophonContent() {
         <h1 id="colophon-h">How this site is built</h1>
         <p className="colo-lede">
           This site was shaped by a design audit against AI-looking defaults, a shared motion library that every
-          page copies from, and a single scroll scene. This page shows each of them.
+          page copies from, and a few animations taken as ideas from reference reels and redrawn for this site.
+          This page shows each of them.
         </p>
       </header>
 
@@ -188,6 +205,55 @@ export function ColophonContent() {
             </figcaption>
             <FlipDemo motionOff={motionOff} />
           </figure>
+
+          <figure className="colo-demo">
+            <figcaption>
+              <code>Signature</code>: the name drawn as one hand-drawn line, once, then it settles.
+            </figcaption>
+            <div className="colo-sample">
+              <Signature key={`n${replay}`} />
+            </div>
+          </figure>
+
+          <figure className="colo-demo">
+            <figcaption>
+              <code>Sticker</code> with <code>usePopIn</code>: a small sticker pops in beside a key word once, and
+              wiggles on hover.
+            </figcaption>
+            <p key={`p${replay}`} className="colo-sample">
+              Read the rulebook
+              <Sticker kind="rulebook" enabled={!motionOff} />, speak with a voice
+              <Sticker kind="wave" tilt={-4} enabled={!motionOff} />, and test it
+              <Sticker kind="check" tilt={5} enabled={!motionOff} />.
+            </p>
+          </figure>
+
+          <figure className="colo-demo">
+            <figcaption>
+              <code>ScrollLit</code> with <code>splitWords</code>: words light up in reading order as the
+              paragraph scrolls through the viewport. CSS alone; without scroll timelines it is simply lit.
+            </figcaption>
+            <ScrollLit className="colo-sample">
+              Each word starts dim and lights up a moment after the one before it, so the paragraph reads in as
+              you scroll. Screen readers still hear one plain sentence.
+            </ScrollLit>
+          </figure>
+
+          <figure className="colo-demo">
+            <figcaption>
+              <code>usePointerParallax</code> with <code>.a-depth</code>: layers shift a few pixels with the
+              mouse and with scroll. Mouse and trackpad only, never on touch.
+            </figcaption>
+            <ParallaxDemo motionOff={motionOff} />
+          </figure>
+
+          <figure className="colo-demo">
+            <figcaption>
+              <code>SayHello</code>: an endless strip with a Pause button. It also pauses on hover, on focus and
+              off screen, and stands still under reduced motion.
+            </figcaption>
+            <SayHello motionOff={motionOff} />
+          </figure>
         </div>
         <p>
           <button type="button" className="btn btn-sm" onClick={() => setReplay((n) => n + 1)}>
@@ -199,8 +265,9 @@ export function ColophonContent() {
       <section className="container colo-section" aria-labelledby="colo-lib-h">
         <h2 id="colo-lib-h">The library</h2>
         <p className="colo-sub">
-          New motion starts from the library instead of new keyframes: copy, don&apos;t rebuild. The rules are one scroll
-          scene per page, no parallax, and no loop without a pause control.
+          New motion starts from the library instead of new keyframes: copy, don&apos;t rebuild. The rules are
+          transform and opacity only (the dark-mode switch also dims the page with a brightness filter), parallax
+          of a few pixels for mouse users only, and no loop without a pause control.
         </p>
         <ul className="colo-credits">
           <li>

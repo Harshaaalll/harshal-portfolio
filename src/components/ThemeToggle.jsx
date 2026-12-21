@@ -1,5 +1,6 @@
 import { useId } from 'react'
-import { useTheme } from '../lib/theme.js'
+import { switchTheme, useTheme } from '../lib/theme.js'
+import './reel/lights.css'
 
 const RAYS = [0, 45, 90, 135, 180, 225, 270, 315]
 
@@ -27,13 +28,14 @@ export function ThemeIcon({ theme }) {
   )
 }
 
+/** Light/Dark buttons. Switching to dark plays "lights out + projector on" (src/lib/theme.js, reel/lights.css). */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useTheme()
+  const [theme] = useTheme()
   return (
     <div className="theme-toggle" role="group" aria-label="Colour theme">
       <ThemeIcon theme={theme} />
       {['light', 'dark'].map((t) => (
-        <button key={t} type="button" aria-pressed={theme === t} onClick={() => setTheme(t)}>
+        <button key={t} type="button" aria-pressed={theme === t} onClick={() => switchTheme(t)}>
           {t === 'light' ? 'Light' : 'Dark'}
         </button>
       ))}

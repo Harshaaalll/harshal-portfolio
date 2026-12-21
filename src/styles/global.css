@@ -32,7 +32,7 @@ body {
 h1, h2, h3, h4 {
   line-height: 1.15;
   margin: 0;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
@@ -103,7 +103,7 @@ button { font: inherit; color: inherit; }
 .section-head { margin-bottom: var(--s-8); }
 .section-head h2 {
   font-size: var(--fs-h2);
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.025em;
 }
 .section-head p {
@@ -180,7 +180,7 @@ button { font: inherit; color: inherit; }
 .chip {
   display: inline-block;
   padding: var(--s-1) var(--s-2);
-  border-radius: var(--pill);
+  border-radius: var(--radius-chip);
   background: var(--surface-2);
   color: var(--muted);
   font-size: 0.78rem;

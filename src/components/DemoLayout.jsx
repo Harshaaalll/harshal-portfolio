@@ -45,7 +45,7 @@ export default function DemoLayout({ project: p, view = 'demo', children }) {
 
       <main id="main" tabIndex={-1} className="demo-main">
         <div className="container">
-          <div className="demo-title-row">
+          <div className="demo-title-row pushin-target">
             <div>
               <span className="eyebrow demo-category">{p.category}</span>
               <h1 className="demo-title">{p.title}</h1>

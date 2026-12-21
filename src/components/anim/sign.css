@@ -1,0 +1,46 @@
+/* Hand-drawn name (Signature.jsx). Drawn in once, then a small settle. Off under reduced motion
+   and under the colophon's .motion-off switch: the name is then simply fully drawn.
+   Animates stroke-dashoffset (the drawing) and transform (the settle) only. */
+.a-sign {
+  display: flex;
+  justify-content: flex-end;
+  margin: var(--s-3, 12px) 0 0;
+}
+.a-sign-svg {
+  display: block;
+  width: min(150px, 45%);
+  height: auto;
+  overflow: visible;
+  transform-origin: left center;
+}
+.a-sign-stroke {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.a-sign-under { stroke: var(--muted); stroke-width: 1.75; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a-sign-stroke {
+    stroke-dasharray: 1 1;
+    animation: a-sign-draw calc(var(--dur-long, 420ms) * var(--d, 1)) var(--ease) both;
+    animation-delay: calc(var(--sign-delay, 900ms) + var(--dur-long, 420ms) * var(--at, 0));
+  }
+  .a-sign-svg {
+    animation: a-sign-settle var(--dur-long, 420ms) var(--ease) both;
+    animation-delay: calc(var(--sign-delay, 900ms) + var(--dur-long, 420ms) * 4.2);
+  }
+  @keyframes a-sign-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes a-sign-settle {
+    from { transform: rotate(-2deg) translateY(2px); }
+    to { transform: none; }
+  }
+}
+
+.motion-off .a-sign-stroke,
+.motion-off .a-sign-svg { animation: none; }

@@ -1,0 +1,39 @@
+/* Sticker pops (Sticker.jsx + usePopIn). Visible by default; JS adds .is-armed only when it can
+   reveal it, then .is-in plays one pop (scale + slight turn). Hover wiggles once (fine pointers).
+   Transform and opacity only. Off under reduced motion and the colophon's .motion-off switch. */
+.a-sticker {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  margin-inline: 0.12em 0.04em;
+  vertical-align: -0.26em;
+  rotate: var(--tilt, -6deg);
+}
+.a-sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.st-paper { fill: var(--accent-soft); stroke: var(--border-strong); stroke-width: 1; }
+.st-ink { fill: none; stroke: var(--text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.st-fill { fill: var(--surface); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .a-sticker.is-armed:not(.is-in) { opacity: 0; transform: scale(0.4); }
+  .a-sticker.is-armed.is-in {
+    animation: a-pop var(--dur-long, 420ms) var(--ease) both;
+    animation-delay: var(--pop-delay, 0ms);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .a-sticker:hover svg { animation: a-wiggle var(--dur-long, 420ms) var(--ease); }
+  }
+  @keyframes a-pop {
+    from { opacity: 0; transform: scale(0.4) rotate(-14deg); }
+    60% { opacity: 1; transform: scale(1.12) rotate(4deg); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes a-wiggle {
+    30% { transform: rotate(-9deg); }
+    65% { transform: rotate(6deg); }
+    to { transform: none; }
+  }
+}
+
+.motion-off .a-sticker { opacity: 1; transform: none; animation: none; }
+.motion-off .a-sticker svg { animation: none; }

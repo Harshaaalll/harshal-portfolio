@@ -1,7 +1,8 @@
 /* Projector (F2): a dark room band, a small projector, one flat beam and a lit wall.
    Room tokens come from tokens.css; the fallbacks keep it working before they exist.
    The beam's scroll-driven opening lives in motion.css (.projector .projector-beam); the frame
-   enter is .m-flip-enter. Nothing here loops. */
+   enter is .m-flip-enter, turned into a page flip here (.projector-flip). The lamp wraps the beam so the
+   power-on in lights.css can fade it without touching the beam's scroll animation. Nothing here loops. */
 
 .projector {
   --pj-bg: var(--room-bg, var(--term-bg));
@@ -31,12 +32,17 @@
 .pj-dot { fill: var(--pj-muted); }
 
 /* One clip-path trapezoid from the lens (x 68 of 72 = 4.25rem) to the wall. Single hue, low alpha. */
-.projector-beam {
+.projector-lamp {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 4.25rem;
   width: 2.25rem;
+  pointer-events: none;
+}
+.projector-beam {
+  position: absolute;
+  inset: 0;
   background: var(--beam, color-mix(in srgb, var(--pj-text) 10%, transparent));
   clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
   pointer-events: none;
@@ -74,7 +80,7 @@
 .projector-step-title {
   margin: 0;
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   overflow-wrap: break-word;
 }
@@ -132,12 +138,28 @@
 @media (max-width: 900px) {
   .projector-rig { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3, 12px); }
   .projector-device { width: 3rem; }
+  .projector-lamp { display: none; }
   .projector-beam { display: none; }
   .projector-screen { grid-column: 1; }
 }
 @media (max-width: 420px) {
   .projector-run { margin-left: 0; }
 }
+/* Flip-book: each new frame swings in around its left edge like a page landing on the stack. The page
+   turns away from the viewer (positive rotateY), so it never grows past the wall. Starts at opacity 0.3,
+   never invisible. Overrides only the name and length of .m-flip-enter's animation (motion.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .projector-screen > .projector-flip.m-flip-enter {
+    transform-origin: left center;
+    animation-name: pj-flip;
+    animation-duration: var(--dur-long, 420ms);
+  }
+  @keyframes pj-flip {
+    from { opacity: 0.3; transform: perspective(900px) rotateY(75deg); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .projector .projector-beam { animation: none; transform: none; opacity: 1; }
 }
