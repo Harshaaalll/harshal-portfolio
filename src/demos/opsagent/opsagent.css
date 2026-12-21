@@ -6,7 +6,7 @@
 @media (max-width: 900px) { .op-grid { grid-template-columns: 1fr; } }
 .op-side { display: grid; gap: 1rem; min-width: 0; }
 .op-panel, .op-approval { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; display: grid; gap: 0.7rem; min-width: 0; animation: op-in 0.4s var(--ease) both; }
-.op-h { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--op-blue-text); font-weight: 650; margin: 0; }
+.op-h { font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 0; }
 .op-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
 .op-browser { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--surface); }
 .op-chrome { display: flex; gap: 0.75rem; align-items: center; padding: 0.5rem 0.75rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }

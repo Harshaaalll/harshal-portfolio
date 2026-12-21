@@ -18,6 +18,7 @@ export default function Nav() {
             <li>
               <a href={links.resume} target="_blank" rel="noopener noreferrer">
                 Résumé <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

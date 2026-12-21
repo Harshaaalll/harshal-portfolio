@@ -12,7 +12,6 @@ export default function AboutSection() {
     <section id="about" className="section" aria-labelledby="about-h">
       <div ref={ref} className="container about">
         <div>
-          <span className="eyebrow">About the engineer</span>
           <h2 id="about-h">Harshal Bhambhani</h2>
           <p className="about-lead">I build voice and LLM agents for finance, where every answer has to <Mark>respect a rule</Mark>.</p>
         </div>
@@ -30,9 +29,11 @@ export default function AboutSection() {
           <div className="about-links">
             <a className="btn btn-primary" href={links.resume} target="_blank" rel="noopener noreferrer">
               View résumé <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <a className="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">
               LinkedIn <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
           <dl className="contact-list">
@@ -46,7 +47,9 @@ export default function AboutSection() {
             </div>
             <div>
               <dt>GitHub</dt>
-              <dd><a href={links.github} target="_blank" rel="noopener noreferrer">github.com/Harshaaalll</a></dd>
+              <dd><a href={links.github} target="_blank" rel="noopener noreferrer">
+                github.com/Harshaaalll<span className="sr-only"> (opens in a new tab)</span>
+              </a></dd>
             </div>
           </dl>
         </div>

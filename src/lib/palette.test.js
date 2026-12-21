@@ -16,6 +16,13 @@ describe('buildPaletteItems', () => {
     expect(items.find((i) => i.label === 'Résumé').href).toBe(links.resume)
   })
 
+  it('links Start here first and the colophon page', () => {
+    expect(items[0]).toMatchObject({ id: 'sec-start', label: 'Start here', to: '/#start' })
+    expect(items.find((i) => i.id === 'sec-colophon')).toMatchObject({ label: 'How this site is built', to: '/colophon' })
+    expect(filterItems(items, 'colophon').map((i) => i.id)).toEqual(['sec-colophon'])
+    expect(filterItems(items, 'start here').map((i) => i.id)).toContain('sec-start')
+  })
+
   it('offers the opposite theme', () => {
     const dark = buildPaletteItems({ projects, statusOf, links, theme: 'dark' })
     expect(dark.some((i) => i.action === 'theme-light')).toBe(true)

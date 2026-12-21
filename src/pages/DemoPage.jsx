@@ -6,6 +6,7 @@ import { Stepper } from '../components/demo-kit.jsx'
 import { DemoBoundary, DemoInProgress, Loading, LoadError } from '../components/DemoStatus.jsx'
 import { useDemo } from '../lib/useDemo.js'
 import NotFound from './NotFound.jsx'
+import NowBuilding from '../components/reel/NowBuilding.jsx'
 
 export default function DemoPage() {
   const { slug } = useParams()
@@ -33,6 +34,7 @@ export default function DemoPage() {
           </div>
         </>
       )}
+      <NowBuilding variant="demo" />
     </DemoLayout>
   )
 }

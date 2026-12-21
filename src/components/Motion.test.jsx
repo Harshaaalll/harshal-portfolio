@@ -5,7 +5,6 @@ import { createElement } from 'react'
 import Hero from './Hero.jsx'
 import Mark from './Mark.jsx'
 import ThemeToggle, { ThemeIcon } from './ThemeToggle.jsx'
-import { initSpotlight } from '../lib/spotlight.js'
 
 const css = (name) => readFileSync(new URL(`../styles/${name}`, import.meta.url), 'utf8')
 const tokens = css('tokens.css')
@@ -111,7 +110,7 @@ describe('Project cards: dim the others', () => {
   it('uses :has() inside a mouse-only media query', () => {
     const block = homeCss.split('@media (hover: hover) and (pointer: fine)')[1]
     expect(block).toMatch(/\.project-list:has\(\.project-card:hover, \.project-card:focus-within\)/)
-    expect(block).toMatch(/opacity:\s*0\.55/)
+    expect(block).toMatch(/opacity:\s*0\.7\b/)
   })
 })
 
@@ -127,82 +126,11 @@ describe('Mono font', () => {
   })
 })
 
-function fakeWindow({ fine = true, reduced = false } = {}) {
-  const listeners = {}
-  const rootListeners = {}
-  const props = {}
-  const classes = new Set()
-  const mq = (q) => {
-    const m = { matches: q.includes('reduce') ? reduced : fine, handlers: [], addEventListener: (_, h) => m.handlers.push(h), removeEventListener: () => {} }
-    ;(mq.made ||= {})[q.includes('reduce') ? 'reduced' : 'fine'] = m
-    return m
-  }
-  const root = {
-    style: { setProperty: (k, v) => (props[k] = v) },
-    classList: { add: (...c) => c.forEach((x) => classes.add(x)), remove: (...c) => c.forEach((x) => classes.delete(x)) },
-    addEventListener: (t, h) => (rootListeners[t] = h),
-    removeEventListener: (t) => delete rootListeners[t],
-  }
-  const frames = []
-  const win = {
-    document: { documentElement: root },
-    matchMedia: mq,
-    requestAnimationFrame: (cb) => frames.push(cb),
-    cancelAnimationFrame: () => {},
-    addEventListener: (t, h) => (listeners[t] = h),
-    removeEventListener: (t) => delete listeners[t],
-  }
-  return { win, listeners, rootListeners, props, classes, frames, mq }
-}
-
-describe('Pointer spotlight', () => {
-  it('follows a mouse, batching moves into one frame', () => {
-    const f = fakeWindow()
-    const stop = initSpotlight(f.win)
-    expect(f.classes.has('has-spotlight')).toBe(true)
-    f.listeners.pointermove({ pointerType: 'mouse', clientX: 10.4, clientY: 20 })
-    f.listeners.pointermove({ pointerType: 'mouse', clientX: 30, clientY: 40.6 })
-    expect(f.frames).toHaveLength(1)
-    f.frames[0]()
-    expect(f.props).toEqual({ '--spot-x': '30px', '--spot-y': '41px' })
-    expect(f.classes.has('spot-on')).toBe(true)
-    f.rootListeners.pointerleave()
-    expect(f.classes.has('spot-on')).toBe(false)
-    stop()
-    expect(f.classes.size).toBe(0)
-    expect(f.listeners.pointermove).toBeUndefined()
-  })
-  it('ignores touch input', () => {
-    const f = fakeWindow()
-    initSpotlight(f.win)
-    f.listeners.pointermove({ pointerType: 'touch', clientX: 1, clientY: 1 })
-    expect(f.frames).toHaveLength(0)
-  })
-  it('stays off on touch screens and under reduced motion, and reacts to a setting change', () => {
-    const touch = fakeWindow({ fine: false })
-    initSpotlight(touch.win)
-    expect(touch.classes.has('has-spotlight')).toBe(false)
-
-    const calm = fakeWindow({ reduced: true })
-    initSpotlight(calm.win)
-    expect(calm.classes.has('has-spotlight')).toBe(false)
-    expect(calm.listeners.pointermove).toBeUndefined()
-
-    const live = fakeWindow()
-    initSpotlight(live.win)
-    live.mq.made.reduced.matches = true
-    live.mq.made.reduced.handlers.forEach((h) => h())
-    expect(live.classes.has('has-spotlight')).toBe(false)
-    expect(reducedBlocks(globalCss)).toMatch(/\.has-spotlight body::before \{ display: none; \}/)
-  })
-  it('is a no-op without a window (server render)', () => {
-    expect(initSpotlight(undefined)).toBeTypeOf('function')
-  })
-  it('uses theme tokens, not literal colours, for the glow', () => {
-    const rule = globalCss.match(/\.has-spotlight body::before \{([\s\S]*?)\}/)[1]
-    expect(rule).toContain('var(--spot)')
-    expect(rule).not.toMatch(/#[0-9a-f]{3,6}|rgb\(/i)
-    expect(tokenOf('light', 'spot')).not.toBe(tokenOf('dark', 'spot'))
+describe('Pointer spotlight (removed)', () => {
+  it('is gone: no glow rule, no token, no init call', () => {
+    expect(globalCss).not.toMatch(/has-spotlight|--spot\b/)
+    expect(tokens).not.toMatch(/--spot\b/)
+    expect(readFileSync(new URL('../main.jsx', import.meta.url), 'utf8')).not.toContain('Spotlight')
   })
 })
 

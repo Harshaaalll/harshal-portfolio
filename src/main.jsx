@@ -7,11 +7,10 @@ import './styles/tokens.css'
 import './styles/global.css'
 import './styles/home.css'
 import './styles/demo.css'
+import './styles/motion.css'
 import App from './App.jsx'
-import { initSpotlight } from './lib/spotlight.js'
 
 // Pointer glow behind the page (mouse only, off under reduced motion).
-initSpotlight()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

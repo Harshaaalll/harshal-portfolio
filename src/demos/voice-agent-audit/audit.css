@@ -4,8 +4,7 @@
 .va-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.25rem; align-items: start; }
 @media (max-width: 880px) { .va-grid { grid-template-columns: 1fr; } }
 .va-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem; display: grid; gap: 0.9rem; min-width: 0; }
-.va-h { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pa-violet); font-weight: 650; margin: 0; }
-[data-theme='dark'] .va-h { color: #b3a8f0; }
+.va-h { font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 0; }
 .va-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; align-items: center; }
 .va-meta { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; font-size: 0.85rem; color: var(--muted); }
 .va-time { width: 6.2rem; padding: 0.3rem 0.5rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font: inherit; font-family: var(--font-mono); }
@@ -14,7 +13,7 @@
 .va-turns { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; position: relative; }
 .va-turn { display: grid; gap: 0.3rem; max-width: 88%; animation: va-in 0.35s var(--ease) both; }
 .va-turn.is-borrower { justify-self: end; }
-.va-who { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.va-who { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); letter-spacing: 0; }
 .va-turn.is-borrower .va-who { text-align: right; }
 .va-bubble { padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); line-height: 1.5; font-size: 0.9rem; transition: border-color 0.25s, box-shadow 0.25s, background 0.25s; }
 .va-turn.is-agent .va-bubble { background: color-mix(in srgb, var(--pa-violet) 8%, var(--surface)); border-top-left-radius: 4px; }
@@ -39,7 +38,7 @@
 .va-icon.ok { background: var(--pa-teal); }
 .va-icon.bad { background: var(--pa-rose); }
 .va-icon.wait { background: var(--border); }
-.va-sev { font-size: 0.68rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--muted); }
+.va-sev { font-size: 0.68rem; font-family: var(--font-mono); color: var(--muted); }
 .va-judge { border: 1px dashed var(--border); border-radius: var(--radius-sm); padding: 0.8rem; display: grid; gap: 0.5rem; font-size: 0.86rem; }
 .va-judge dl { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.8rem; margin: 0; }
 .va-judge dt { color: var(--muted); }

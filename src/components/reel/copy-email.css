@@ -1,0 +1,71 @@
+/* CopyEmail: the address as a mailto link and a Copy button, framed as one pill (a status-like control). */
+.copy-email {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1, 4px);
+  max-width: 100%;
+  min-width: 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  background: var(--surface);
+  font-size: 0.92rem;
+}
+.copy-email-link {
+  min-width: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.copy-email-btn {
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-small, 0.85rem);
+  font-weight: 600;
+  cursor: pointer;
+}
+.copy-email-btn:hover { border-color: var(--accent); }
+.copy-email-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Compact: quiet text in the footer, no frame. */
+.copy-email-compact {
+  padding: 0;
+  border: 0;
+  background: none;
+  gap: var(--s-2, 8px);
+}
+.copy-email-compact .copy-email-btn {
+  min-height: 0;
+  padding: 0.1rem 0.55rem;
+  background: none;
+  border-color: var(--border);
+}
+
+/* Footer layout (Footer.jsx renders CopyEmail, so these rules ship with it).
+   Row 1 contact, row 2 the existing links and Back to top, row 3 one muted colophon line. */
+.footer-stack { display: grid; gap: var(--s-4, 16px); min-width: 0; }
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2, 8px) var(--s-5, 20px);
+  font-size: 0.92rem;
+}
+.footer-contact > * { min-width: 0; }
+.footer .footer-inner { flex-wrap: wrap; }
+.footer-colophon {
+  margin: 0;
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: var(--fs-small, 0.85rem);
+  text-wrap: pretty;
+}
+.footer .footer-colophon a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.footer .footer-colophon a:hover { color: var(--text); }

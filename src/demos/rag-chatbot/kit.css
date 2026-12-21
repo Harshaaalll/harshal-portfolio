@@ -2,14 +2,14 @@
 .dk { --dk-gap: 1rem; color: var(--text); font-size: 0.95rem; }
 .dk *, .dk *::before, .dk *::after { box-sizing: border-box; }
 .dk-top { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: var(--dk-gap); }
-.dk-top-label { font-size: var(--fs-eyebrow, 0.72rem); text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); font-weight: 650; margin-right: 0.25rem; }
+.dk-top-label { font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; margin-right: 0.25rem; }
 .dk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--dk-gap); align-items: start; }
 .dk-grid.dk-even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 @media (max-width: 860px) { .dk-grid, .dk-grid.dk-even { grid-template-columns: minmax(0, 1fr); } }
 .dk-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); padding: 1rem; box-shadow: var(--shadow); min-width: 0; }
 .dk-panel + .dk-panel { margin-top: var(--dk-gap); }
 .dk-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; margin: 0 0 0.75rem; }
-.dk-head h3 { margin: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 700; }
+.dk-head h3 { margin: 0; font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; }
 .dk-muted { color: var(--muted); }
 .dk-small { font-size: 0.82rem; }
 .dk-mono { font-family: var(--font-mono); font-size: 0.82rem; }
@@ -32,7 +32,7 @@ textarea.dk-input { resize: vertical; min-height: 4.5rem; line-height: 1.5; }
 .dk-field input[type='range'] { accent-color: var(--accent); width: 100%; }
 .dk-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 .dk-table th, .dk-table td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-.dk-table th { color: var(--muted); font-weight: 650; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.dk-table th { color: var(--muted); font-weight: 650; font-size: 0.76rem; letter-spacing: 0; }
 .dk-scroll { overflow-x: auto; }
 .dk-bar { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; }
 .dk-bar > span { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.5s var(--ease, ease); }

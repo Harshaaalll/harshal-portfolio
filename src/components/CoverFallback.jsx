@@ -1,6 +1,6 @@
 import { accentVar } from '../lib/links.js'
 
-/** Used when a project has no designed cover yet: accent panel, big title, slow-moving grid. */
+/** Used when a project has no designed cover yet: accent panel, big title, still grid. */
 export default function CoverFallback({ project }) {
   return (
     <div className="cover-fallback" style={{ '--c': accentVar(project.accent) }} aria-hidden="true">

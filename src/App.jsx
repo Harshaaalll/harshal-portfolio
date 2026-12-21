@@ -8,6 +8,7 @@ import NotFound from './pages/NotFound.jsx'
 
 const DemoPage = lazy(() => import('./pages/DemoPage.jsx'))
 const SystemDesignPage = lazy(() => import('./pages/SystemDesignPage.jsx'))
+const Colophon = lazy(() => import('./pages/Colophon.jsx'))
 
 export default function App() {
   return (
@@ -18,6 +19,8 @@ export default function App() {
       <Suspense fallback={<div className="container page-loading"><Loading label="Loading…" /></div>}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/hi/:company" element={<Home />} />
+          <Route path="/colophon" element={<Colophon />} />
           <Route path="/projects/:slug" element={<DemoPage />} />
           <Route path="/projects/:slug/system-design" element={<SystemDesignPage />} />
           <Route path="*" element={<NotFound />} />

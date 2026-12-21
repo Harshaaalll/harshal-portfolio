@@ -5,7 +5,6 @@ const STATUS_LABEL = { live: 'Live', building: 'Building', upcoming: 'Upcoming' 
 export function StatusPill({ status }) {
   return (
     <span className={`pill pill-${status}`}>
-      {status === 'live' && <span className="dot" aria-hidden="true" />}
       {STATUS_LABEL[status] || status}
     </span>
   )

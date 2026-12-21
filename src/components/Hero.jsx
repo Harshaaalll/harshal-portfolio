@@ -1,9 +1,11 @@
 import TerminalCard from './TerminalCard.jsx'
 import Mark from './Mark.jsx'
+import Avatar from './reel/Avatar.jsx'
+import CopyEmail from './reel/CopyEmail.jsx'
 import { links } from '../lib/links.js'
 
 // Each hero line fades and rises in after the one before (CSS `.hero-line`, delay = --i).
-// Marks wait for their line to land before they draw.
+// Order: role 0, h1 lines 1 and 2, sub 3, actions 4, avatar 5. Marks wait for their line to land.
 const line = (i) => ({ '--i': i })
 
 export default function Hero() {
@@ -11,7 +13,10 @@ export default function Hero() {
     <section className="hero" aria-labelledby="hero-h">
       <div className="container hero-inner">
         <div className="hero-text">
-          <span className="eyebrow hero-line" style={line(0)}>AI Engineer · Voice &amp; LLM agents</span>
+          <p className="hero-role hero-line" style={line(0)}>
+            <Avatar variant="badge" />
+            <span>AI engineer building voice and LLM agents for regulated finance</span>
+          </p>
           <h1 id="hero-h">
             <span className="hero-line" style={line(1)}>Messy, regulated processes.</span>
             <span className="hero-h-accent hero-line" style={line(2)}>
@@ -23,19 +28,19 @@ export default function Hero() {
             <Mark delay={950}>test them until I trust them</Mark>.
           </p>
           <div className="hero-actions hero-line" style={line(4)}>
-            <a className="btn btn-primary" href="#projects">
-              Explore projects <span aria-hidden="true">↓</span>
+            <a className="btn btn-primary" href="#start">
+              Start here
             </a>
-            <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">
-              GitHub <span aria-hidden="true">↗</span>
+            <a className="btn" href={links.resume} target="_blank" rel="noopener noreferrer">
+              Résumé (PDF)<span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a className="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
+            <CopyEmail />
           </div>
         </div>
-        <div className="hero-line hero-card" style={line(5)}>
-          <TerminalCard />
+        <div className="hero-card hero-line" style={line(5)}>
+          <Avatar>
+            <TerminalCard />
+          </Avatar>
         </div>
       </div>
     </section>

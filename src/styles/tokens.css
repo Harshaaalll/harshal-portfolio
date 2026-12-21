@@ -1,26 +1,49 @@
-/* Design tokens (SPEC §3). Every other style reads from these. */
+/* Design tokens (SPEC §3). Every other style reads from these; no hex colours outside this file.
+   Colour tokens live in both theme blocks; scale, spacing and motion tokens are theme-free. */
 :root,
 [data-theme='light'] {
   --bg: #f4f7f8;
   --surface: #ffffff;
   --surface-2: #eef3f4;
+  --surface-3: #e4ecee;
   --text: #0f1f24;
   --muted: #4b5d63;
   --border: #dbe4e7;
+  --border-strong: #b9c8cd;
   --accent: #0e6b5c;
   --accent-soft: #e3f1ed;
   --accent-contrast: #ffffff;
   --term-bg: #0f1f24;
   --term-text: #d9ece6;
   --term-muted: #8fb3a9;
+  --term-accent: #7fd1bd;
+  --term-rule: rgb(255 255 255 / 0.08);
   --skills-bg: #0b3d34;
   --skills-text: #e8f5f0;
   --skills-muted: #a9cfc4;
+  --skills-accent: #7fd1bd;
+  --skills-on-accent: #0b3d34;
+  --skills-rule: rgb(255 255 255 / 0.18);
+  --skills-chip-bg: rgb(255 255 255 / 0.06);
+  --skills-chip-hover: rgb(255 255 255 / 0.14);
+  /* "Building" status, "mixed" mode badge, prepared labels */
+  --warn-text: #8a5a12;
+  --warn-bg: #fbf0dc;
+  /* Projector room (reel): a dark band in both themes */
+  --room-bg: #121a1f;
+  --room-text: #e6eef0;
+  --room-muted: #93a7ad;
+  --beam: rgb(255 244 214 / 0.16);
+  /* Company note on /hi/:company (motion) */
+  --note-bg: #fbf1c9;
+  /* Project accent that replaced violet (checked >= 3:1 on --surface) */
+  --pa-slate: #4f6475;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 14px 32px rgb(0 0 0 / 0.1);
-  /* Motion layer: pointer spotlight glow and highlighter marks (contrast checked in motion.test.js) */
-  --spot: rgb(14 107 92 / 0.08);
+  /* Motion layer: highlighter marks */
   --mark: #c4e6dc;
+  --selection: #c4e6dc;
+  --scrollbar: #b9c8cd;
   color-scheme: light;
 }
 
@@ -28,46 +51,92 @@
   --bg: #0f1418;
   --surface: #161d22;
   --surface-2: #1b242a;
+  --surface-3: #222d34;
   --text: #e8eef0;
   --muted: #9fb0b6;
   --border: #26323a;
+  --border-strong: #3a4a54;
   --accent: #7fd1bd;
   --accent-soft: #16302b;
   --accent-contrast: #0f1418;
   --term-bg: #0a0e11;
   --term-text: #d9ece6;
   --term-muted: #8fb3a9;
+  --term-accent: #7fd1bd;
+  --term-rule: rgb(255 255 255 / 0.08);
   --skills-bg: #0d2e28;
   --skills-text: #e8f5f0;
   --skills-muted: #a9cfc4;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 32px rgb(0 0 0 / 0.45);
-  --spot: rgb(127 209 189 / 0.06);
+  --skills-accent: #7fd1bd;
+  --skills-on-accent: #0b3d34;
+  --skills-rule: rgb(255 255 255 / 0.18);
+  --skills-chip-bg: rgb(255 255 255 / 0.06);
+  --skills-chip-hover: rgb(255 255 255 / 0.14);
+  --warn-text: #f0c47a;
+  --warn-bg: #33270f;
+  --room-bg: #080b0d;
+  --room-text: #e6eef0;
+  --room-muted: #8a9ca2;
+  --beam: rgb(255 244 214 / 0.12);
+  --note-bg: #34301a;
+  --pa-slate: #7f95a6;
+  /* Dark theme: surfaces step instead of casting shadows */
+  --shadow: none;
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.4);
   --mark: #21463e;
+  --selection: #21463e;
+  --scrollbar: #3a4a54;
   color-scheme: dark;
 }
 
 :root {
-  /* Project accent stripes */
+  /* Project accent stripes. `violet` is kept as a name so projects.js `accent: 'violet'` still works;
+     it now points at a slate hue. */
   --pa-teal: #0e8a76;
-  --pa-violet: #6d5bd0;
+  --pa-violet: var(--pa-slate);
   --pa-amber: #c9862b;
   --pa-blue: #2f6fbf;
   --pa-rose: #c2546f;
+  /* Text on a project accent panel (cover fallback) */
+  --on-stripe: #ffffff;
+  --on-stripe-grid: rgb(255 255 255 / 0.16);
 
   --radius: 14px;
   --radius-sm: 8px;
+  /* Buttons, tabs and segmented controls. Pills (--pill) are for chips and status only. */
+  --radius-ctl: 10px;
   --pill: 999px;
 
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   /* Numbers, the terminal card and code. Self-hosted via @fontsource-variable/jetbrains-mono. */
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 
+  /* Type scale: weights are 400 / 500 / 600 (display heads 650) */
   --fs-h1: clamp(2.4rem, 5vw, 4rem);
-  --fs-h2: 2.2rem;
-  --fs-eyebrow: 0.72rem;
+  --fs-h2: clamp(1.7rem, 3.2vw, 2.4rem);
+  --fs-h3: 1.6rem;
+  --fs-small: 0.85rem;
+
+  /* Spacing: 4px steps */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 1.75rem;
+  --s-8: 2rem;
+  --s-9: 2.25rem;
+  --s-10: 2.5rem;
+  --s-11: 2.75rem;
+  --s-12: 3rem;
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --maxw: 1160px;
   --gutter: clamp(1rem, 4vw, 2rem);
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }

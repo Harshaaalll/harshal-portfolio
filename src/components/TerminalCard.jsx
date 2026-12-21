@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { projects } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
-import { prefersReducedMotion } from '../lib/motion.js'
+import { prefersReducedMotion } from '../lib/motion/index.js'
 
 const FIELDS = [
   ['name', 'Harshal Bhambhani'],
@@ -31,12 +31,6 @@ export default function TerminalCard() {
 
   return (
     <figure className="terminal" aria-label="Profile summary">
-      <div className="terminal-bar" aria-hidden="true">
-        <span className="tdot" />
-        <span className="tdot" />
-        <span className="tdot" />
-        <span className="terminal-title">profile.card</span>
-      </div>
       {/* Screen readers get the full text at once; the typing is visual only. */}
       <dl className="sr-only">
         {FIELDS.map(([k, v]) => (
@@ -69,8 +63,7 @@ export default function TerminalCard() {
         {done && <span className="t-caret" />}
       </pre>
       <figcaption className="terminal-foot">
-        <span className="pill-live-dot" aria-hidden="true" />
-        {live} live {live === 1 ? 'demo' : 'demos'} · {building} building
+        {live} live {live === 1 ? 'demo' : 'demos'}, {building} building
       </figcaption>
     </figure>
   )

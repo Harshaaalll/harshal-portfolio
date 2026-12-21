@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { projects, years } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
-import ProjectCard from './ProjectCard.jsx'
+import ProjectRow from './ProjectRow.jsx'
 import { useReveal } from '../lib/motion.js'
 
 const FILTERS = [
@@ -30,9 +30,8 @@ export default function ProjectsSection() {
       <div className="container">
         <div ref={headRef} className="section-head projects-head">
           <div>
-            <span className="eyebrow">Selected work</span>
-            <h2 id="projects-h">Projects</h2>
-            <p>Each one opens as a working demo with its system design. Start anywhere.</p>
+            <h2 id="projects-h">All projects</h2>
+            <p>One line each. Open Details for the full card, or go straight to the demo.</p>
           </div>
           <div className="tabs" role="group" aria-label="Filter projects">
             {FILTERS.map((f) => (
@@ -50,11 +49,11 @@ export default function ProjectsSection() {
               <div className="year-divider">
                 <span>{g.year}</span>
               </div>
-              <div className="project-list">
+              <ul className="project-rows">
                 {g.items.map((p) => (
-                  <ProjectCard key={p.slug} project={p} />
+                  <ProjectRow key={p.slug} project={p} />
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

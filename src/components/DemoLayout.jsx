@@ -6,7 +6,7 @@ import { accentVar } from '../lib/links.js'
 
 /**
  * Shared frame for /projects/:slug and /projects/:slug/system-design.
- * `view`: 'demo' shows a "System design ↗" link; 'design' shows "Launch demo ↗".
+ * `view`: 'demo' shows a "System design" link; 'design' shows "Launch demo".
  */
 export default function DemoLayout({ project: p, view = 'demo', children }) {
   return (
@@ -19,21 +19,23 @@ export default function DemoLayout({ project: p, view = 'demo', children }) {
           <div className="demo-header-actions">
             {view === 'demo' ? (
               <Link className="btn btn-sm" to={`/projects/${p.slug}/system-design`}>
-                System design <span aria-hidden="true">↗</span>
+                System design
               </Link>
             ) : (
               <Link className="btn btn-sm" to={`/projects/${p.slug}`}>
-                Launch demo <span aria-hidden="true">↗</span>
+                Launch demo
               </Link>
             )}
             {p.liveApp && (
               <a className="btn btn-sm" href={p.liveApp} target="_blank" rel="noopener noreferrer">
                 Live app <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
               </a>
             )}
             {p.repo && (
               <a className="btn btn-sm" href={p.repo} target="_blank" rel="noopener noreferrer">
                 Code <span aria-hidden="true">↗</span>
+                <span className="sr-only"> (GitHub, opens in a new tab)</span>
               </a>
             )}
             <ThemeToggle />
@@ -45,7 +47,7 @@ export default function DemoLayout({ project: p, view = 'demo', children }) {
         <div className="container">
           <div className="demo-title-row">
             <div>
-              <span className="eyebrow">{p.category}</span>
+              <span className="eyebrow demo-category">{p.category}</span>
               <h1 className="demo-title">{p.title}</h1>
               <p className="demo-role">{p.role}</p>
             </div>

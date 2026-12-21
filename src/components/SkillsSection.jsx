@@ -26,7 +26,6 @@ export default function SkillsSection() {
         <div ref={ref} className="skills-panel">
           <div className="skills-head">
             <div>
-              <span className="eyebrow skills-eyebrow">Toolbox</span>
               <h2 id="skills-h">Skills, traced to the work</h2>
               <p>Pick a skill to see which projects use it.</p>
             </div>
@@ -41,8 +40,8 @@ export default function SkillsSection() {
 
           <div className="skills-body">
             <ul className="skill-cloud" aria-label="Skills">
-              {visible.map((s, i) => (
-                <li key={s.name} style={{ '--i': i % 7, '--d': `${(i * 0.37) % 3}s` }}>
+              {visible.map((s) => (
+                <li key={s.name}>
                   <button
                     type="button"
                     className="skill-chip"
@@ -68,7 +67,7 @@ export default function SkillsSection() {
                       ) : (
                         <Link to={`/projects/${p.slug}`}>{p.title}</Link>
                       )}
-                      <span className="skill-detail-role"> · {p.role}</span>
+                      <span className="skill-detail-role">{p.role}</span>
                     </li>
                   ))}
                 </ul>

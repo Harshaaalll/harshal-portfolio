@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { prefersReducedMotion } from '../lib/motion.js'
+import { prefersReducedMotion } from '../lib/motion/index.js'
 
 /**
  * Highlighter stroke behind a short phrase, drawn left to right when it scrolls into view.

@@ -5,6 +5,12 @@ import ProjectsSection from '../components/ProjectsSection.jsx'
 import SkillsSection from '../components/SkillsSection.jsx'
 import AboutSection from '../components/AboutSection.jsx'
 import Footer from '../components/Footer.jsx'
+import StartHere from '../components/motion/StartHere.jsx'
+import CompanyNote from '../components/motion/CompanyNote.jsx'
+import Projector from '../components/reel/Projector.jsx'
+import NowBuilding from '../components/reel/NowBuilding.jsx'
+
+const projectorStage = (slug) => <Projector slug={slug} />
 
 export default function Home() {
   useEffect(() => {
@@ -14,12 +20,15 @@ export default function Home() {
     <>
       <Nav />
       <main id="main" tabIndex={-1}>
+        <CompanyNote />
         <Hero />
+        <StartHere stage={projectorStage} />
         <ProjectsSection />
         <SkillsSection />
         <AboutSection />
       </main>
       <Footer />
+      <NowBuilding variant="home" />
     </>
   )
 }

@@ -77,7 +77,7 @@ describe('about: Short / Long switch', () => {
     expect(longText.length).toBeGreaterThan(shortText.length * 2)
     expect(longText).toContain('Electrical and Electronics Engineering, with a minor in Computing & Intelligence')
   })
-  it('never says Computer Science or CGPA', () => {
+  it('never names the wrong degree or CGPA', () => {
     for (const t of [longText, shortText]) {
       expect(t).not.toMatch(/computer science/i)
       expect(t).not.toMatch(/cgpa/i)

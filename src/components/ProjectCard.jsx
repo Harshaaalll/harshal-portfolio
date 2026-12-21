@@ -22,7 +22,8 @@ export default function ProjectCard({ project: p }) {
           {hasDemo ? <Link to={`/projects/${p.slug}`}>{p.title}</Link> : p.title}
         </h3>
         <p className="project-role">
-          {p.role} <span className="muted">· {p.dates}</span>
+          <span className="project-role-name">{p.role}</span>
+          <span className="project-dates">{p.dates}</span>
         </p>
         <p className="project-summary">{p.summary}</p>
 
@@ -49,26 +50,27 @@ export default function ProjectCard({ project: p }) {
         )}
 
         <div className="project-links">
+          {/* One filled button per card; the rest are outline or text actions. */}
           {hasDemo && (
             <Link className="btn btn-sm btn-primary" to={`/projects/${p.slug}`}>
-              Launch demo <span aria-hidden="true">↗</span>
+              Launch demo
             </Link>
           )}
           {hasDemo && (
             <Link className="btn btn-sm" to={`/projects/${p.slug}/system-design`}>
-              System design <span aria-hidden="true">↗</span>
+              System design
             </Link>
           )}
           {p.liveApp && (
-            <a className="btn btn-sm" href={p.liveApp} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-sm btn-text" href={p.liveApp} target="_blank" rel="noopener noreferrer">
               Open live app <span aria-hidden="true">↗</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           )}
           {p.repo && (
-            <a className="btn btn-sm" href={p.repo} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-sm btn-text" href={p.repo} target="_blank" rel="noopener noreferrer">
               Code <span aria-hidden="true">↗</span>
-              <span className="sr-only"> (opens GitHub)</span>
+              <span className="sr-only"> (GitHub, opens in a new tab)</span>
             </a>
           )}
         </div>

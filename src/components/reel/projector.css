@@ -1,0 +1,143 @@
+/* Projector (F2): a dark room band, a small projector, one flat beam and a lit wall.
+   Room tokens come from tokens.css; the fallbacks keep it working before they exist.
+   The beam's scroll-driven opening lives in motion.css (.projector .projector-beam); the frame
+   enter is .m-flip-enter. Nothing here loops. */
+
+.projector {
+  --pj-bg: var(--room-bg, var(--term-bg));
+  --pj-text: var(--room-text, var(--term-text));
+  --pj-muted: var(--room-muted, var(--term-muted));
+  display: grid;
+  gap: var(--s-4, 16px);
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--pj-bg);
+  color: var(--pj-text);
+}
+
+.projector-rig {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 1.75rem;
+  align-items: center;
+  min-width: 0;
+}
+.projector-device { display: block; width: 4.5rem; height: auto; aspect-ratio: 72 / 64; }
+.pj-line { fill: none; stroke: var(--pj-muted); stroke-width: 2.5; stroke-linecap: round; }
+.pj-body { fill: color-mix(in srgb, var(--pj-muted) 30%, var(--pj-bg)); stroke: var(--pj-muted); stroke-width: 2.5; }
+.pj-dot { fill: var(--pj-muted); }
+
+/* One clip-path trapezoid from the lens (x 68 of 72 = 4.25rem) to the wall. Single hue, low alpha. */
+.projector-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 4.25rem;
+  width: 2.25rem;
+  background: var(--beam, color-mix(in srgb, var(--pj-text) 10%, transparent));
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  pointer-events: none;
+}
+
+/* The wall. aspect-ratio acts as a minimum: long step text makes it taller, never clipped. */
+.projector-screen {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--pj-text) 92%, var(--pj-bg));
+  color: var(--pj-bg);
+}
+.projector-frame {
+  display: grid;
+  gap: var(--s-2, 8px);
+  align-content: center;
+  min-width: 0;
+  padding: clamp(1rem, 5%, 2rem);
+}
+.projector-frame-cover { padding: 0; }
+.projector-frame-cover .project-cover { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-sm); }
+.projector-step-n {
+  margin: 0;
+  color: color-mix(in srgb, var(--pj-bg) 68%, var(--pj-text));
+  font-family: var(--font-mono);
+  font-size: var(--fs-small, 0.85rem);
+  font-variant-numeric: tabular-nums;
+}
+.projector-step-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.projector-step-body { margin: 0; max-width: 46ch; line-height: 1.5; text-wrap: pretty; }
+.projector-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2, 8px);
+  margin: var(--s-1, 4px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.projector-chip {
+  min-width: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--pj-bg) 25%, transparent);
+  border-radius: var(--pill);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.projector-chip strong { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.projector-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2, 8px);
+  min-width: 0;
+}
+.projector-ctl {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--pj-text) 30%, transparent);
+  border-radius: var(--radius-ctl, 10px);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.projector-ctl:hover { border-color: var(--pj-text); }
+.projector-ctl[aria-pressed='true'] { background: color-mix(in srgb, var(--pj-text) 16%, transparent); }
+.projector-ctl:focus-visible { outline: 2px solid var(--pj-text); outline-offset: 2px; }
+.projector-count {
+  color: var(--pj-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small, 0.85rem);
+  font-variant-numeric: tabular-nums;
+}
+.projector-run { margin-left: auto; }
+.projector-run:focus-visible { outline: 2px solid var(--pj-text); outline-offset: 2px; }
+.projector-caption { color: var(--pj-muted); font-size: var(--fs-small, 0.85rem); }
+.projector-video { display: block; width: 100%; border-radius: var(--radius-sm); }
+
+@media (max-width: 900px) {
+  .projector-rig { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3, 12px); }
+  .projector-device { width: 3rem; }
+  .projector-beam { display: none; }
+  .projector-screen { grid-column: 1; }
+}
+@media (max-width: 420px) {
+  .projector-run { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projector .projector-beam { animation: none; transform: none; opacity: 1; }
+}

@@ -17,9 +17,11 @@ import { useSyncExternalStore } from 'react'
 /** Builds every palette entry: site sections, theme switch, then each project's pages and links. */
 export function buildPaletteItems({ projects, statusOf, links, theme = 'light' }) {
   const items = [
+    { id: 'sec-start', group: 'Sections', label: 'Start here', to: '/#start', keywords: 'flagship best featured top projects first section' },
     { id: 'sec-projects', group: 'Sections', label: 'Projects', to: '/#projects', keywords: 'work demos section' },
     { id: 'sec-skills', group: 'Sections', label: 'Skills', to: '/#skills', keywords: 'stack tools section' },
     { id: 'sec-about', group: 'Sections', label: 'About', to: '/#about', keywords: 'bio contact email section' },
+    { id: 'sec-colophon', group: 'Sections', label: 'How this site is built', to: '/colophon', keywords: 'colophon design motion library credits' },
     { id: 'sec-resume', group: 'Sections', label: 'Résumé', hint: 'Opens in a new tab', href: links.resume, keywords: 'resume cv pdf' },
     theme === 'dark'
       ? { id: 'theme-light', group: 'Theme', label: 'Switch to light theme', action: 'theme-light', keywords: 'theme colour color mode light' }

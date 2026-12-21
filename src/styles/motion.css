@@ -1,0 +1,87 @@
+/* =====================================================================================
+   Motion library: CSS primitives. Docs: docs/MOTION_LIBRARY.md. JS side: src/lib/motion/.
+   Copy these classes; do not write new keyframes for the same job.
+
+   .m-rise        One settle: fade + 12px rise. With `.reveal` (useReveal) it tunes the
+                  reveal transition; on its own it plays once when the element mounts.
+   .m-stagger     Parent of a list. Each child waits --i × --stagger (set with stagger(i)
+                  from src/lib/motion/stagger.js). Keep the whole run under 500ms.
+   .m-scroll-rise The page's one scroll scene: the element rises from 16px and from
+                  opacity 0.35 (never 0) as it enters the viewport. CSS scroll timeline
+                  only (animation-timeline: view()); no JS, no scroll listener.
+   .m-flip-enter  Flip-book frame enter: 8px rise + fade, --dur-short. Re-key the frame
+                  element to replay it (the projector does this per step).
+   .projector .projector-beam
+                  The projector beam opens (scaleX 0.6 → 1) as the band scrolls in.
+
+   Rules: transform and opacity only. Nothing here loops. Everything sits inside
+   `prefers-reduced-motion: no-preference`, so under `reduce` (and in browsers without
+   scroll timelines, for the scroll scene) every element is simply in its final state.
+   Durations: --dur-micro 120ms, --dur-short 220ms, --dur-long 420ms (tokens.css).
+   ===================================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- .m-rise ---- */
+  .m-rise.reveal {
+    transition:
+      opacity var(--dur-long, 420ms) var(--ease),
+      transform var(--dur-long, 420ms) var(--ease);
+  }
+  .m-rise:not(.reveal) {
+    animation: m-rise var(--dur-long, 420ms) var(--ease) both;
+  }
+
+  /* ---- .m-flip-enter ---- */
+  .m-flip-enter {
+    animation: m-flip var(--dur-short, 220ms) var(--ease) both;
+  }
+
+  /* ---- .m-stagger ----
+     After the primitives above and one step more specific, so their animation shorthand
+     does not reset the delay. Only the reveal transition is staggered, so hover and focus
+     transitions stay instant. */
+  .m-stagger > :nth-child(n) {
+    animation-delay: calc(var(--i, 0) * var(--stagger, 60ms));
+  }
+  .m-stagger > .reveal:not(.is-visible) {
+    transition-delay: calc(var(--i, 0) * var(--stagger, 60ms));
+  }
+
+  @keyframes m-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes m-flip {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* ---- The one scroll scene (F9) ---- */
+  @supports (animation-timeline: view()) {
+    .m-scroll-rise {
+      animation: m-scroll-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    /* Rows of a staggered list start a little later each, by scroll distance, not time. */
+    .m-stagger > .m-scroll-rise {
+      animation-delay: 0s;
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(60% + var(--i, 0) * 6%);
+    }
+    .projector .projector-beam {
+      transform-origin: left center;
+      animation: m-beam linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    @keyframes m-scroll-rise {
+      from { opacity: 0.35; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes m-beam {
+      from { opacity: 0.3; transform: scaleX(0.6); }
+      to { opacity: 1; transform: scaleX(1); }
+    }
+  }
+}

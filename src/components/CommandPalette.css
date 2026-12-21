@@ -66,11 +66,10 @@
 }
 .palette-group + .palette-group { margin-top: 0.35rem; }
 .palette-group-label {
-  font-size: var(--fs-eyebrow);
-  font-weight: 650;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
   padding: 0.55rem 0.7rem 0.3rem;
 }
 .palette-option {

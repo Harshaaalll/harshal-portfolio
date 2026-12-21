@@ -70,7 +70,6 @@ export default function SystemDesign({ design, project }) {
       style={hasToc ? { '--sd-rows': parts.length + 1 } : undefined}
     >
       <header className="sd-head">
-        <span className="eyebrow">System design</span>
         <h2 className="sd-headline">{design.headline}</h2>
         {design.intro && <p className="sd-intro">{design.intro}</p>}
       </header>
@@ -134,7 +133,7 @@ export default function SystemDesign({ design, project }) {
               <ol className="wf-steps">
                 {steps.map((s, i) => (
                   <li key={s.title} className="wf-step card">
-                    <span className="wf-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="wf-num" aria-hidden="true">{i + 1}</span>
                     <h4>{s.title}</h4>
                     <p>
                       <RichText text={s.body} />

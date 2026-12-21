@@ -10,7 +10,7 @@
 .nv-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.25rem; align-items: start; }
 @media (max-width: 900px) { .nv-grid { grid-template-columns: 1fr; } }
 .nv-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem; display: grid; gap: 0.85rem; min-width: 0; }
-.nv-h { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 650; margin: 0; }
+.nv-h { font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 0; }
 .nv-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: space-between; align-items: center; }
 .nv-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .nv-builder { display: grid; gap: 0.7rem; justify-items: start; }
@@ -61,7 +61,7 @@
 .nv-related { display: block; color: var(--muted); }
 .nv-note { font-size: 0.8rem; color: var(--muted); }
 .nv-flag { font-size: 0.78rem; color: var(--muted); border-top: 1px dashed var(--border); padding-top: 0.35rem; }
-.nv-flag span { font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; color: var(--nv-amber-text); margin-right: 0.4rem; }
+.nv-flag span { font-family: var(--font-mono); font-size: 0.68rem; color: var(--nv-amber-text); margin-right: 0.4rem; }
 .nv-eol-count { font-size: 0.85rem; font-weight: 600; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); border: 1px dashed var(--border); }
 .nv-empty { color: var(--muted); font-size: 0.85rem; }
 .nv-empty-big { display: grid; place-items: center; gap: 0.4rem; padding: 2.5rem 1rem; text-align: center; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius); }

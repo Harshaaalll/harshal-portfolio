@@ -1,0 +1,93 @@
+/* Corner widget "Now building" (F4). Fixed bottom-right, z-index 60
+   (scale: nav 50, widget 60, skip link 100, command palette 200). Static: no pulsing dot. */
+
+.now-building {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-2, 8px);
+  max-width: calc(100vw - 2rem);
+}
+
+.nb-pill {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small, 0.85rem);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nb-pill:hover { border-color: var(--accent); }
+.nb-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nb-pill[aria-expanded='true'] { border-color: var(--accent); }
+
+/* Long project names drop to "Now building" on narrow screens (keeps the pill under ~60% of 360px). */
+@media (max-width: 480px) {
+  .nb-name-long { display: none; }
+}
+
+.nb-panel {
+  display: grid;
+  gap: var(--s-3, 12px);
+  width: min(22rem, calc(100vw - 2rem));
+  padding: var(--s-4, 16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lift);
+}
+.nb-panel:focus { outline: none; }
+.nb-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nb-heading { margin: 0; font-weight: 600; }
+.nb-summary { margin: 0; color: var(--muted); font-size: 0.92rem; text-wrap: pretty; }
+.nb-summary strong { color: var(--text); font-weight: 600; }
+.nb-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2, 8px) var(--s-4, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+}
+.nb-links a:not(.btn) { color: var(--text); font-weight: 500; }
+.nb-hide-item { margin-left: auto; }
+.nb-hide {
+  min-height: 2rem;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-ctl, 10px);
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-small, 0.85rem);
+  cursor: pointer;
+}
+.nb-hide:hover { color: var(--text); border-color: var(--muted); }
+.nb-hide:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-panel {
+    transform-origin: bottom right;
+    animation: nb-open var(--dur-short, 220ms) var(--ease) both;
+  }
+  @keyframes nb-open {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Room under the footer so the fixed pill never covers "Back to top". */
+body:has(.now-building) .footer { padding-bottom: calc(2rem + 44px + max(1rem, env(safe-area-inset-bottom))); }

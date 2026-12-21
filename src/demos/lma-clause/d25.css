@@ -9,7 +9,7 @@
   background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1rem;
   box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .06); min-width: 0;
 }
-.d25-h { margin: 0 0 .6rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.d25-h { margin: 0 0 .6rem; font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; }
 .d25-title { margin: 0 0 .4rem; font-size: 1.05rem; }
 .d25-toolbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .d25-note { color: var(--muted); font-size: .85rem; line-height: 1.5; margin: .4rem 0 0; }
@@ -34,7 +34,7 @@
 }
 .d25-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .d25-table th, .d25-table td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-.d25-table th { color: var(--muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.d25-table th { color: var(--muted); font-weight: 600; font-size: .78rem; letter-spacing: 0; }
 .d25-table td.num, .d25-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .d25-scroll { overflow-x: auto; max-width: 100%; }
 .d25-bar { height: .55rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }

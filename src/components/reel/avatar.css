@@ -1,0 +1,95 @@
+/* Illustrated avatar (F3). Flat geometric figure; colours are theme tokens only.
+   The SVG is 320 x 160 user units and always 100% wide, so percentages of the width
+   line the hands up with the top corners of the laptop lid in every size. */
+
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3, 12px);
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.avatar {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.avatar-svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 320 / 160;
+  /* Hands (y 136 to 160) overlap the lid, which starts at y 140: 20 / 320 of the width. */
+  margin-bottom: -6.25%;
+  pointer-events: none;
+}
+.av-line { stroke: var(--text); stroke-width: 3; stroke-linejoin: round; }
+.av-ink { fill: var(--text); }
+.av-paper { fill: var(--surface); }
+.av-shirt { fill: var(--surface-2); }
+.av-cap { fill: var(--accent); }
+.av-arm { fill: none; stroke-linecap: round; }
+.av-arm-out { stroke: var(--text); stroke-width: 16; }
+.av-arm-in { stroke: var(--surface-2); stroke-width: 10; }
+
+/* The open lid: the profile card is its screen. Top padding clears the hands (8% of the width). */
+.avatar-lid {
+  min-width: 0;
+  padding: 8% 3.5% 3.5%;
+  border-radius: var(--radius);
+  background: var(--accent);
+}
+.avatar-lid .terminal {
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-size: max(13px, 0.86rem);
+}
+.avatar-lid .terminal-body { overflow-wrap: anywhere; }
+.avatar-lid .terminal-foot { display: block; font-size: max(13px, 0.8125rem); }
+.avatar-deck {
+  height: 0.75rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background: color-mix(in srgb, var(--accent) 55%, var(--text));
+  clip-path: polygon(2% 0, 98% 0, 100% 100%, 0 100%);
+}
+
+/* Caret: blinks five times after it appears, then stays solid. Never blinks forever. */
+.avatar .t-caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--term-accent, var(--term-muted));
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar .t-caret { animation: av-caret 1s steps(1) 5; }
+  @keyframes av-caret {
+    50% { opacity: 0; }
+  }
+}
+
+/* Badge: only on small phones, beside the role line. */
+.avatar-badge { display: none; }
+
+@media (max-width: 900px) {
+  .avatar { max-width: 300px; }
+}
+@media (max-width: 600px) {
+  .avatar { max-width: none; }
+  .avatar-svg, .avatar-deck { display: none; }
+  .avatar-lid { padding: 0; border-radius: 0; background: none; }
+  .avatar-lid .terminal { border-radius: var(--radius); box-shadow: var(--shadow-lift); }
+  .avatar-badge {
+    display: block;
+    flex: none;
+    width: 48px;
+    height: auto;
+    aspect-ratio: 104 / 84;
+  }
+}

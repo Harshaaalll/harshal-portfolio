@@ -5,15 +5,14 @@
 @media (max-width: 880px) { .ng-grid { grid-template-columns: 1fr; } }
 .ng-side { display: grid; gap: 1.25rem; min-width: 0; }
 .ng-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem; display: grid; gap: 0.8rem; min-width: 0; }
-.ng-h { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a33f59; font-weight: 650; margin: 0; }
-[data-theme='dark'] .ng-h { color: #ec8fa6; }
+.ng-h { font-size: var(--fs-small, 0.85rem); letter-spacing: 0; color: var(--muted); font-weight: 600; margin: 0; }
 .ng-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem; align-items: center; }
 .ng-meta, .ng-small { font-size: 0.8rem; color: var(--muted); }
 .ng-small { display: block; }
 .ng-turns { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
 .ng-turn { display: grid; gap: 0.35rem; animation: ng-in 0.35s var(--ease) both; }
 .ng-turn.is-borrower { justify-self: end; max-width: 88%; }
-.ng-who { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.ng-who { font-size: 0.7rem; font-family: var(--font-mono); color: var(--muted); letter-spacing: 0; }
 .ng-turn.is-borrower .ng-who, .ng-turn.is-borrower .ng-signals { text-align: right; justify-content: flex-end; }
 .ng-bubble { padding: 0.6rem 0.8rem; border-radius: 12px; border-top-right-radius: 4px; border: 1px solid var(--border); background: var(--bg); line-height: 1.5; font-size: 0.9rem; }
 .ng-signals { display: flex; flex-wrap: wrap; gap: 0.3rem; }
