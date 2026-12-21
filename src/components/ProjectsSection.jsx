@@ -9,7 +9,11 @@ const FILTERS = [
   ...years.map((y) => ({ id: String(y), label: String(y), test: (p) => p.year === y })),
   { id: 'live', label: 'Live', test: (p) => statusOf(p) === 'live' },
   { id: 'building', label: 'Building', test: (p) => statusOf(p) === 'building' },
+  // Projects with their own deployed app (projects.js `liveApp`), not just a demo on this site.
+  { id: 'live-apps', label: 'Live apps', test: (p) => Boolean(p.liveApp) },
 ]
+
+export { FILTERS }
 
 export default function ProjectsSection() {
   const [filter, setFilter] = useState('all')

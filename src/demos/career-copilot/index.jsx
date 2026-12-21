@@ -11,9 +11,90 @@ const meta = {
 }
 
 const design = {
-  headline: 'Two paths meet in one dashboard: a resume RAG index for matching, and a job discovery pipeline feeding a tracked funnel.',
+  headline: 'RAG matching and a career funnel',
   intro:
-    'Career Copilot is a Streamlit job-search workspace made of independent modules. The resume is chunked, embedded with MiniLM and stored in a local FAISS index, so job descriptions can be matched against it and cover letters generated with retrieval. Job posts arrive from a scraper or manual paste, go through keyword extraction for ATS gap analysis, and move through a pipeline tracker from lead to offer. Groq-hosted LLaMA 3 handles generation.',
+    'Career Copilot 2.0 is not just another job tracker. It is a Streamlit “career operating system” that turns scattered applications into a data-driven funnel, built from 11 independent modules on LangChain, FAISS and Groq-hosted LLaMA 3. The resume is chunked, embedded with MiniLM and stored in a local FAISS index, so job descriptions can be matched against it and cover letters generated with retrieval. Job posts arrive from a scraper or manual paste, go through keyword extraction for ATS gap analysis, and move through a pipeline tracker from lead to offer.',
+  tldr: {
+    problem:
+      'Job seekers follow a broken routine: apply everywhere, hope for replies, get ghosted, repeat. There is **no data-driven way** to prioritise applications, predict the chance of a response, or optimise a resume for ATS systems.',
+    approach:
+      'Build an **11-module AI operating system**: a Command Center with daily briefings, FAISS-powered resume-to-JD matching, response probability prediction, ghost job detection, a hidden market radar, **ATS keyword optimisation**, interview battle plans, salary intelligence, and RAG-powered cover letter generation.',
+    impact:
+      'A complete career funnel from **Lead → Qualified → Outreach → Interview → Offer** with conversion analytics. AI-scored application priority. ATS optimisation with keyword gap analysis.',
+  },
+  flow: {
+    title: 'Dual-path pipeline: resume RAG index + job board scraping',
+    caption:
+      'The resume is chunked and embedded into a FAISS index for RAG matching. Job descriptions flow through a separate scraping pipeline. Both paths meet at the Command Center dashboard.',
+    stages: [
+      {
+        label: 'Path 1 · Resume RAG index',
+        steps: [
+          { id: 'resume', title: 'Resume PDF', lines: ['Upload + extract'] },
+          { id: 'chunk', title: 'Recursive Chunk', core: true, lines: ['500 chars · 50 overlap', 'MiniLM-L6-v2 embed'] },
+          { id: 'faiss', title: 'FAISS Index', core: true, lines: ['Vector similarity', 'Resume ↔ JD matching'] },
+        ],
+      },
+      {
+        label: 'Path 1 outputs',
+        parallel: true,
+        steps: [
+          { id: 'match', title: 'Match Analysis', lines: ['Opportunity scoring'] },
+          { id: 'cover', title: 'Cover Letter Gen', lines: ['RAG-powered'] },
+        ],
+      },
+      {
+        label: 'Path 2 · Job discovery (runs alongside path 1)',
+        steps: [
+          { id: 'scraper', title: 'Selenium Scraper', core: true, lines: ['LinkedIn · Indeed'] },
+          { id: 'jd', title: 'JD Processing', lines: ['Keyword extraction'] },
+          { id: 'tracker', title: 'Pipeline Tracker', lines: ['Lead → Offer funnel'] },
+        ],
+      },
+      {
+        label: 'Both paths meet',
+        steps: [
+          { id: 'command', title: 'Command Center', core: true, lines: ['Daily AI briefings', 'Conversion analytics'], note: '11 modules unified' },
+        ],
+      },
+    ],
+    links: [
+      { from: 'match', to: 'command', label: 'path 1 joins the dashboard' },
+      { from: 'cover', to: 'command', label: 'path 1 joins the dashboard' },
+    ],
+  },
+  workflow: [
+    {
+      title: 'Upload resume',
+      body: 'PDF upload with text extraction, recursive chunking and MiniLM-L6-v2 embeddings. This builds a FAISS vector index for RAG-powered matching.',
+      tech: ['LangChain', 'FAISS', 'sentence-transformers'],
+    },
+    {
+      title: 'Discover jobs',
+      body: 'Two ways in: a Selenium scraper for LinkedIn and Indeed with anti-detection, or pasting a JD by hand.',
+      tech: ['Selenium', 'BeautifulSoup'],
+    },
+    {
+      title: 'AI match scoring',
+      body: 'FAISS vector similarity between resume chunks and the JD. Response probability is predicted from match strength, company signals and historical patterns.',
+      tech: ['FAISS', 'Groq LLaMA 3'],
+    },
+    {
+      title: 'ATS optimization',
+      body: 'Keyword gap analysis against each JD: finds missing keywords and suggests improvements section by section.',
+      tech: ['NLP keyword extraction'],
+    },
+    {
+      title: 'Generate content',
+      body: 'RAG-powered cover letters, likely interview questions with STAR framework scaffolding, and salary intelligence adjusted for location.',
+      tech: ['LangChain RAG', 'Groq'],
+    },
+    {
+      title: 'Track funnel',
+      body: 'Pipeline stages (Lead → Qualified → Outreach → Interview → Offer) with conversion rates, warm vs cold tracking, and weekly trend snapshots.',
+      tech: ['Streamlit', 'analytics'],
+    },
+  ],
   swimlanes: {
     lanes: ['Resume path', 'Job path', 'AI modules', 'Dashboard'],
     nodes: [
@@ -57,10 +138,40 @@ const design = {
     { entity: 'PipelineEntry', fields: ['job_id', 'stage', 'warm_or_cold', 'updated_at'] },
   ],
   decisions: [
-    { title: 'Local vector store', body: 'FAISS runs in-process with no API cost and is plenty fast at resume scale.' },
-    { title: 'Free hosted LLM', body: 'Groq’s free tier for LLaMA 3 is good enough for structured generation tasks in a personal project.' },
-    { title: 'Independent modules', body: 'Each module (ATS optimiser, matcher, tracker) works alone, so a user can take only what they need.' },
-    { title: 'Central session state', body: 'Many Streamlit modules sharing data caused rerun loops; one state registry initialised at startup fixed it.' },
+    {
+      title: 'Why FAISS over Pinecone',
+      body: 'A local vector store that runs in-process with no API cost, and is plenty fast at resume scale (hundreds of chunks, not millions).',
+    },
+    {
+      title: 'Why Groq over OpenAI',
+      body: 'Groq’s free tier allows 30 requests a minute, and LLaMA 3 quality is close to GPT-3.5 for structured generation tasks, at zero cost for a personal project.',
+    },
+    {
+      title: 'Why Selenium over APIs',
+      body: 'LinkedIn and Indeed do not offer free job search APIs. The scraper uses stealth measures: random delays and user-agent rotation.',
+    },
+    {
+      title: '11 modules, each independent',
+      body: 'Each module (ATS optimiser, matcher, tracker and the rest) works alone, so a user can take only the ATS optimiser without the full pipeline.',
+    },
+    { title: 'Central session state', body: 'Many Streamlit modules sharing data caused rerun loops; one state registry initialised at startup fixed it (see the key insight below).' },
+  ],
+  info: [
+    {
+      title: 'Key results',
+      items: [
+        { text: 'Command Center with AI-generated daily strategy briefings.' },
+        { text: 'RAG matching with an opportunity score for every job.' },
+        { text: 'Ghost job detection and a hidden market radar.' },
+        { text: 'Conversion funnel analytics with stage-to-stage rates.' },
+      ],
+    },
+  ],
+  insights: [
+    {
+      label: 'Key insight',
+      text: 'The biggest lesson was that building 11 modules in Streamlit needs **careful session state management**. Every module shares data (resume index, job pipeline, API keys) through st.session_state, but circular dependencies between modules can cause endless reruns. The fix was a **central state registry** that sets up all shared state once at startup.',
+    },
   ],
   demoDiffers:
     'The browser demo skips embeddings, FAISS, scraping and the LLM. It ranks fictional job posts with TF-IDF cosine similarity and a keyword dictionary, and its bullet suggestions are fixed templates rather than generated text.',

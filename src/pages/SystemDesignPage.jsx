@@ -5,12 +5,15 @@ import DemoLayout from '../components/DemoLayout.jsx'
 import SystemDesign from '../components/SystemDesign.jsx'
 import { Loading, LoadError } from '../components/DemoStatus.jsx'
 import { useDemo } from '../lib/useDemo.js'
+import { useDesignOnly } from '../lib/designOnly.js'
 import NotFound from './NotFound.jsx'
 
 export default function SystemDesignPage() {
   const { slug } = useParams()
   const project = projectBySlug[slug]
   const { state, mod } = useDemo(slug)
+  // No demo folder: fall back to a design-only module, if the project has one.
+  const only = useDesignOnly(slug, state === 'missing')
 
   useEffect(() => {
     if (project) document.title = `${project.title} system design | Harshal Bhambhani`
@@ -18,12 +21,17 @@ export default function SystemDesignPage() {
 
   if (!project) return <NotFound />
 
+  const design = state === 'ready' ? mod?.design : only.state === 'ready' ? only.design : null
+  const loading = state === 'loading' || only.state === 'loading'
+  const failed = state === 'error' || only.state === 'error'
+  const empty = !loading && !failed && !design
+
   return (
     <DemoLayout project={project} view="design">
-      {state === 'loading' && <Loading label="Loading the system design…" />}
-      {state === 'error' && <LoadError />}
-      {state === 'ready' && mod.design && <SystemDesign design={mod.design} />}
-      {(state === 'missing' || (state === 'ready' && !mod.design)) && (
+      {loading && <Loading label="Loading the system design…" />}
+      {failed && <LoadError />}
+      {design && <SystemDesign design={design} project={project} />}
+      {empty && (
         <section className="demo-progress card">
           <span className="pill pill-building">Building</span>
           <h2>System design in progress</h2>

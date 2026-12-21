@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { layoutSwimlanes } from './layout.js'
 
 /** Lanes as columns, nodes stacked by flow order, orthogonal edges with labels. */
-export default function Swimlanes({ data, title }) {
+export default function Swimlanes({ data, title, desc = 'The same content is listed as text under the diagram.' }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const L = layoutSwimlanes(data)
   const marker = `arrow-${uid}`
@@ -15,8 +15,10 @@ export default function Swimlanes({ data, title }) {
         width={L.width}
         height={L.height}
         role="img"
-        aria-label={title || 'Swimlane diagram'}
+        aria-labelledby={`${uid}-title ${uid}-desc`}
       >
+        <title id={`${uid}-title`}>{title || 'Swimlane diagram'}</title>
+        <desc id={`${uid}-desc`}>{desc}</desc>
         <defs>
           <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" className="d-arrowhead" />

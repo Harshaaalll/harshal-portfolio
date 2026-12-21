@@ -2,6 +2,7 @@
 import NvidiaCatalogCover from './NvidiaCatalog.jsx'
 import RegragCover from './Regrag.jsx'
 import VoiceAgentAuditCover from './VoiceAgentAudit.jsx'
+import NegotiationGateCover from './NegotiationGate.jsx'
 import SanwaadCover from './Sanwaad.jsx'
 import OpsagentCover from './Opsagent.jsx'
 import KgRagCover from './KgRag.jsx'
@@ -24,6 +25,7 @@ export const covers = {
   'nvidia-catalog': NvidiaCatalogCover,
   regrag: RegragCover,
   'voice-agent-audit': VoiceAgentAuditCover,
+  'negotiation-gate': NegotiationGateCover,
   sanwaad: SanwaadCover,
   opsagent: OpsagentCover,
   'kg-rag': KgRagCover,

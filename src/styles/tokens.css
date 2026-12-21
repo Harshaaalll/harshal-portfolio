@@ -18,6 +18,9 @@
   --skills-muted: #a9cfc4;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.06);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 14px 32px rgb(0 0 0 / 0.1);
+  /* Motion layer: pointer spotlight glow and highlighter marks (contrast checked in motion.test.js) */
+  --spot: rgb(14 107 92 / 0.08);
+  --mark: #c4e6dc;
   color-scheme: light;
 }
 
@@ -39,6 +42,8 @@
   --skills-muted: #a9cfc4;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 14px 32px rgb(0 0 0 / 0.45);
+  --spot: rgb(127 209 189 / 0.06);
+  --mark: #21463e;
   color-scheme: dark;
 }
 
@@ -55,7 +60,8 @@
   --pill: 999px;
 
   --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+  /* Numbers, the terminal card and code. Self-hosted via @fontsource-variable/jetbrains-mono. */
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 
   --fs-h1: clamp(2.4rem, 5vw, 4rem);
   --fs-h2: 2.2rem;

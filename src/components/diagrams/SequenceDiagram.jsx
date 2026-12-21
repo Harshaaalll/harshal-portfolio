@@ -2,7 +2,7 @@ import { useId } from 'react'
 import { layoutSequence, wrap } from './layout.js'
 
 /** Lifeline diagram: participants across the top, numbered messages down the page. */
-export default function SequenceDiagram({ data, title }) {
+export default function SequenceDiagram({ data, title, desc = 'The same messages are listed as text under the diagram.' }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   const L = layoutSequence(data)
   const marker = `seq-arrow-${uid}`
@@ -16,8 +16,10 @@ export default function SequenceDiagram({ data, title }) {
         width={L.width}
         height={L.height}
         role="img"
-        aria-label={title || 'Sequence diagram'}
+        aria-labelledby={`${uid}-title ${uid}-desc`}
       >
+        <title id={`${uid}-title`}>{title || 'Sequence diagram'}</title>
+        <desc id={`${uid}-desc`}>{desc}</desc>
         <defs>
           <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" className="d-arrowhead" />

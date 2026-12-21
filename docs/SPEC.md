@@ -7,7 +7,7 @@ A portfolio hosted on Vercel, modelled on the layout and interaction style of ht
 Copy the reference's **structure, rhythm and interaction patterns**. Never copy its text, images, code or branding.
 
 ## 2. Hard rules
-1. **Numbers only from `src/data/projects.js`** (which quotes the fact bank). No other number, percentage, count or claim about results anywhere: not in covers, demos, system-design pages or copy. A demo may show numbers it computes live from its own sample data (e.g. a BM25 score), labelled as such.
+1. **Numbers only from `src/data/projects.js`** (which quotes the fact bank; the old portfolio is also an approved source, see `docs/SYSTEM_DESIGN_SPEC.md` §5). No other number, percentage, count or claim about results anywhere: not in covers, demos, system-design pages or copy. A demo may show numbers it computes live from its own sample data (e.g. a BM25 score), labelled as such.
 2. **No API keys, no paid services, no secrets.** Everything runs in the browser on Vercel's static hosting.
 3. **Honest demo modes.** Each demo shows a mode badge: "Runs in your browser", "Mixed: live checks + prepared outputs", or "Replay". Anything not computed live is labelled where it appears ("Prepared output", "Replay of a recorded run"). A rule-based stand-in for a trained model says so ("Rule-based stand-in for the fine-tuned DistilBERT").
 4. **Fictional or public sample data only.** No OTO Capital, Standard Chartered or DG Liger data. Work projects (`origin: 'work'`) say "Re-created on public/fictional data; the original ran on internal data."
@@ -48,6 +48,7 @@ Folder `src/demos/<slug>/` with `index.jsx` default-exporting `{ meta, Demo, des
 - Size: keep each demo's own JS under ~150 KB gzipped (lazy-loaded). Large assets (OCR worker, WASM) load only on demand inside the demo.
 
 ## 6. System design page (shared component `SystemDesign`)
+**Superseded by `docs/SYSTEM_DESIGN_SPEC.md`** (page order, full schema, KPIs, flowchart porting, checklist). The original text is kept below for history.
 `design` = `{ headline, intro, swimlanes: { lanes: [..], nodes: [{id, lane, title, sub}], edges: [{from, to, label}] }, sequence: [{from, to, label}], dataModel: [{ entity, fields: [..] }], decisions: [{ title, body }] }`.
 Rendered as tabs **Swimlanes · Sequence · Data model** (SVG drawn by the shared component), plus "Design decisions" cards. Content describes the **original project's real architecture** (from the old portfolio write-ups at `C:\Users\bhamb\Desktop\work\portfolio-src\portfolio.html`) and, separately, "How this demo differs" (what runs in the browser).
 

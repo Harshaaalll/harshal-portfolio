@@ -259,3 +259,77 @@ button { font: inherit; color: inherit; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---- Mono for numbers and code (JetBrains Mono, tabular digits) ---- */
+code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.92em; }
+.metric strong,
+.kpi dd,
+.terminal {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+.metric strong { letter-spacing: -0.01em; }
+
+/* ---- Pointer spotlight (src/lib/spotlight.js sets the class and --spot-x / --spot-y) ---- */
+.has-spotlight body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.has-spotlight.spot-on body::before { opacity: 1; }
+
+/* ---- Highlighter mark (<Mark>): a hand-drawn stroke that draws in left to right ---- */
+mark.hl {
+  color: inherit;
+  background-color: transparent;
+  background-image: linear-gradient(
+    100deg,
+    color-mix(in srgb, var(--mark) 55%, transparent) 0%,
+    var(--mark) 6%,
+    var(--mark) 90%,
+    color-mix(in srgb, var(--mark) 45%, transparent) 100%
+  );
+  background-repeat: no-repeat;
+  background-position: 0 62%;
+  background-size: 0% 78%;
+  border-radius: 0.6em 0.2em 0.7em 0.25em / 0.3em 0.5em 0.25em 0.5em;
+  padding: 0 0.12em;
+  margin: 0 -0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 0.9s cubic-bezier(0.6, 0.05, 0.3, 1) var(--hl-delay, 0ms);
+}
+mark.hl.is-drawn { background-size: 100% 78%; }
+
+/* ---- Theme toggle sun / moon icon ---- */
+.theme-toggle { align-items: center; }
+.theme-icon {
+  flex: none;
+  margin: 0 0.25rem 0 0.4rem;
+  color: var(--accent);
+  overflow: visible;
+}
+.theme-icon .ti-core,
+.theme-icon .ti-cut,
+.theme-icon .ti-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s var(--ease), opacity 0.35s var(--ease);
+}
+.theme-icon[data-mode='dark'] .ti-core { transform: scale(1.6); }
+.theme-icon[data-mode='dark'] .ti-cut { transform: translate(-7px, 3px); }
+.theme-icon[data-mode='dark'] .ti-rays { transform: rotate(-45deg) scale(0.4); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .has-spotlight body::before { display: none; }
+  mark.hl { transition: none; background-size: 100% 78%; }
+  .theme-icon .ti-core,
+  .theme-icon .ti-cut,
+  .theme-icon .ti-rays { transition: none; }
+}

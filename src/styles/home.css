@@ -320,3 +320,30 @@
   .skill-cloud li, .cover-fallback-grid .grid-rect, .t-caret, .pill-live-dot { animation: none; }
   .project-card:hover { transform: none; }
 }
+
+/* ---- Hero: lines fade and rise in one after another (opacity/transform only: no layout shift) ---- */
+.hero .eyebrow.hero-line { display: inline-block; }
+.hero-line {
+  animation: hero-line-in 0.6s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 60ms);
+}
+@keyframes hero-line-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---- Projects: hovering or focusing one card lifts it and dims the others (mouse only) ---- */
+@media (hover: hover) and (pointer: fine) {
+  .project-card:focus-within { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+  .project-list:has(.project-card:hover, .project-card:focus-within)
+    .project-card.is-visible:not(:hover):not(:focus-within),
+  .project-list:has(.project-card:hover, .project-card:focus-within)
+    .project-card:not(.reveal):not(:hover):not(:focus-within) {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line { animation: none; opacity: 1; transform: none; }
+  .project-card:focus-within { transform: none; }
+}

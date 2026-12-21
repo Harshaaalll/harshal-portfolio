@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle.jsx'
+import SearchButton from './SearchButton.jsx'
 import { links } from '../lib/links.js'
 
 export default function Nav() {
@@ -21,6 +22,7 @@ export default function Nav() {
             </li>
           </ul>
         </nav>
+        <SearchButton />
         <ThemeToggle />
       </div>
     </header>

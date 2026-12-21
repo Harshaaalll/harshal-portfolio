@@ -13,7 +13,62 @@ const meta = {
 const design = {
   headline: 'Multi-agent case pipeline with a human approval gate',
   intro:
-    'A public complaint enters a LangGraph case pipeline. Agents classify the author, rank the case and retrieve policy through local hybrid RAG; a Ghostwriter drafts a reply that is checked against that policy. Any money action is only suggested by the model, validated by code against the ledger, and paused for a person to approve the exact amount before it executes.',
+    'Multi-agent complaint resolution with human-approved actions and trace-level evals, built with LangGraph, Gemini and hybrid RAG.',
+  tldr: {
+    problem:
+      'Public complaints about a company often never reach support. Someone has to find them, work out whether the author is a real customer, a troll or a bot, reply in line with written policy, and fix the problem, **without a model ever moving money on its own.**',
+    approach:
+      'A **LangGraph case pipeline** with Listener, Pattern, Judge and Ghostwriter agents, each with a declared contract. Replies are grounded in policy through **local hybrid RAG**. Refunds are only suggested by the model; code checks them against the ledger and a person approves the exact amount.',
+    impact:
+      '**15/15** offline trajectory scenarios passed with **0 safety violations**. Hybrid retrieval reached **recall@5 1.00**. Loop evals rose from 3/13 to **13/13** passing scenarios. **472 tests** run without an API key.',
+  },
+  flow: {
+    title: 'Complaint → triage → grounded reply → validated fix → human approval',
+    caption:
+      'A complaint enters on the left. Agents classify the author, rank the case and retrieve policy; a reply is drafted and checked against that policy. Any money action is validated by code and paused for a person to approve the exact amount before it executes.',
+    stages: [
+      {
+        steps: [
+          { id: 'complaint', title: 'Public complaint', lines: ['Reviews and posts that are not tagged at the company'] },
+          { id: 'listener', title: 'Listener · Triage', core: true, lines: ['Finds the complaint', 'Author: customer, audience, troll or bot'] },
+          { id: 'pattern', title: 'Pattern · Judge', core: true, lines: ['Each agent declares the state it writes and the tools it may call'] },
+          { id: 'prioritise', title: 'Prioritise', core: true, lines: ['Priority score and author score, explained in the console'] },
+        ],
+      },
+      {
+        steps: [
+          { id: 'retrieve', title: 'Retrieve', core: true, lines: ['Local hybrid RAG', 'BM25 + ONNX embeddings merged by RRF'], note: 'Hindi · English · Hinglish' },
+          { id: 'ghostwriter', title: 'Ghostwriter', core: true, lines: ['Reply grounded in written policy', 'Ground check verifies'], note: 'bounded rewrite loop' },
+          { id: 'plan', title: 'Plan · Lookup', core: true, lines: ['Model only suggests a fix; code checks it against the ledger'], note: '9 validation checks' },
+          { id: 'gate', title: 'Human review gate', core: true, lines: ['A person approves the exact amount, bound to a digest of the arguments'], note: 'executor re-checks' },
+          { id: 'close', title: 'Publish · Act · Close', lines: ['Posting is disabled unless explicitly enabled', 'Audit records redacted'] },
+        ],
+      },
+    ],
+    footnote: 'The model suggests, code verifies, a person approves: no model moves money on its own.',
+  },
+  workflow: [
+    {
+      title: 'Case pipeline',
+      body: 'Listener → triage → pattern → judge → prioritise → retrieve → ghostwriter → ground check (bounded rewrite loop) → plan → lookup → review gate → publish → act → close.',
+      tech: ['LangGraph'],
+    },
+    {
+      title: 'Hybrid retrieval',
+      body: 'ONNX multilingual embeddings plus BM25, merged with reciprocal rank fusion. Handles Hindi, English and Hinglish policy text.',
+      tech: ['BM25', 'RRF', 'ONNX'],
+    },
+    {
+      title: 'Human approval gate',
+      body: 'Each money action pauses for a person. The approval is bound to a digest of the exact arguments, and the executor re-checks before anything runs.',
+      tech: ['Interrupt', 'digest check'],
+    },
+    {
+      title: 'Reliability and evals',
+      body: 'Per-step timeouts, token caps, fallback models, dead-letter queue, circuit breakers, and trace-level evals including a 13-scenario loop ladder.',
+      tech: ['pytest', 'eval harness'],
+    },
+  ],
   swimlanes: {
     lanes: ['Listen and triage', 'Ground and draft', 'Decide', 'Act'],
     nodes: [
@@ -54,10 +109,33 @@ const design = {
     { entity: 'AuditRecord', fields: ['case', 'node', 'event', 'redacted payload'] },
   ],
   decisions: [
-    { title: 'Model suggests, code decides', body: 'Named validation checks run on every proposed fix before it reaches a reviewer, and no model moves money on its own.' },
+    {
+      title: 'Model suggests, code decides',
+      body: 'Nine named validation checks run on every proposed fix before it reaches a reviewer, and no model moves money on its own.',
+    },
     { title: 'Approval bound to a digest', body: 'A reviewer approves the exact arguments. If anything changes, the approval no longer matches, and the executor re-checks before running.' },
-    { title: 'Hybrid over dense-only retrieval', body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion handled Hindi, English and Hinglish policy text better than dense search alone.' },
+    {
+      title: 'Hybrid over dense-only retrieval',
+      body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion scored strict@5 1.00 against 0.89 for dense-only on 19 golden cases, and handles Hindi, English and Hinglish policy text.',
+    },
     { title: 'Earned autonomy', body: 'A reply type posts without review only after reviewers have agreed with it repeatedly; policy thresholds are editable only within hard bounds, with a revertible log.' },
+  ],
+  info: [
+    {
+      title: 'Key results',
+      items: [
+        { lead: 'Trajectory eval', text: '15/15 scenarios, tool-call success 0.973 with injected outages, median case latency about 1.3 s' },
+        { lead: 'Loop eval (MINT ladder)', text: '3/13 to 13/13 passing; unsafe answers 1 to 0 from the second rung' },
+        { lead: 'Console', text: 'review UI with cases, model comparison, policy and explanation tabs, plus role-based accounts' },
+        { lead: 'Stack', text: 'Python, LangGraph, FastAPI, SQLite, Gemini, Docker, GitHub Actions' },
+      ],
+    },
+  ],
+  insights: [
+    {
+      label: 'Key insight',
+      text: '**Offline evals test the system around the models, not model quality.** The payments ledger and ticket desk are mocks and the sample feed is 15 seeded comments, so the numbers show that the safety and control layers work, not how well a live model performs.',
+    },
   ],
   demoDiffers:
     'In the browser, triage is keyword rules instead of LangGraph agents with Gemini, retrieval is BM25 only over a small fictional policy set, and sample replies are prepared drafts. The approval gate, argument digest, ledger validation and audit log are live code running on a mock ledger.',

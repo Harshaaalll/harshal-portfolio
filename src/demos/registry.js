@@ -28,6 +28,7 @@
  * @property {{ entity: string, fields: string[] }[]} dataModel
  * @property {{ title: string, body: string }[]} decisions
  * @property {string} [demoDiffers]  "How this demo differs": what runs in the browser vs the original.
+ * Also optional: tldr, flow, workflow, info, insights. Full schema and rules: docs/SYSTEM_DESIGN_SPEC.md §3.
  *
  * `Demo` is a React component rendered inside the shared DemoLayout (which already shows the title,
  * mode badge, links and stepper). It receives `{ project, meta }` as props. It must include at least

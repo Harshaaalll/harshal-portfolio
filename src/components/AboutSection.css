@@ -1,0 +1,3 @@
+/* About: Short / Long switch. Reuses the .theme-toggle segmented look from global.css. */
+.about-length { justify-self: start; }
+.about-bio { display: grid; gap: 1rem; }
