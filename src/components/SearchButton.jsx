@@ -17,7 +17,11 @@ export default function SearchButton() {
       aria-keyshortcuts="Control+K Meta+K"
       onClick={openPalette}
     >
-      Search <kbd aria-hidden="true">{label}</kbd>
+      <svg className="nav-search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+        <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      <span className="nav-search-text">Search</span> <kbd aria-hidden="true">{label}</kbd>
     </button>
   )
 }

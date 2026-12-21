@@ -10,7 +10,7 @@ const FILTERS = [
   { id: 'live', label: 'Live', test: (p) => statusOf(p) === 'live' },
   { id: 'building', label: 'Building', test: (p) => statusOf(p) === 'building' },
   // Projects with their own deployed app (projects.js `liveApp`), not just a demo on this site.
-  { id: 'live-apps', label: 'Live apps', test: (p) => Boolean(p.liveApp) },
+  { id: 'live-apps', label: 'Deployed apps', test: (p) => Boolean(p.liveApp) },
 ]
 
 export { FILTERS }

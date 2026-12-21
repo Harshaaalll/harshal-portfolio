@@ -47,10 +47,10 @@ describe('nav', () => {
   })
 })
 
-describe('projects: Live apps filter', () => {
-  it('keeps the old filters and adds Live apps last', () => {
+describe('projects: Deployed apps filter', () => {
+  it('keeps the old filters and adds Deployed apps last', () => {
     expect(FILTERS.map((f) => f.id)).toEqual(['all', '2026', '2025', '2024', 'live', 'building', 'live-apps'])
-    expect(render(h(ProjectsSection))).toContain('>Live apps</button>')
+    expect(render(h(ProjectsSection))).toContain('>Deployed apps</button>')
   })
   it('shows only projects with their own deployed app', () => {
     const f = FILTERS.find((x) => x.id === 'live-apps')

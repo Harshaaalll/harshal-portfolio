@@ -125,9 +125,21 @@
 }
 .nav-search:hover { color: var(--text); border-color: var(--accent); }
 
+.nav-search-icon { display: none; flex: none; }
+
+/* Phones: icon-only button. The visually hidden word keeps the accessible name "Search". */
 @media (max-width: 640px) {
   .nav-search kbd { display: none; }
-  .nav-search { padding-right: 0.75rem; }
+  .nav-search { padding: 0.45rem; }
+  .nav-search-icon { display: block; }
+  .nav-search-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
   .palette-foot { display: none; }
 }
 

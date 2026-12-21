@@ -18,7 +18,7 @@ Copy the reference's **structure, rhythm and interaction patterns**. Never copy 
 
 ## 3. Design system (match the reference's feel)
 - Light editorial default, dark mode via a two-segment toggle in the nav ("Light" / "Dark"), saved in localStorage (try/catch), default = system preference. Theme on `<html data-theme>`.
-- Font: Inter variable (self-hosted via `@fontsource-variable/inter`), monospace for terminal/meta text (`ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace`).
+- Font: Inter variable (self-hosted via `@fontsource-variable/inter`), JetBrains Mono variable (self-hosted via `@fontsource-variable/jetbrains-mono`, token `--font-mono`) for numbers (KPIs, metric chips) and the terminal, falling back to `ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace`.
 - Tokens in `src/styles/tokens.css`, everything else uses tokens:
   - Light: bg `#f4f7f8`, surface `#ffffff`, text `#0f1f24`, muted `#4b5d63`, border `#dbe4e7`, accent `#0e6b5c` (deep green), accent-soft `#e3f1ed`.
   - Dark: bg `#0f1418`, surface `#161d22`, text `#e8eef0`, muted `#9fb0b6`, border `#26323a`, accent `#7fd1bd`, accent-soft `#16302b`.
@@ -53,7 +53,7 @@ Folder `src/demos/<slug>/` with `index.jsx` default-exporting `{ meta, Demo, des
 Rendered as tabs **Swimlanes · Sequence · Data model** (SVG drawn by the shared component), plus "Design decisions" cards. Content describes the **original project's real architecture** (from the old portfolio write-ups at `C:\Users\bhamb\Desktop\work\portfolio-src\portfolio.html`) and, separately, "How this demo differs" (what runs in the browser).
 
 ## 7. Pre-approved dependencies
-react, react-dom, react-router-dom, @fontsource-variable/inter, vite, @vitejs/plugin-react, vitest, oxlint. Demos may additionally use, lazy-loaded only: `tesseract.js` (OCR demo), `sql.js` (StemCells demo). Anything else: ask the lead.
+react, react-dom, react-router-dom, @fontsource-variable/inter, @fontsource-variable/jetbrains-mono, vite, @vitejs/plugin-react, vitest, oxlint. Demos may additionally use, lazy-loaded only: `tesseract.js` (OCR demo), `sql.js` (StemCells demo). Anything else: ask the lead.
 
 ## 8. Team and file ownership
 | Agent | Owns |

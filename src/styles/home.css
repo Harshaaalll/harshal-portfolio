@@ -310,11 +310,19 @@
   .skill-detail { position: static; }
 }
 @media (max-width: 640px) {
+  .nav-inner { gap: 0.75rem; }
   .nav-links { gap: 0.9rem; }
+  .nav-links a { white-space: nowrap; }
   .nav-links li:nth-child(2), .nav-links li:nth-child(3) { display: none; }
+  .nav .theme-icon { display: none; }
+  .nav .theme-toggle button { padding: 0.25rem 0.55rem; }
   .section { padding: 4rem 0; }
   .hero { padding-top: 3rem; }
   .project-card { padding: 1.2rem; }
+}
+/* Small phones: the page itself is the project list, and Search reaches every project. */
+@media (max-width: 420px) {
+  .nav-links li:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .skill-cloud li, .cover-fallback-grid .grid-rect, .t-caret, .pill-live-dot { animation: none; }
