@@ -11,10 +11,19 @@ export const HOTSPOTS = [
 
 export const hotspotById = Object.fromEntries(HOTSPOTS.map((h) => [h.id, h]))
 
-/** Label for a hotspot, with the projector's current project filled in. */
+/** Label for a hotspot, with the projector's current project filled in. Used for the keyboard buttons. */
 export function hotspotLabel(id, slideTitle) {
   if (id === 'wall' && slideTitle) return `Projector: run the ${slideTitle} demo`
   return hotspotById[id]?.label ?? ''
+}
+
+/**
+ * Pointer tooltip. The slide on the wall carries only a title and a number, so the "click to run" hint
+ * that used to be printed on it lives here.
+ */
+export function hotspotHint(id, slideTitle) {
+  if (id === 'wall') return slideTitle ? `Click to run the ${slideTitle} demo` : 'Click to run the demo'
+  return hotspotLabel(id, slideTitle)
 }
 
 /** Resolve a hotspot to a concrete action, e.g. { type: 'demo', slug: 'sanwaad' }. */

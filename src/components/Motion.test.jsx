@@ -50,16 +50,16 @@ describe('Hero line-by-line fade-in', () => {
   const html = render(MemoryRouter, null, createElement(Hero)) // the 3D desk opens demos through the router
   it('staggers every hero line with an increasing --i', () => {
     const order = [...html.matchAll(/hero-line[^"]*" style="--i:(\d)/g)].map((m) => Number(m[1]))
-    expect(order).toEqual([0, 1, 2, 3, 4, 5])
+    expect(order).toEqual([0, 1, 2, 3, 4, 5, 6, 7])
   })
   it('keeps the headline and sentence text unchanged', () => {
     const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]
     expect(text(h1)).toBe('Messy, regulated processes. Agents that follow the policy.')
     expect(text(html)).toContain('I read the rulebook first, then build agents that work inside it, and test them until I trust them.')
   })
-  it('highlights two key phrases with <Mark>', () => {
+  it('highlights one key phrase with <Mark> (panel round 1: one emphasis only)', () => {
     const marks = [...html.matchAll(/<mark class="hl"[^>]*>([^<]+)<\/mark>/g)].map((m) => m[1])
-    expect(marks).toEqual(['follow the policy', 'test them until I trust them'])
+    expect(marks).toEqual(['follow the policy'])
   })
   it('animates only opacity and transform, and switches off under reduced motion', () => {
     const kf = homeCss.match(/@keyframes hero-line-in\s*\{([\s\S]*?)\n\}/)[1]
@@ -118,7 +118,8 @@ describe('Project cards: dim the others', () => {
 describe('Mono font', () => {
   it('has a --font-mono token led by JetBrains Mono, used for numbers and code with tabular digits', () => {
     expect(tokens.match(/--font-mono:\s*([^;]+);/)[1]).toMatch(/^'JetBrains Mono Variable'/)
-    const rule = globalCss.match(/\.metric strong,\s*\.kpi dd,\s*\.terminal\s*\{([^}]*)\}/)[1]
+    // Metrics moved to sans tabular digits (0 and 8 were hard to tell apart in mono); KPIs and the terminal stay mono.
+    const rule = globalCss.match(/\.kpi dd,\s*\.terminal\s*\{([^}]*)\}/)[1]
     expect(rule).toContain('var(--font-mono)')
     expect(rule).toContain('tabular-nums')
     expect(globalCss).toMatch(/code, kbd, samp, pre \{ font-family: var\(--font-mono\)/)

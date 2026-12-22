@@ -88,9 +88,12 @@ button { font: inherit; color: inherit; }
   padding: 0 var(--gutter);
 }
 
-/* Section rhythm: full spacing between sections; .section-tight sits close under the hero (Start here). */
-.section { padding: 5.5rem 0; }
-.section.section-tight { padding-top: var(--s-10); }
+/* Section rhythm: one --section-gap above each section and none below, so two sections never stack
+   their padding. The last section closes the page with the same gap. The first section after the
+   hero (.section-tight) sits closer, since the hero already ends with its own space. */
+.section { padding: var(--section-gap) 0 0; }
+.section:last-child { padding-bottom: var(--section-gap); }
+.hero + .section.section-tight { padding-top: var(--s-10); }
 
 /* A muted, sentence-case label that identifies something (a category, a role). Not a section name. */
 .eyebrow {
@@ -187,17 +190,26 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--border);
 }
 
+/* A result reads as proof, not a badge: unfilled inline text, the number in sans tabular digits
+   (no slashed-zero mono, so 0 and 8 never blur), the label muted beside it. Spacing by gap only. */
 .metric {
   display: inline-flex;
   align-items: baseline;
   gap: var(--s-1);
-  padding: var(--s-1) var(--s-3);
-  border-radius: var(--radius-sm);
-  background: var(--accent-soft);
-  font-size: 0.78rem;
+  padding: 0;
+  background: none;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.metric strong {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--text);
 }
-.metric strong { color: var(--accent); font-weight: 600; }
 
 .tabs {
   display: flex;
@@ -273,16 +285,14 @@ button { font: inherit; color: inherit; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ---- Mono for numbers and code (JetBrains Mono, tabular digits) ---- */
+/* ---- Mono for code, KPI figures and the terminal (JetBrains Mono, tabular digits). Metrics stay sans. ---- */
 code, kbd, samp, pre { font-family: var(--font-mono); font-size: 0.92em; }
-.metric strong,
 .kpi dd,
 .terminal {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
-.metric strong { letter-spacing: 0; }
 
 /* ---- Highlighter mark (<Mark>): a hand-drawn stroke that draws in left to right ---- */
 mark.hl {

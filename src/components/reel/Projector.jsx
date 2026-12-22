@@ -8,14 +8,15 @@ import { pushIn, shouldPushIn } from './pushin-transition.js'
 import './projector.css'
 import './pushin.css'
 
-// A small projector throws a flip-book walkthrough of the selected demo onto a wall (F2).
-// Frames: 0 = the project's cover, 1..n = the demo's own steps (copied into projectorSteps.js, so the home page
-// never loads a demo bundle), n + 1 = the result: two metrics read from projects.js.
-// One pass every 3 s, then it rests on the result. Never auto-advances under reduced motion.
-// Frames change with a short page flip (projector.css). "Run the demo" pushes in to the demo page
-// (pushin-transition.js); the lamp powers on after a switch to dark (reel/lights.css).
+// The Start here preview (F2): a clean frame that holds the selected demo's footage.
+// Until a real recording exists (projectorSteps.js `video` is null), it plays a coded walkthrough instead:
+// the project's cover fills the frame and the demo's own steps (copied into projectorSteps.js, so the home page
+// never loads a demo bundle) run in a caption strip under it, one every 2.5 s, with an accent hairline on the
+// cover's bottom edge showing the time left on each. Then it rests on the result: two metrics read from projects.js. One pass, paused off screen,
+// on hover and on focus; static on step 1 under reduced motion.
+// "Run the demo" pushes in to the demo page (pushin-transition.js).
 
-const INTERVAL = 3000
+export const INTERVAL = 2500
 
 export const CAPTIONS = {
   browser: 'Walkthrough of the demo steps. The demo runs in your browser.',
@@ -23,32 +24,18 @@ export const CAPTIONS = {
   replay: 'Walkthrough of a recorded run (replay).',
 }
 
-function frameLabel(i, total) {
-  if (i === 0) return 'Cover'
+/** Frames are 0..n-1 = the demo's steps, n = the result. */
+export function frameLabel(i, total) {
   if (i === total - 1) return 'Result'
-  return `Step ${i} of ${total - 2}`
-}
-
-function ProjectorDevice() {
-  // Decorative: two film reels on a body with a lens at the vertical centre (y 32 of 64), where the beam starts.
-  return (
-    <svg className="projector-device" viewBox="0 0 72 64" aria-hidden="true" focusable="false">
-      <circle className="pj-line" cx="20" cy="12" r="9" />
-      <circle className="pj-line" cx="44" cy="12" r="9" />
-      <circle className="pj-dot" cx="20" cy="12" r="2" />
-      <circle className="pj-dot" cx="44" cy="12" r="2" />
-      <rect className="pj-body" x="6" y="22" width="52" height="20" rx="4" />
-      <rect className="pj-body" x="58" y="26" width="10" height="12" rx="2" />
-      <path className="pj-line" d="M18 42L12 60M46 42L52 60" />
-    </svg>
-  )
+  return `Step ${i + 1} of ${total - 1}`
 }
 
 export default function Projector({ slug }) {
   const p = projectBySlug[slug]
   const entry = projectorSteps[slug] || { steps: [], video: null }
   const steps = entry.steps
-  const total = steps.length + 2
+  const video = entry.video
+  const total = steps.length + 1
   const reduced = useReducedMotion()
 
   const ref = useRef(null)
@@ -61,34 +48,30 @@ export default function Projector({ slug }) {
   const pushing = useRef(false)
   const navigate = useNavigate()
 
-  const { index, setIndex, playing, setPlaying } = usePausableLoop({
-    steps: total,
-    interval: INTERVAL,
-    running: inView && !hovered && !focused,
-    start: reduced ? 1 : 0,
-  })
+  const running = inView && !hovered && !focused && !video
+  const { index, setIndex, playing, setPlaying } = usePausableLoop({ steps: total, interval: INTERVAL, running })
 
-  // A new slug starts the single pass again from the cover (step 1 under reduced motion), unless paused.
+  // A new slug starts the single pass again from step 1, unless the visitor paused it.
   const lastSlug = useRef(slug)
   useEffect(() => {
     if (lastSlug.current === slug) return
     lastSlug.current = slug
     setAnnounce('')
     if (!userPaused.current) setPlaying(true)
-    setIndex(reduced ? 1 : 0)
-  }, [slug, reduced, setIndex, setPlaying])
+    setIndex(0)
+  }, [slug, setIndex, setPlaying])
 
   if (!p) return null
 
   const frame = Math.min(Math.max(0, index), total - 1)
+  const advancing = playing && running && frame < total - 1
 
   const go = (to) => {
     const i = (to + total) % total
     setPlaying(false)
     setIndex(i)
-    const label = frameLabel(i, total)
-    const step = i > 0 && i < total - 1 ? `: ${steps[i - 1].title}` : ''
-    setAnnounce(`${label}${step}`)
+    const step = i < total - 1 ? `: ${steps[i].title}` : ''
+    setAnnounce(`${frameLabel(i, total)}${step}`)
   }
   const togglePause = () => {
     if (playing) {
@@ -132,35 +115,45 @@ export default function Projector({ slug }) {
       onFocus={() => setFocused(true)}
       onBlur={onBlur}
     >
-      <div className="projector-rig">
-        <ProjectorDevice />
-        <div className="projector-lamp" aria-hidden="true">
-          <div className="projector-beam" />
-        </div>
-        <div className="projector-screen" ref={wallRef}>
-          <Frame key={`${slug}-${frame}`} p={p} frame={frame} total={total} steps={steps} chips={chips} />
-        </div>
-      </div>
-
-      {entry.video && <VideoSlot video={entry.video} title={p.title} />}
-
-      <div className="projector-controls">
-        <button type="button" className="projector-ctl" onClick={() => go(frame - 1)} aria-label="Previous step">
-          <span aria-hidden="true">←</span> Prev
-        </button>
-        {!reduced && (
-          <button type="button" className="projector-ctl" onClick={togglePause} aria-pressed={!playing} aria-label="Pause walkthrough">
-            Pause
-          </button>
+      <div className="projector-screen" ref={wallRef}>
+        {video ? (
+          <Footage video={video} title={p.title} play={inView && !reduced} reduced={reduced} />
+        ) : (
+          <>
+            <ProjectCover project={p} />
+            <Progress key={`${slug}-${frame}-${advancing}`} frame={frame} total={total} advancing={advancing} />
+          </>
         )}
-        <button type="button" className="projector-ctl" onClick={() => go(frame + 1)} aria-label="Next step">
-          Next <span aria-hidden="true">→</span>
-        </button>
-        <span className="projector-count">{frameLabel(frame, total)}</span>
-        <Link className="btn btn-primary projector-run" to={to} onClick={onRun}>
-          Run the demo
-        </Link>
       </div>
+
+      {!video && <Frame key={`${slug}-${frame}`} p={p} frame={frame} total={total} steps={steps} chips={chips} />}
+
+      {!video && (
+        <div className="projector-controls">
+          <button type="button" className="projector-ctl" onClick={() => go(frame - 1)} aria-label="Previous step">
+            <span aria-hidden="true">←</span> Prev
+          </button>
+          {!reduced && (
+            <button type="button" className="projector-ctl" onClick={togglePause} aria-pressed={!playing} aria-label="Pause walkthrough">
+              Pause
+            </button>
+          )}
+          <button type="button" className="projector-ctl" onClick={() => go(frame + 1)} aria-label="Next step">
+            Next <span aria-hidden="true">→</span>
+          </button>
+          <span className="projector-count">{frameLabel(frame, total)}</span>
+          <Link className="btn btn-primary projector-run" to={to} onClick={onRun}>
+            Run the demo
+          </Link>
+        </div>
+      )}
+      {video && (
+        <div className="projector-controls">
+          <Link className="btn btn-primary projector-run" to={to} onClick={onRun}>
+            Run the demo
+          </Link>
+        </div>
+      )}
       <span className="sr-only" role="status">
         {announce}
       </span>
@@ -170,19 +163,15 @@ export default function Projector({ slug }) {
   )
 }
 
+/**
+ * The caption strip under the cover (never over it, so the cover's own title is never hidden behind text):
+ * a step title and body, or the result's two metrics. The step count lives once, in the control row.
+ */
 export function Frame({ p, frame, total, steps, chips }) {
-  const cls = 'projector-frame m-flip-enter projector-flip'
-  if (frame === 0) {
-    return (
-      <div className={`${cls} projector-frame-cover`}>
-        <ProjectCover project={p} />
-      </div>
-    )
-  }
+  const cls = 'projector-frame projector-cap-in'
   if (frame === total - 1) {
     return (
       <div className={`${cls} projector-frame-result`}>
-        <p className="projector-step-n">Result</p>
         <p className="projector-step-title">{p.title}</p>
         {chips.length > 0 && (
           <ul className="projector-chips">
@@ -196,22 +185,56 @@ export function Frame({ p, frame, total, steps, chips }) {
       </div>
     )
   }
-  const s = steps[frame - 1]
+  const s = steps[frame]
   return (
     <div className={cls}>
-      <p className="projector-step-n">
-        Step {frame}
-      </p>
       <p className="projector-step-title">{s.title}</p>
       <p className="projector-step-body">{s.body}</p>
     </div>
   )
 }
 
-function VideoSlot({ video, title }) {
-  // No autoplay, muted by default, captions when provided. Nothing ships here until a real recording exists.
+/**
+ * Accent hairline along the bottom of the frame: how far through the walkthrough it is. While a step is
+ * playing it fills from this step's start to its end over INTERVAL (linear, because it shows time);
+ * otherwise it stands still.
+ */
+function Progress({ frame, total, advancing }) {
+  const from = frame / total
+  const to = (frame + 1) / total
   return (
-    <video className="projector-video" controls preload="none" muted poster={video.poster} aria-label={`Recorded walkthrough of ${title}`}>
+    <span className="projector-progress" aria-hidden="true">
+      <span
+        className={advancing ? 'projector-progress-fill is-advancing' : 'projector-progress-fill'}
+        style={{ '--pj-from': from, '--pj-to': to, '--pj-step': `${INTERVAL}ms` }}
+      />
+    </span>
+  )
+}
+
+/**
+ * Real footage, when it exists: { src, poster, captions }. Muted, inline, plays only while the frame is on
+ * screen; under reduced motion it never starts on its own and shows the poster.
+ */
+export function Footage({ video, title, play, reduced }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    if (play) v.play?.()?.catch?.(() => {})
+    else v.pause?.()
+  }, [play])
+  return (
+    <video
+      ref={ref}
+      className="projector-video"
+      muted
+      playsInline
+      controls
+      preload={reduced ? 'none' : 'metadata'}
+      poster={video.poster}
+      aria-label={`Recorded walkthrough of ${title}`}
+    >
       <source src={video.src} />
       {video.captions && <track kind="captions" src={video.captions} srcLang="en" label="English" default />}
     </video>

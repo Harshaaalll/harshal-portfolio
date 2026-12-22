@@ -86,21 +86,52 @@ export function NowBuildingPanel({ project, id, headingId, onHide, panelRef }) {
   )
 }
 
-// The hero section on the home page, read lazily so nothing touches `document` during render.
-const heroRef = {
+// Sections the pill must never sit over, read lazily so nothing touches `document` during render.
+const byId = (id, closest) => ({
   get current() {
     if (typeof document === 'undefined') return null
-    return document.getElementById('hero-h')?.closest('section') ?? null
+    const el = document.getElementById(id)
+    return (closest ? el?.closest(closest) : el) ?? null
   },
+})
+const heroRef = byId('hero-h', 'section')
+const startRef = byId('start')
+const projectsRef = byId('projects')
+const footerRef = {
+  get current() {
+    return typeof document === 'undefined' ? null : document.querySelector('.footer')
+  },
+}
+
+/**
+ * Whether the pill shows. Home: only after the hero has left the screen, and never while Start here,
+ * All projects or the footer is on screen. Demo pages: until the footer comes into view.
+ */
+export function pillShown({ variant, mounted, hero, heroExists, start, projects, footer }) {
+  if (!mounted || footer) return false
+  if (variant !== 'home') return true
+  return !(hero && heroExists) && !start && !projects
+}
+
+function BuildIcon() {
+  // A small wrench: decorative, the button carries the name.
+  return (
+    <svg className="nb-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.7 8.7a2 2 0 0 1-2.8-2.8l8.7-8.7a4 4 0 0 0-2.1-2.1z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+    </svg>
+  )
 }
 
 export default function NowBuilding({ variant = 'home' }) {
   const project = useMemo(() => pickNowBuilding(), [])
   const paletteOpen = usePaletteOpen()
   const heroVisible = useInView(heroRef, { initial: true })
+  const startVisible = useInView(startRef)
+  const projectsVisible = useInView(projectsRef)
+  const footerVisible = useInView(footerRef)
   const [hidden, setHidden] = useState(readHidden)
   const [open, setOpen] = useState(false)
-  // The hero mounts in the same commit, so it can only be looked up after the first render.
+  // The sections mount in the same commit, so they can only be looked up after the first render.
   const [mounted, setMounted] = useState(false)
   useEffect(() => setMounted(true), [])
   const rootRef = useRef(null)
@@ -108,6 +139,16 @@ export default function NowBuilding({ variant = 'home' }) {
   const panelRef = useRef(null)
   const panelId = useId()
   const headingId = useId()
+
+  const shown = pillShown({
+    variant,
+    mounted,
+    hero: heroVisible,
+    heroExists: mounted && Boolean(heroRef.current),
+    start: startVisible,
+    projects: projectsVisible,
+    footer: footerVisible,
+  })
 
   useEffect(() => {
     if (!open) return undefined
@@ -129,8 +170,12 @@ export default function NowBuilding({ variant = 'home' }) {
     }
   }, [open])
 
+  // Scrolling it away closes the panel too.
+  useEffect(() => {
+    if (!shown) setOpen(false)
+  }, [shown])
+
   if (!project || hidden || paletteOpen) return null
-  if (variant === 'home' && (!mounted || (heroVisible && heroRef.current))) return null
 
   const hide = () => {
     try {
@@ -142,20 +187,26 @@ export default function NowBuilding({ variant = 'home' }) {
     setHidden(true)
   }
 
-  const longName = project.title.length > 12
+  const name = `Now building: ${project.title}`
 
+  // Stays in the DOM while hidden (so it can fade, and the footer keeps its room); `inert` takes it out of
+  // the tab order and the accessibility tree meanwhile.
   return (
-    <aside className="now-building" ref={rootRef} aria-label="Now building">
-      {open && <NowBuildingPanel project={project} id={panelId} headingId={headingId} onHide={hide} panelRef={panelRef} />}
+    <aside className="now-building" ref={rootRef} aria-label="Now building" data-shown={shown ? 'true' : 'false'} inert={!shown || undefined}>
+      {open && shown && <NowBuildingPanel project={project} id={panelId} headingId={headingId} onHide={hide} panelRef={panelRef} />}
       <button
         type="button"
         className="nb-pill"
         ref={pillRef}
+        aria-label={name}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((v) => !v)}
       >
-        Now building<span className={longName ? 'nb-name nb-name-long' : 'nb-name'}>: {project.title}</span>
+        <BuildIcon />
+        <span className="nb-label" aria-hidden="true">
+          {name}
+        </span>
       </button>
     </aside>
   )

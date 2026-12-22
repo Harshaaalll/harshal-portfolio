@@ -12,18 +12,18 @@ export const skillCategories = [
 
 const CATEGORY = {
   agents: [
-    'BM25 + dense embeddings', 'ChromaDB', 'Reranking', 'Ollama', 'pgvector', 'LangGraph', 'Gemini',
+    'BM25 + dense embeddings', 'ChromaDB', 'Reranking', 'Ollama', 'pgvector', 'LangGraph', 'Gemini', 'MCP',
     'Hybrid RAG', 'Neo4j', 'Vespa', 'Mistral 7B', 'Qwen 7B', 'LangChain', 'FAISS', 'Groq LLaMA 3',
     'all-MiniLM-L6-v2', 'StableLM Zephyr 3B', 'Hybrid retrieval', 'Page citations', 'Human approval',
     'Plan-act-verify', 'Approval gates', 'Hybrid search', 'IRAC', 'Local LLM', 'Resume matching', 'RAG',
     'Multi-turn memory',
   ],
   voice: [
-    'faster-whisper', 'Piper', 'Whisper', 'IndicBERT', 'pydub', 'Hinglish', 'Voice', 'Hindi voice', 'Low-resource',
+    'Gemini Live', 'Pipecat', 'faster-whisper', 'Piper', 'Whisper', 'IndicBERT', 'pydub', 'Voice',
   ],
   evals: [
     'Langfuse', 'LLM evals', 'Evidence gate', 'Rule checks', 'LLM judge', 'Trace evals', 'Step checking',
-    'Confidence thresholds', 'Benchmarking',
+    'Confidence thresholds', 'Benchmarking', 'Regression checks', 'Deterministic gate',
   ],
   data: [
     'InLegalBERT', 'DistilBERT', 'SBERT', 'Dataiku DSS', 'NLLB-200', 'YOLO layout detection', 'PaddleOCR',
@@ -37,8 +37,18 @@ const CATEGORY = {
   ],
 }
 
-// Labels that describe an event or context rather than a skill.
-const IGNORE = new Set(['Datathon', 'Audit'])
+// Labels that describe an event, a context or a product feature rather than a skill a team hires for.
+const IGNORE = new Set([
+  'Datathon', 'Audit',
+  // Product features and outcomes, not skills
+  'Go-live verdict', 'Customer vs Sales mode', 'Approval gates', 'CRUD', 'Dashboard', 'ATS keywords', 'AI callers',
+  'Resume matching', 'Fraud checks', 'Delay prediction', 'Severity classification', 'Sourced extraction',
+  'Page citations', 'Human approval', 'Multi-turn memory', 'IRAC', 'Topics',
+  // Languages and settings, not tools
+  'Hinglish', 'Hindi voice', 'Low-resource',
+  // Duplicates of a clearer name
+  'MCP tools',
+])
 
 const lookup = new Map()
 for (const [cat, names] of Object.entries(CATEGORY)) names.forEach((n) => lookup.set(n, cat))
@@ -62,3 +72,24 @@ export function buildSkills(list = projects) {
 }
 
 export const skills = buildSkills()
+
+/**
+ * The compact default view: five rows, each led by what runs in production (OTO Capital's stack in the
+ * fact bank), then the tools the projects use. Names must match skills above, so every chip can show
+ * where it is used; a name no project lists is dropped rather than shown with no proof.
+ */
+export const skillGroups = [
+  { id: 'agents', label: 'Agents & RAG', names: ['LangGraph', 'MCP', 'Hybrid retrieval', 'Reranking', 'Gemini', 'LangChain', 'pgvector', 'FAISS'] },
+  { id: 'voice', label: 'Voice & speech', names: ['Gemini Live', 'Pipecat', 'Whisper', 'IndicBERT', 'pydub'] },
+  { id: 'evals', label: 'Evals & observability', names: ['Langfuse', 'LLM evals', 'Regression checks', 'Deterministic gate', 'Trace evals', 'Evidence gate', 'Confidence thresholds'] },
+  { id: 'data', label: 'Data & ML', names: ['DistilBERT', 'SBERT', 'XGBoost', 'LightGBM', 'SHAP', 'scikit-learn', 'RoBERTa', 'PaddleOCR'] },
+  { id: 'eng', label: 'Engineering', names: ['FastAPI', 'PostgreSQL', 'Python', 'SQL', 'Playwright', 'Flask', 'Streamlit'] },
+]
+
+/** [{ id, label, skills: [skill] }] with only names that exist in `list`. */
+export function groupSkills(groups = skillGroups, list = skills) {
+  const byName = new Map(list.map((s) => [s.name, s]))
+  return groups.map((g) => ({ id: g.id, label: g.label, skills: g.names.map((n) => byName.get(n)).filter(Boolean) }))
+}
+
+export const groupedSkills = groupSkills()

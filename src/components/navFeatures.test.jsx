@@ -4,7 +4,7 @@ import { createElement as h } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import CommandPalette, { PaletteDialog } from './CommandPalette.jsx'
 import Nav from './Nav.jsx'
-import ProjectsSection, { FILTERS } from './ProjectsSection.jsx'
+import ProjectsSection, { FILTERS, moreWork } from './ProjectsSection.jsx'
 import AboutSection, { LongBio, ShortBio } from './AboutSection.jsx'
 import { projects } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
@@ -45,12 +45,21 @@ describe('nav', () => {
     expect(html).toContain('aria-keyshortcuts="Control+K Meta+K"')
     expect(text(html)).toContain('Search')
   })
+  it('lists Experience first, before Projects, and keeps Résumé last', () => {
+    const html = render(h(Nav))
+    const items = [...html.matchAll(/<li><a [^>]*href="([^"]+)"/g)].map((m) => m[1])
+    expect(items).toEqual(['/#experience', '/#projects', '/#skills', '/#about', links.resume])
+  })
 })
 
 describe('projects: Deployed apps filter', () => {
   it('keeps the old filters and adds Deployed apps last', () => {
     expect(FILTERS.map((f) => f.id)).toEqual(['all', '2026', '2025', '2024', 'live', 'building', 'live-apps'])
-    expect(render(h(ProjectsSection))).toContain('>Deployed apps</button>')
+  })
+  it('More work shows Deployed apps only when a listed project has its own app', () => {
+    const f = FILTERS.find((x) => x.id === 'live-apps')
+    const listed = moreWork().some(f.test)
+    expect(render(h(ProjectsSection)).includes('>Deployed apps</button>')).toBe(listed)
   })
   it('shows only projects with their own deployed app', () => {
     const f = FILTERS.find((x) => x.id === 'live-apps')
@@ -88,10 +97,24 @@ describe('about: Short / Long switch', () => {
   })
 })
 
+describe('about: contact and signature', () => {
+  const html = render(h(AboutSection))
+  it('lists email, LinkedIn and GitHub, and no phone number', () => {
+    expect(html).toContain(`mailto:${links.email}`)
+    expect(html).toContain(`href="${links.linkedin}"`)
+    expect(html).toContain(`href="${links.github}"`)
+    expect(html).not.toContain('tel:')
+    expect(text(html)).not.toContain('Phone')
+  })
+  it('owns the hand-drawn signature, under the About heading (the hero already names him)', () => {
+    expect(html).toMatch(/<h2 id="about-h">About<\/h2><p class="a-sign about-sign">/)
+  })
+})
+
 describe('about: highlighter marks', () => {
-  it('marks "respect a rule" in the lead and "inside policy" in the short text', () => {
+  it('marks "email below" in the lead and "inside policy" in the short text', () => {
     const html = render(h(AboutSection))
-    expect(html).toMatch(/<mark class="hl">respect a rule<\/mark>/)
+    expect(html).toMatch(/<mark class="hl">email below<\/mark>/)
     expect(html).toMatch(/<mark class="hl">inside policy<\/mark>/)
     expect(count(html, '<mark class="hl"')).toBe(2)
   })

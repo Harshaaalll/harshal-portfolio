@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement as h } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import NowBuilding, { NowBuildingPanel, pickNowBuilding, firstSentence } from './NowBuilding.jsx'
+import NowBuilding, { NowBuildingPanel, pickNowBuilding, firstSentence, pillShown } from './NowBuilding.jsx'
 import { projects, projectBySlug } from '../../data/projects.js'
 import { links } from '../../lib/links.js'
 
@@ -31,11 +31,26 @@ describe('Now building: data', () => {
 })
 
 describe('Now building: widget', () => {
-  it('collapsed pill names the project and is not expanded', () => {
+  it('collapsed pill is a round button named "Now building: <name>", hidden until placed', () => {
     const html = render(h(NowBuilding, { variant: 'demo' }))
-    expect(html).toMatch(/<aside class="now-building"/)
-    expect(html).toMatch(/<button type="button" class="nb-pill" aria-expanded="false">Now building<span class="nb-name">: RegRAG<\/span><\/button>/)
+    expect(html).toMatch(/<aside class="now-building" aria-label="Now building" data-shown="false" inert="">/)
+    expect(html).toMatch(/<button type="button" class="nb-pill" aria-label="Now building: RegRAG" aria-expanded="false">/)
+    expect(html).toContain('<span class="nb-label" aria-hidden="true">Now building: RegRAG</span>')
     expect(html).not.toContain('role="dialog"')
+  })
+  it('home: shows only after the hero has gone, and never over Start here, All projects or the footer', () => {
+    const base = { variant: 'home', mounted: true, hero: false, heroExists: true, start: false, projects: false, footer: false }
+    expect(pillShown(base)).toBe(true)
+    expect(pillShown({ ...base, mounted: false })).toBe(false)
+    expect(pillShown({ ...base, hero: true })).toBe(false)
+    expect(pillShown({ ...base, start: true })).toBe(false)
+    expect(pillShown({ ...base, projects: true })).toBe(false)
+    expect(pillShown({ ...base, footer: true })).toBe(false)
+  })
+  it('demo pages: shows until the footer comes into view', () => {
+    const base = { variant: 'demo', mounted: true, hero: true, heroExists: false, start: true, projects: true, footer: false }
+    expect(pillShown(base)).toBe(true)
+    expect(pillShown({ ...base, footer: true })).toBe(false)
   })
   it('panel holds demo, system design, start here, résumé, email copy, LinkedIn, GitHub and Hide', () => {
     const p = projectBySlug.regrag
@@ -54,13 +69,25 @@ describe('Now building: widget', () => {
     for (const m of html.matchAll(/<a [^>]*target="_blank"[^>]*>([\s\S]*?)<\/a>/g)) expect(m[1]).toContain('(opens in a new tab)')
     expect(html).not.toMatch(WORK_MAIL)
   })
-  it('CSS: fixed, z-index 60, safe-area inset, no pulsing, no infinite loops, no hex', () => {
+  it('CSS: fixed, z-index 60, safe-area offset, no pulsing, no infinite loops, no hex', () => {
     expect(css).toMatch(/position: fixed/)
     expect(css).toMatch(/z-index: 60/)
-    expect(css).toMatch(/env\(safe-area-inset-bottom\)/)
+    expect(css).toMatch(/bottom: calc\(1rem \+ env\(safe-area-inset-bottom, 0px\)\)/)
     expect(css).not.toMatch(/infinite|pulse/)
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
     expect(css).toMatch(/body:has\(\.now-building\) \.footer \{ padding-bottom/)
+  })
+  it('CSS: 44px round button that opens to the full label from 720px up, never truncated', () => {
+    expect(css).toMatch(/\.nb-pill \{[^}]*min-width: 44px;[^}]*min-height: 44px;/)
+    expect(css).not.toMatch(/text-overflow|ellipsis/)
+    const wide = css.slice(css.indexOf('@media (min-width: 720px) {'))
+    expect(wide).toMatch(/\.nb-pill:focus-visible \.nb-label[\s\S]*?white-space: normal;/)
+    expect(css.slice(0, css.indexOf('@media (min-width: 720px) {'))).toMatch(/\.nb-label \{[^}]*max-width: 0;/)
+  })
+  it('CSS: shows and hides with opacity and a small lift at --dur-short, instantly under reduced motion', () => {
+    expect(css).toMatch(/\.now-building\[data-shown='false'\] \{[^}]*opacity: 0;[^}]*transform: translateY\(8px\);/)
+    expect(css).toMatch(/opacity var\(--dur-short, 220ms\) var\(--ease\)/)
+    expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\) \{[^@]*transition: none;/)
   })
   it('stores Hide in sessionStorage inside try/catch', () => {
     const src = readFileSync(new URL('./NowBuilding.jsx', import.meta.url), 'utf8')

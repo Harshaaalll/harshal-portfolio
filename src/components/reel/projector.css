@@ -1,90 +1,81 @@
-/* Projector (F2): a dark room band, a small projector, one flat beam and a lit wall.
-   Room tokens come from tokens.css; the fallbacks keep it working before they exist.
-   The beam's scroll-driven opening lives in motion.css (.projector .projector-beam); the frame
-   enter is .m-flip-enter, turned into a page flip here (.projector-flip). The lamp wraps the beam so the
-   power-on in lights.css can fade it without touching the beam's scroll animation. Nothing here loops. */
+/* Start here preview (F2): a clean frame. A --border hairline and --radius around the cover (or real footage,
+   once it exists), a step caption strip under the cover and one --accent hairline on the cover's bottom edge
+   that shows the time left on a step. No projector drawing and no beam. The video background uses the room
+   tokens from tokens.css; the fallbacks keep it working before they exist. Nothing here loops. */
 
 .projector {
-  --pj-bg: var(--room-bg, var(--term-bg));
-  --pj-text: var(--room-text, var(--term-text));
-  --pj-muted: var(--room-muted, var(--term-muted));
+  --pj-bg: var(--surface);
+  --pj-text: var(--text);
+  --pj-muted: var(--muted);
+  --pj-band: var(--room-bg, var(--term-bg));
   display: grid;
   gap: var(--s-4, 16px);
   min-width: 0;
   margin: 0;
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--pj-bg);
   color: var(--pj-text);
 }
 
-.projector-rig {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  column-gap: 1.75rem;
-  align-items: center;
-  min-width: 0;
-}
-.projector-device { display: block; width: 4.5rem; height: auto; aspect-ratio: 72 / 64; }
-.pj-line { fill: none; stroke: var(--pj-muted); stroke-width: 2.5; stroke-linecap: round; }
-.pj-body { fill: color-mix(in srgb, var(--pj-muted) 30%, var(--pj-bg)); stroke: var(--pj-muted); stroke-width: 2.5; }
-.pj-dot { fill: var(--pj-muted); }
-
-/* One clip-path trapezoid from the lens (x 68 of 72 = 4.25rem) to the wall. Single hue, low alpha. */
-.projector-lamp {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 4.25rem;
-  width: 2.25rem;
-  pointer-events: none;
-}
-.projector-beam {
-  position: absolute;
-  inset: 0;
-  background: var(--beam, color-mix(in srgb, var(--pj-text) 10%, transparent));
-  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
-  pointer-events: none;
-}
-
-/* The wall. aspect-ratio acts as a minimum: long step text makes it taller, never clipped. */
+/* The frame. The cover (or the video) fills it whole; nothing is laid over it but the time hairline. */
 .projector-screen {
   position: relative;
   z-index: 1;
   display: grid;
-  align-content: center;
   width: 100%;
   min-width: 0;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--pj-text) 92%, var(--pj-bg));
-  color: var(--pj-bg);
+  background: var(--surface-2);
 }
+.projector-screen > .project-cover {
+  grid-area: 1 / 1;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+.projector-video {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--pj-band);
+}
+
+/* Caption strip: its own row under the cover, on the frame's --surface, so the cover is never covered and its
+   own title never ghosts through a band. A fixed minimum height (title plus two body lines) keeps the
+   controls from jumping between steps. The step count is shown once, in the control row. */
 .projector-frame {
   display: grid;
-  gap: var(--s-2, 8px);
-  align-content: center;
+  align-content: start;
+  gap: var(--s-1, 4px);
   min-width: 0;
-  padding: clamp(1rem, 5%, 2rem);
-}
-.projector-frame-cover { padding: 0; }
-.projector-frame-cover .project-cover { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-sm); }
-.projector-step-n {
-  margin: 0;
-  color: color-mix(in srgb, var(--pj-bg) 68%, var(--pj-text));
-  font-family: var(--font-mono);
-  font-size: var(--fs-small, 0.85rem);
-  font-variant-numeric: tabular-nums;
+  min-height: 5.25rem;
+  margin-top: calc(var(--s-1, 4px) * -1);
+  color: var(--pj-text);
 }
 .projector-step-title {
   margin: 0;
-  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   font-weight: 500;
   line-height: 1.2;
   overflow-wrap: break-word;
 }
-.projector-step-body { margin: 0; max-width: 46ch; line-height: 1.5; text-wrap: pretty; }
+.projector-step-body {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--pj-muted);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
 .projector-chips {
   display: flex;
   flex-wrap: wrap;
@@ -96,12 +87,31 @@
 .projector-chip {
   min-width: 0;
   padding: 0.3rem 0.7rem;
-  border: 1px solid color-mix(in srgb, var(--pj-bg) 25%, transparent);
-  border-radius: var(--pill);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-chip, 8px);
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
 .projector-chip strong { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Time hairline on the cover's bottom edge: fills this step's share of the walkthrough while it plays,
+   stands still otherwise. */
+.projector-progress {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  z-index: 1;
+  height: 2px;
+  background: color-mix(in srgb, var(--pj-text) 14%, transparent);
+  pointer-events: none;
+}
+.projector-progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(var(--pj-to, 0));
+}
 
 .projector-controls {
   display: flex;
@@ -113,7 +123,7 @@
 .projector-ctl {
   min-height: 2.5rem;
   padding: 0.4rem 0.9rem;
-  border: 1px solid color-mix(in srgb, var(--pj-text) 30%, transparent);
+  border: 1px solid var(--border);
   border-radius: var(--radius-ctl, 10px);
   background: transparent;
   color: inherit;
@@ -121,9 +131,9 @@
   font-size: 0.9rem;
   cursor: pointer;
 }
-.projector-ctl:hover { border-color: var(--pj-text); }
-.projector-ctl[aria-pressed='true'] { background: color-mix(in srgb, var(--pj-text) 16%, transparent); }
-.projector-ctl:focus-visible { outline: 2px solid var(--pj-text); outline-offset: 2px; }
+.projector-ctl:hover { border-color: var(--pj-muted); }
+.projector-ctl[aria-pressed='true'] { background: var(--surface-2); }
+.projector-ctl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .projector-count {
   color: var(--pj-muted);
   font-family: var(--font-mono);
@@ -131,35 +141,29 @@
   font-variant-numeric: tabular-nums;
 }
 .projector-run { margin-left: auto; }
-.projector-run:focus-visible { outline: 2px solid var(--pj-text); outline-offset: 2px; }
+.projector-run:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .projector-caption { color: var(--pj-muted); font-size: var(--fs-small, 0.85rem); }
-.projector-video { display: block; width: 100%; border-radius: var(--radius-sm); }
 
-@media (max-width: 900px) {
-  .projector-rig { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-3, 12px); }
-  .projector-device { width: 3rem; }
-  .projector-lamp { display: none; }
-  .projector-beam { display: none; }
-  .projector-screen { grid-column: 1; }
-}
 @media (max-width: 420px) {
   .projector-run { margin-left: 0; }
 }
-/* Flip-book: each new frame swings in around its left edge like a page landing on the stack. The page
-   turns away from the viewer (positive rotateY), so it never grows past the wall. Starts at opacity 0.3,
-   never invisible. Overrides only the name and length of .m-flip-enter's animation (motion.css). */
+
+/* Motion: each caption rises in a few pixels; the hairline fills over one step. Both only without
+   reduced motion, both end and stop. */
 @media (prefers-reduced-motion: no-preference) {
-  .projector-screen > .projector-flip.m-flip-enter {
-    transform-origin: left center;
-    animation-name: pj-flip;
-    animation-duration: var(--dur-long, 420ms);
-  }
-  @keyframes pj-flip {
-    from { opacity: 0.3; transform: perspective(900px) rotateY(75deg); }
+  .projector-cap-in { animation: pj-cap-in var(--dur-short, 220ms) var(--ease) both; }
+  .projector-progress-fill.is-advancing { animation: pj-progress var(--pj-step, 2500ms) linear both; }
+  @keyframes pj-cap-in {
+    from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: none; }
+  }
+  @keyframes pj-progress {
+    from { transform: scaleX(var(--pj-from, 0)); }
+    to { transform: scaleX(var(--pj-to, 1)); }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .projector .projector-beam { animation: none; transform: none; opacity: 1; }
+  .projector-cap-in,
+  .projector-progress-fill { animation: none; }
 }

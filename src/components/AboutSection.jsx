@@ -4,6 +4,7 @@ import { useReveal } from '../lib/motion.js'
 import Mark from './Mark.jsx'
 import ScrollLit from './anim/ScrollLit.jsx'
 import Sticker from './anim/Sticker.jsx'
+import Signature from './anim/Signature.jsx'
 import './AboutSection.css'
 
 export default function AboutSection() {
@@ -13,12 +14,13 @@ export default function AboutSection() {
   return (
     <section id="about" className="section" aria-labelledby="about-h">
       <div ref={ref} className="container about">
-        <div>
-          <h2 id="about-h">Harshal Bhambhani</h2>
+        <div className="about-intro">
+          {/* The hero already says who and what; this column keeps the signature and says where and how. */}
+          <h2 id="about-h">About</h2>
+          <Signature className="about-sign" />
           <p className="about-lead">
-            I build voice
-            <Sticker kind="wave" tilt={-4} /> and LLM agents for finance, where every answer has to{' '}
-            <Mark>respect a rule</Mark>.
+            Based in Bangalore. Say hello
+            <Sticker kind="wave" tilt={-4} /> at the <Mark>email below</Mark>.
           </p>
         </div>
         <div className="about-body">
@@ -46,10 +48,6 @@ export default function AboutSection() {
             <div>
               <dt>Email</dt>
               <dd><a href={`mailto:${links.email}`}>{links.email}</a></dd>
-            </div>
-            <div>
-              <dt>Phone</dt>
-              <dd><a href={links.phoneHref}>{links.phone}</a></dd>
             </div>
             <div>
               <dt>GitHub</dt>

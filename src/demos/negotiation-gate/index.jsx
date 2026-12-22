@@ -13,7 +13,7 @@ const meta = {
 const design = {
   headline: 'A gate between the model and the call',
   intro:
-    'A production Gemini Live voice agent for loan-collection calls in 10 Indian languages, where negotiation policy lives in a Python state machine that approves or refuses every tool call before the model speaks. Delivered for Jana Small Finance Bank, Swarnodhayam MFI, Fusion MFI, Seed Fincap and Satin.',
+    'A production Gemini Live voice agent for loan-collection calls in 10 Indian languages, where negotiation policy lives in a Python state machine that approves or refuses every tool call before the model speaks. Delivered for 5 lenders.',
   tldr: {
     problem:
       'A collections call is regulated and irreversible, and **a policy written in a prompt is only a suggestion**. The model conceded early, hung up mid-negotiation, invented figures, read internal refusals aloud and disclosed loan details to strangers.',
@@ -49,7 +49,7 @@ const design = {
   workflow: [
     {
       title: 'Onboard clients',
-      body: 'Mirrored the full contextual call stack for Jana Small Finance Bank, then Swarnodhayam MFI, Fusion MFI, Seed Fincap and Satin. Hindi, Tamil and eight more languages, with identity confirmed before any account detail is spoken.',
+      body: 'Mirrored the full contextual call stack for the first lender, then for each of the other lenders, 5 in all. Hindi, Tamil and eight more languages, with identity confirmed before any account detail is spoken.',
       tech: ['Gemini Live', 'Pipecat', 'Exotel'],
     },
     {
@@ -141,7 +141,7 @@ const design = {
         { lead: 'Prompt-cache bug', text: '117 of 140 cache creations were redundant, about 824,500 tokens; lookup-before-create took 10 restarts to 1 creation.' },
         {
           lead: 'Post-call analytics on OpenAI',
-          text: 'Queue, prompt-builder and narrative steps moved from Gemini to an OpenAI model with a per-call Gemini fallback. Queue matched Gemini on 99.1% of 3,110 past calls; live for Satin at about 0.22 rupees per call against 0.58, across 8,402 calls with 15 fallbacks.',
+          text: 'Queue, prompt-builder and narrative steps moved from Gemini to an OpenAI model with a per-call Gemini fallback. Queue matched Gemini on 99.1% of 3,110 past calls; live in production at about 0.22 rupees per call against 0.58, across 8,402 calls with 15 fallbacks.',
         },
         { lead: 'Language fix', text: 'A sweep of 24,493 Hindi replies found 0 Tamil-script runs, down from 60 distinct runs before.' },
         { lead: 'Stack', text: 'Gemini Live, Vertex AI, Pipecat, FastAPI, OpenAI Responses API, PostgreSQL with asyncpg, AWS RDS, GCP, Exotel.' },

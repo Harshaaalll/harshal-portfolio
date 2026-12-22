@@ -119,11 +119,13 @@ export const projects = [
     summary:
       'Built at OTO Capital: a production voice agent for loan-collection calls in 10 Indian languages. Negotiation policy lives in a Python gate that approves or refuses every tool call before the model speaks. This demo re-creates the gate on fictional data.',
     tags: ['Deterministic gate', 'Gemini Live', 'Regression checks'],
-    // Numbers from the resume fact bank (OT-02, OT-03, OT-05), also in the old portfolio write-up.
+    // Numbers from the resume fact bank (OT-02, OT-03, OT-05, OT-09), also in the old portfolio write-up.
+    // OT-09 sits last so the indices featured.js and the projector use do not shift.
     metrics: [
       { id: 'OT-03', value: '78%', label: 'fewer prompt tokens' },
       { id: 'OT-05', value: '49', label: 'live-call defects fixed' },
       { id: 'OT-02', value: '10', label: 'languages' },
+      { id: 'OT-09', value: '99.1%', label: 'agreement on a 3,110-call replay' },
     ],
     kpis: [
       { id: 'OT-03', value: '78%', label: 'Fewer prompt tokens' },

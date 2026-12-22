@@ -1,39 +1,86 @@
 /* Corner widget "Now building" (F4). Fixed bottom-right, z-index 60
-   (scale: nav 50, widget 60, skip link 100, command palette 200). Static: no pulsing dot. */
+   (scale: nav 50, widget 60, skip link 100, command palette 200). Static: no pulsing dot. Shows and hides
+   with a short fade and lift at --dur-short; instant under reduced motion. */
 
 .now-building {
   position: fixed;
-  right: max(1rem, env(safe-area-inset-right));
-  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: calc(1rem + env(safe-area-inset-right, 0px));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   z-index: 60;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: var(--s-2, 8px);
   max-width: calc(100vw - 2rem);
+  transition:
+    opacity var(--dur-short, 220ms) var(--ease),
+    transform var(--dur-short, 220ms) var(--ease),
+    visibility 0s linear 0s;
+}
+/* Out of the way while the hero, Start here, All projects or the footer is on screen (NowBuilding.jsx).
+   It stays in the DOM, inert, so it can fade and the footer keeps its room. */
+.now-building[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-short, 220ms) var(--ease),
+    transform var(--dur-short, 220ms) var(--ease),
+    visibility 0s linear var(--dur-short, 220ms);
 }
 
+/* Collapsed: a 44px round button whose accessible name is the full "Now building: <name>".
+   On wider screens it opens to the full label on hover or keyboard focus; the label wraps, never truncates. */
 .nb-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   max-width: 100%;
-  padding: 0 1rem;
+  padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: var(--pill);
+  border-radius: 22px;
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
   font-family: var(--font-mono);
   font-size: var(--fs-small, 0.85rem);
-  white-space: nowrap;
+  line-height: 1.35;
+  text-align: left;
   cursor: pointer;
+}
+.nb-icon { flex: none; display: block; color: var(--accent); }
+.nb-label {
+  display: block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
 }
 .nb-pill:hover { border-color: var(--accent); }
 .nb-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nb-pill[aria-expanded='true'] { border-color: var(--accent); }
 
-/* Long project names drop to "Now building" on narrow screens (keeps the pill under ~60% of 360px). */
-@media (max-width: 480px) {
-  .nb-name-long { display: none; }
+@media (min-width: 720px) {
+  .nb-pill:hover,
+  .nb-pill:focus-visible,
+  .nb-pill[aria-expanded='true'] {
+    gap: var(--s-2, 8px);
+    padding: 0.45rem 1rem 0.45rem 12px;
+  }
+  .nb-pill:hover .nb-label,
+  .nb-pill:focus-visible .nb-label,
+  .nb-pill[aria-expanded='true'] .nb-label {
+    max-width: min(24rem, calc(100vw - 6rem));
+    white-space: normal;
+    opacity: 1;
+  }
+}
+@media (min-width: 720px) and (prefers-reduced-motion: no-preference) {
+  /* The width opens at once (animating it would re-wrap the text mid-way); the words fade in. */
+  .nb-label { transition: opacity var(--dur-short, 220ms) var(--ease); }
 }
 
 .nb-panel {
@@ -89,5 +136,11 @@
   }
 }
 
-/* Room under the footer so the fixed pill never covers "Back to top". */
-body:has(.now-building) .footer { padding-bottom: calc(2rem + 44px + max(1rem, env(safe-area-inset-bottom))); }
+@media (prefers-reduced-motion: reduce) {
+  .now-building,
+  .now-building[data-shown='false'] { transition: none; transform: none; }
+}
+
+/* Room under the footer so the fixed pill never covers "Back to top". The widget is always in the DOM on the
+   home page and on every /projects/* page (hidden or not), so this applies on demo pages too. */
+body:has(.now-building) .footer { padding-bottom: calc(2rem + 44px + 1rem + env(safe-area-inset-bottom, 0px)); }

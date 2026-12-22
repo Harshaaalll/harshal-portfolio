@@ -20,7 +20,7 @@ describe('negotiation-gate demo module', () => {
     expect(p.origin).toBe('work')
     expect(p.repo).toBeUndefined()
     expect(p.kpis.map((k) => k.value)).toEqual(['78%', '201', '49', '10'])
-    // Fact-bank ids (OT-02 languages, OT-03 prompt tokens, OT-05 defects and checks); SYSTEM_DESIGN_SPEC §5.
-    for (const k of [...p.kpis, ...p.metrics]) expect(k.id).toMatch(/^OT-0[235]$/)
+    // Fact-bank ids (OT-02 languages, OT-03 prompt tokens, OT-05 defects and checks, OT-09 replay agreement); SYSTEM_DESIGN_SPEC §5.
+    for (const k of [...p.kpis, ...p.metrics]) expect(k.id).toMatch(/^OT-0[2359]$/)
   })
 })

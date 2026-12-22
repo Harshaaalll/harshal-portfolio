@@ -18,8 +18,9 @@
 .sw-node.is-done:not(:last-child)::before { background: var(--pa-amber); }
 .sw-dot { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; transition: background 0.3s, border-color 0.3s; }
 .sw-node.is-done .sw-dot { background: var(--pa-amber); border-color: var(--pa-amber); color: #1d1405; }
-.sw-node.is-active .sw-dot { border-color: var(--pa-amber); animation: sw-pulse 1s ease-in-out infinite; }
-.sw-node.is-waiting .sw-dot { border-color: var(--pa-amber); background: color-mix(in srgb, var(--pa-amber) 20%, var(--surface)); animation: sw-pulse 1.2s ease-in-out infinite; }
+.sw-node.is-active .sw-dot { border-color: var(--pa-amber); animation: sw-pulse 0.9s var(--ease) 2; }
+/* The held node pulses three times to draw the eye, then rests: it is waiting, not loading. */
+.sw-node.is-waiting .sw-dot { border-color: var(--pa-amber); background: color-mix(in srgb, var(--pa-amber) 20%, var(--surface)); animation: sw-pulse 1.2s var(--ease) 3; }
 .sw-node.is-halted .sw-dot { border-color: var(--pa-rose); background: var(--pa-rose); color: #fff; }
 .sw-node.is-skipped .sw-dot { border-style: dashed; }
 .sw-node strong { font-size: 0.88rem; display: block; }
@@ -48,6 +49,9 @@
 .sw-digest { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
 .sw-stale { font-size: 0.82rem; color: var(--sw-amber-text); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .sw-btn-reject { border-color: var(--pa-rose); }
+.sw-approve-row { justify-content: flex-start; }
+.sw-callout { flex: 1 1 14rem; margin: 0; padding-left: 0.6rem; border-left: 2px solid var(--pa-amber); color: var(--sw-amber-text); font-size: 0.82rem; line-height: 1.4; }
+.sw-samples [aria-pressed='true'] { border-color: var(--pa-amber); }
 .sw-log { list-style: none; margin: 0; padding: 0; font-family: var(--font-mono); font-size: 0.76rem; display: grid; gap: 0.3rem; max-height: 260px; overflow: auto; }
 .sw-log li { display: grid; grid-template-columns: 4.6rem 1fr; gap: 0.5rem; color: var(--muted); animation: sw-in 0.3s var(--ease) both; }
 .sw-log li span:last-child { color: var(--text); }

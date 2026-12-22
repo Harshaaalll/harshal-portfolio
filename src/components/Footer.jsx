@@ -48,8 +48,8 @@ export default function Footer({ sayHello }) {
           </a>
         </div>
         <p className="footer-colophon">
-          Built with an anti-slop design audit and one shared motion library. Demos run in your browser where they
-          can. <Link to="/colophon">How this site is built</Link>
+          Designed and built by Harshal. Demos run in your browser;{' '}
+          <Link to="/colophon">see how this site was built</Link>.
         </p>
       </div>
     </footer>

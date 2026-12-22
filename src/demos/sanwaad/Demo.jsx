@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { SampleButton, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
-import { useReducedMotion } from '../../lib/motion.js'
+import { prefersReducedMotion, useReducedMotion } from '../../lib/motion.js'
 import { BANK, POLICIES, SAMPLES } from './data.js'
 import { buildIndex, search } from './bm25.js'
 import { triage, proposeAction, validate } from './triage.js'
@@ -11,16 +11,50 @@ import './sanwaad.css'
 
 const index = buildIndex(POLICIES)
 const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+const NODE_MS = 450 // one trace node lights up every 450 ms
+
+// The demo opens on its point: the "Double debit" case runs on its own and stops at a refund held for approval.
+const FIRST = SAMPLES.find((s) => s.id === 'double-debit')
+
+/** What one case produces: the trace notes in order, and the money action to hold (or none). */
+function plan(c) {
+  const tr = triage(c.text)
+  const action = proposeAction(tr)
+  const notes = [
+    `Intake: complaint from ${c.author || 'anonymous'} recorded.`,
+    `Triage: ${tr.author}, ${tr.category.name}, ${tr.urgency} urgency.`,
+    `Retrieve: top policy ${search(index, c.text, 1)[0]?.doc.id || 'none'}.`,
+    `Draft: ${c.draft ? 'prepared draft attached' : 'template draft filled from policy'}.`,
+  ]
+  const valid = action ? validate(action, tr.category.id).ok : false
+  return { notes, request: { type: 'REQUEST', action, valid } }
+}
+
+/** A case already run to its end: every node lit, the action held. Used for the first paint without motion. */
+function settled(c) {
+  const at = now()
+  const { notes, request } = plan(c)
+  const gate = gateReducer(initialGate, { ...request, at })
+  return { kase: c, step: 4, log: notes.map((msg) => ({ at, msg })), gate, reviewDigest: gate.status === 'awaiting' ? gate.digest : null }
+}
+
+/** First state. With motion (in a browser) the case starts at its first node and plays; otherwise it starts at the end. */
+function firstState() {
+  const animate = typeof window !== 'undefined' && !prefersReducedMotion()
+  if (!animate) return { ...settled(FIRST), animate }
+  return { kase: FIRST, step: 0, log: [], gate: initialGate, reviewDigest: null, animate }
+}
 
 export default function Demo() {
   const reduced = useReducedMotion()
-  const [author, setAuthor] = useState('')
-  const [text, setText] = useState('')
-  const [kase, setKase] = useState(null) // { author, text, sample }
-  const [step, setStep] = useState(-1)
-  const [log, setLog] = useState([])
-  const [gate, dispatch] = useReducer(gateReducer, initialGate)
-  const [reviewDigest, setReviewDigest] = useState(null)
+  const [first] = useState(firstState)
+  const [author, setAuthor] = useState(FIRST.author)
+  const [text, setText] = useState(FIRST.text)
+  const [kase, setKase] = useState(first.kase) // { author, text, id?, draft? }
+  const [step, setStep] = useState(first.step)
+  const [log, setLog] = useState(first.log)
+  const [gate, dispatch] = useReducer(gateReducer, first.gate)
+  const [reviewDigest, setReviewDigest] = useState(first.reviewDigest)
   const timers = useRef([])
 
   const t = useMemo(() => (kase ? triage(kase.text) : null), [kase])
@@ -38,18 +72,8 @@ export default function Demo() {
     setKase(c)
     dispatch({ type: 'RESET' })
     setReviewDigest(null)
-    const tr = triage(c.text)
-    const action = proposeAction(tr)
-    const notes = [
-      `Intake: complaint from ${c.author || 'anonymous'} recorded.`,
-      `Triage: ${tr.author}, ${tr.category.name}, ${tr.urgency} urgency.`,
-      `Retrieve: top policy ${search(index, c.text, 1)[0]?.doc.id || 'none'}.`,
-      `Draft: ${c.draft ? 'prepared draft attached' : 'template draft filled from policy'}.`,
-    ]
-    const finish = () => {
-      const valid = action ? validate(action, tr.category.id).ok : false
-      dispatch({ type: 'REQUEST', action, valid, at: now() })
-    }
+    const { notes, request } = plan(c)
+    const finish = () => dispatch({ ...request, at: now() })
     if (reduced) {
       setLog(notes.map((msg) => ({ at: now(), msg })))
       setStep(4)
@@ -61,8 +85,26 @@ export default function Demo() {
       setLog((l) => [...l, { at: now(), msg }])
       setStep(i + 1)
       if (i === notes.length - 1) finish()
-    }, 450 * (i + 1)))
+    }, NODE_MS * (i + 1)))
   }
+
+  function reset() {
+    timers.current.forEach(clearTimeout)
+    timers.current = []
+    setAuthor('')
+    setText('')
+    setKase(null)
+    setStep(-1)
+    setLog([])
+    dispatch({ type: 'RESET' })
+    setReviewDigest(null)
+  }
+
+  // On first mount, play the Double debit case through the trace (re-run safely if effects run twice in dev).
+  useEffect(() => {
+    if (first.animate) file(FIRST)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => { if (gate.status === 'awaiting' && reviewDigest === null) setReviewDigest(gate.digest) }, [gate.status, gate.digest, reviewDigest])
 
@@ -78,13 +120,16 @@ export default function Demo() {
           <section className="sw-panel" aria-labelledby="sw-in-h">
             <h2 className="sw-h" id="sw-in-h">File a complaint</h2>
             <div className="sw-samples" role="group" aria-label="Sample complaints">
-              {SAMPLES.map((s) => <SampleButton key={s.id} onClick={() => file(s)}>{s.label}</SampleButton>)}
+              {SAMPLES.map((s) => <SampleButton key={s.id} aria-pressed={kase?.id === s.id} onClick={() => file(s)}>{s.label}</SampleButton>)}
             </div>
             <form className="sw-col" style={{ gap: '0.6rem' }} onSubmit={(e) => { e.preventDefault(); file({ author, text }) }}>
               <label className="sw-field">From<input className="sw-input" value={author} onChange={(e) => setAuthor(e.target.value)} placeholder="Name or handle" /></label>
               <label className="sw-field">Complaint<textarea className="sw-text" value={text} onChange={(e) => setText(e.target.value)}
                 placeholder="e.g. ₹2,400 was debited twice for TXN-2041, please refund" /></label>
-              <button type="submit" className="btn btn-primary btn-sm" disabled={!text.trim()}>File complaint</button>
+              <div className="sw-row" style={{ justifyContent: 'flex-start' }}>
+                <button type="submit" className="btn btn-primary btn-sm" disabled={!text.trim()}>File complaint</button>
+                <button type="button" className="btn btn-sm" onClick={reset} disabled={!kase && !text && !author}>Reset</button>
+              </div>
             </form>
           </section>
           <section className="sw-panel" aria-labelledby="sw-tr-h">
@@ -100,6 +145,13 @@ export default function Demo() {
               <strong>No case yet</strong>
               <span>Pick a sample complaint. "Double debit" ends at a refund waiting for your approval.</span>
             </div>
+          )}
+          {/* The held action leads the column, so the approval moment is the first thing in view. */}
+          {step >= 4 && gate.action && checks && (
+            <ActionCard gate={gate} checks={checks.checks} reviewDigest={reviewDigest} onEdit={edit}
+              onApprove={() => dispatch({ type: 'APPROVE', digest: reviewDigest, at: now() })}
+              onReject={() => dispatch({ type: 'REJECT', at: now() })}
+              onReview={() => setReviewDigest(gate.digest)} />
           )}
           {step >= 1 && t && (
             <section className="sw-panel" aria-label="Triage">
@@ -129,12 +181,6 @@ export default function Demo() {
               </div>
               <p className="sw-draft">{draft}</p>
             </section>
-          )}
-          {step >= 4 && gate.action && checks && (
-            <ActionCard gate={gate} checks={checks.checks} reviewDigest={reviewDigest} onEdit={edit}
-              onApprove={() => dispatch({ type: 'APPROVE', digest: reviewDigest, at: now() })}
-              onReject={() => dispatch({ type: 'REJECT', at: now() })}
-              onReview={() => setReviewDigest(gate.digest)} />
           )}
           {audit.length > 0 && (
             <section className="sw-panel" aria-label="Audit log">

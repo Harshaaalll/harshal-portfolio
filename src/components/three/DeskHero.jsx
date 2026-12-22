@@ -4,17 +4,26 @@ import { FIELDS } from '../TerminalCard.jsx'
 import { featuredProjects } from '../../data/featured.js'
 import { useTheme, switchTheme } from '../../lib/theme.js'
 import { check3D } from './capable.js'
-import { HOTSPOTS, hotspotLabel, resolveAction } from './hotspots.js'
+import { HOTSPOTS, hotspotHint, hotspotLabel, resolveAction } from './hotspots.js'
 import './desk.css'
 
-// Slides the projector shows: the Start here flagships, with text already on the site.
+// Slides the projector cycles through: the Start here flagships in featured.js order, each with the first
+// metric featured.js picks for it. Titles and numbers are read from projects.js, never retyped.
 export function deskSlides() {
   return featuredProjects().map(({ slug, project, metrics }) => ({
     slug,
     title: project.title,
-    role: project.role,
-    metric: metrics[0] ? `${metrics[0].value} ${metrics[0].label}` : '',
+    metric: metrics[0] ? { value: metrics[0].value, label: metrics[0].label } : null,
   }))
+}
+
+const fieldValue = (key) => FIELDS.find(([k]) => k === key)?.[1] ?? ''
+
+/** What the canvas says to screen readers: the desk, the project on the wall, and who this is. */
+export function deskLabel(slideTitle) {
+  const who = `${fieldValue('name')}, ${fieldValue('role')}`
+  const wall = slideTitle ? `a projector showing ${slideTitle} on the wall` : 'a projector'
+  return `A 3D desk: a laptop with the profile of ${who}, rulebooks, a headset, a lamp and ${wall}.`
 }
 
 const SLOW_FRAME_MS = 40 // a frame still takes longer than 40 ms to draw at the lower resolution: keep the 2D hero
@@ -89,6 +98,7 @@ export default function DeskHero({ children }) {
           return
         }
         setMode('3d')
+        scene.intro()
       })
       .catch((err) => {
         if (cancelled) return
@@ -114,10 +124,16 @@ export default function DeskHero({ children }) {
       </div>
       {mode !== 'flat' && (
         <>
-          <canvas ref={canvasRef} className="desk-canvas" aria-hidden="true" />
+          <canvas
+            ref={canvasRef}
+            className="desk-canvas"
+            role={is3d ? 'img' : undefined}
+            aria-label={is3d ? deskLabel(slide?.title) : undefined}
+            aria-hidden={is3d ? undefined : 'true'}
+          />
           {is3d && tip && (
             <span className={`desk-tip${tip.left ? ' is-left' : ''}`} style={{ left: tip.x, top: tip.y }} aria-hidden="true">
-              {hotspotLabel(tip.id, slide?.title)}
+              {hotspotHint(tip.id, slide?.title)}
             </span>
           )}
           {is3d && (

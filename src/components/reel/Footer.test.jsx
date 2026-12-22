@@ -29,8 +29,9 @@ describe('Footer contact and colophon', () => {
     expect(text(html)).toContain('Back to top')
   })
   it('ends with one colophon line linking to /colophon', () => {
-    expect(html).toMatch(/<p class="footer-colophon">[\s\S]*<a href="\/colophon"[^>]*>How this site is built<\/a><\/p>/)
-    expect(text(html)).toContain('Built with an anti-slop design audit and one shared motion library.')
+    expect(html).toMatch(/<p class="footer-colophon">[\s\S]*<a href="\/colophon"[^>]*>see how this site was built<\/a>\.<\/p>/)
+    expect(text(html)).toContain('Designed and built by Harshal. Demos run in your browser; see how this site was built .')
+    expect(text(html)).not.toMatch(/anti-slop|motion library/)
   })
   it('never shows the work email', () => {
     expect(html).not.toMatch(WORK_MAIL)

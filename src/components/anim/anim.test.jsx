@@ -126,7 +126,7 @@ describe('ScrollLit and the About text', () => {
     const html = renderToStaticMarkup(h(AboutSection))
     const lead = html.match(/<p class="about-lead">([\s\S]*?)<\/p>/)[1]
     expect(lead).toContain('a-sticker-wave')
-    expect(text(lead)).toBe('I build voice and LLM agents for finance, where every answer has to respect a rule.')
+    expect(text(lead)).toBe('Based in Bangalore. Say hello at the email below.')
     expect(html).not.toMatch(WORK_MAIL)
   })
 })

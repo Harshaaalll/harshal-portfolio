@@ -210,10 +210,34 @@ describe('polish pass (round 2, decision A)', () => {
       for (const m of read(f).matchAll(/\bsub="([^"]+)"/g)) expect(m[1], f).not.toMatch(/^[^a-z]*$/)
     }
   })
-  it('the selected Preview link has no bullet dot', () => {
+  it('the selected Start here card has no bullet dot, just a surface step', () => {
     const css = read('src/components/motion/StartHere.css')
     expect(css).not.toMatch(/\.start-preview[^{]*::?before/)
     expect(css).toMatch(/\.start-row\.is-selected\s*\{[^}]*background:\s*var\(--surface-2\)/)
+  })
+})
+
+describe('metrics read as proof', () => {
+  // Mono digits (slashed zero) made 0 and 8 hard to tell apart in small metric values.
+  it('no rule that sets the mono font targets a .metric selector', () => {
+    const files = existing([...PAGE_CSS, 'src/styles/motion.css', ...LANE_CSS, 'src/components/ExperienceSection.css'])
+    const bad = files.flatMap((f) =>
+      rules(read(f))
+        .filter((r) => /var\(--font-mono\)/.test(r.body) && r.sel.includes('.metric'))
+        .map((r) => `${f}: ${r.sel}`),
+    )
+    expect(bad).toEqual([])
+  })
+  it('a metric is unfilled text with a sans, tabular, text-coloured value', () => {
+    const all = rules(read('src/styles/global.css'))
+    const metric = all.find((r) => r.sel === '.metric').body
+    expect(metric).toMatch(/background:\s*none/)
+    expect(metric).toMatch(/padding:\s*0/)
+    expect(metric).toMatch(/color:\s*var\(--muted\)/)
+    const value = all.find((r) => r.sel === '.metric strong').body
+    expect(value).toMatch(/font-family:\s*var\(--font-sans\)/)
+    expect(value).toMatch(/font-variant-numeric:\s*tabular-nums/)
+    expect(value).toMatch(/color:\s*var\(--text\)/)
   })
 })
 

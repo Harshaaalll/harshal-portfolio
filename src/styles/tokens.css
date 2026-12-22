@@ -18,7 +18,6 @@
   --term-muted: #8fb3a9;
   --term-accent: #7fd1bd;
   --term-rule: rgb(255 255 255 / 0.08);
-  --skills-bg: #0b3d34;
   --skills-text: #e8f5f0;
   --skills-muted: #a9cfc4;
   --skills-accent: #7fd1bd;
@@ -64,7 +63,6 @@
   --term-muted: #8fb3a9;
   --term-accent: #7fd1bd;
   --term-rule: rgb(255 255 255 / 0.08);
-  --skills-bg: #0d2e28;
   --skills-text: #e8f5f0;
   --skills-muted: #a9cfc4;
   --skills-accent: #7fd1bd;
@@ -133,6 +131,8 @@
   --s-10: 2.5rem;
   --s-11: 2.75rem;
   --s-12: 3rem;
+  /* One gap between home sections (72 to 120px), used once per boundary, never stacked. */
+  --section-gap: clamp(4.5rem, 9vw, 7.5rem);
 
   /* Motion */
   --dur-micro: 120ms;

@@ -1,14 +1,48 @@
 // The 3D desk in the hero (three.js, loaded only on capable desktops; see capable.js and DeskHero.jsx).
 // A desk at night: laptop showing the profile card, a stack of rulebooks, a voice headset, a desk lamp, a mug,
-// and a projector that beams the flagship projects onto the wall. Everything is built from primitives in code.
+// and a projector that throws the flagship projects onto the wall, one title and one number at a time.
+// Everything is built from primitives in code.
 //
-// Rendering is on demand: a frame is drawn only while something moves (camera easing, theme fade, hover, slide
-// change). Nothing runs while the hero is off screen or the tab is hidden.
+// Rendering is on demand: a frame is drawn only while something moves (intro dolly, camera easing, theme fade,
+// hover, slide crossfade). Nothing runs while the hero is off screen or the tab is hidden, and the slides stop
+// cycling then too. Under reduced motion there is no dolly and one static slide.
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-const SLIDE_MS = 5200
-const EASE = 0.12 // per-frame easing toward targets
+const SLIDE_MS = 4000 // time each flagship stays on the wall
+const FIRST_MS = 6000 // the first flagship (Negotiation Gate, as in Start here) stays longer
+const FADE_IN_MS = 420 // the canvas fade-in in desk.css (--dur-long); cycling waits for it and the dolly
+const FADE_MS = 700 // crossfade between two slides
+const INTRO_MS = 1200 // one-time camera dolly-in
+const EASE = 0.12 // per-frame easing toward targets (pointer sway, theme fade)
+
+// The site's one easing, --ease: cubic-bezier(0.2, 0.7, 0.2, 1), for the timed moves (dolly, crossfade).
+function cubicBezier(x1, y1, x2, y2) {
+  const cx = 3 * x1
+  const bx = 3 * (x2 - x1) - cx
+  const ax = 1 - cx - bx
+  const cy = 3 * y1
+  const by = 3 * (y2 - y1) - cy
+  const ay = 1 - cy - by
+  const sx = (t) => ((ax * t + bx) * t + cx) * t
+  const sy = (t) => ((ay * t + by) * t + cy) * t
+  return (x) => {
+    if (x <= 0) return 0
+    if (x >= 1) return 1
+    let lo = 0
+    let hi = 1
+    let t = x
+    for (let i = 0; i < 24; i += 1) {
+      const v = sx(t)
+      if (Math.abs(v - x) < 1e-5) break
+      if (v < x) lo = t
+      else hi = t
+      t = (lo + hi) / 2
+    }
+    return sy(t)
+  }
+}
+const ease = cubicBezier(0.2, 0.7, 0.2, 1)
 
 // ---------- colours ----------
 function cssVar(name, fallback) {
@@ -32,24 +66,34 @@ function palette(theme) {
   const dark = theme === 'dark'
   return {
     dark,
-    wall: color(cssVar('--surface-2', dark ? '#161d22' : '#e8eef0'), dark ? '#161d22' : '#e8eef0').multiplyScalar(dark ? 0.9 : 1),
+    // At night the wall is --surface-3, a step above the page, so the room reads as a room and not a black
+    // band. By day it is the page itself (--bg), given back a little of its own colour so the lit, tone-mapped
+    // wall lands near the page tone: the room melts into the page and only the desk and its shadow stand out.
+    wall: dark
+      ? color(cssVar('--surface-3', '#222d34'), '#222d34')
+      : color(cssVar('--bg', '#f4f7f8'), '#f4f7f8'),
+    wallGlow: dark ? 0.6 : 0.4,
     accent: color(cssVar('--accent', dark ? '#7fd1bd' : '#0e6b5c'), '#0e6b5c'),
-    wood: new THREE.Color(dark ? '#5b4636' : '#9a7a5a'),
-    metal: new THREE.Color(dark ? '#3a4048' : '#c9ced3'),
+    wood: new THREE.Color(dark ? '#6a5240' : '#9a7a5a'),
+    metal: new THREE.Color(dark ? '#4a515a' : '#c9ced3'),
     ink: new THREE.Color(dark ? '#1c2126' : '#2a3036'),
     paper: new THREE.Color(dark ? '#d9d4c7' : '#f1ece0'),
-    hemiSky: new THREE.Color(dark ? '#2b3a4a' : '#ffffff'),
+    hemiSky: new THREE.Color(dark ? '#3a4d61' : '#ffffff'),
     hemiGround: new THREE.Color(dark ? '#0b0d10' : '#b7a58e'),
-    hemi: dark ? 0.7 : 1.25,
+    hemi: dark ? 0.95 : 1.25,
     sun: dark ? 0 : 1.6,
-    lamp: dark ? 22 : 0,
+    rim: dark ? 0.6 : 0.35, // cool back light from behind-left: gives every object an edge
+    lamp: dark ? 24 : 0,
     bulb: dark ? 2.2 : 0.2,
-    beam: dark ? 0.11 : 0.035,
+    beam: dark ? 0.1 : 0.035,
     pool: dark ? 0.55 : 0,
     halo: dark ? 0.95 : 0,
+    contact: dark ? 0.6 : 0.32, // soft contact shadows under each object
     screenGlow: dark ? 1.15 : 0.8,
   }
 }
+// Ink for numbers on the cream slide: the light-theme accent in both themes, so it stays readable on paper.
+const SLIDE_ACCENT = '#0e6b5c'
 
 // ---------- canvas textures ----------
 function textCanvas(w, h) {
@@ -81,32 +125,94 @@ function drawTerminal(canvas, lines, accent) {
   g.fillRect(40, 96 + lines.length * 50 + 6, 16, 30)
 }
 
-function drawSlide(canvas, slide, accent) {
+const SANS = '"Inter Variable", Inter, system-ui, sans-serif'
+const isDigit = (ch) => ch >= '0' && ch <= '9'
+
+/** Width of `text` with every digit in a cell as wide as a zero (canvas has no tabular-nums switch). */
+function tabularWidth(g, text) {
+  const cell = g.measureText('0').width
+  let w = 0
+  for (const ch of text) w += isDigit(ch) ? cell : g.measureText(ch).width
+  return w
+}
+function fillTabular(g, text, x, y) {
+  const cell = g.measureText('0').width
+  let cx = x
+  for (const ch of text) {
+    if (isDigit(ch)) {
+      g.fillText(ch, cx + (cell - g.measureText(ch).width) / 2, y)
+      cx += cell
+    } else {
+      g.fillText(ch, cx, y)
+      cx += g.measureText(ch).width
+    }
+  }
+}
+/** Largest font size up to `size` at which `text` fits in `max` pixels. */
+function fitFont(g, text, weight, size, max, measure = (t) => g.measureText(t).width) {
+  let s = size
+  g.font = `${weight} ${s}px ${SANS}`
+  while (s > 36 && measure(text) > max) {
+    s -= 4
+    g.font = `${weight} ${s}px ${SANS}`
+  }
+  return s
+}
+
+/**
+ * The projected slide, drawn to be read from across the room: the project title and ONE number,
+ * nothing else. The number leads (about 1.75x the title); its label is set large enough to read at hero
+ * scale. The "click to run" hint lives in the HTML tooltip, not on the texture.
+ */
+function drawSlide(canvas, slide, index, count) {
   const g = canvas.getContext('2d')
   const { width: W, height: H } = canvas
+  const PAD = 84
+  const max = W - PAD * 2
   const grad = g.createLinearGradient(0, 0, 0, H)
   grad.addColorStop(0, '#f6f1e6')
   grad.addColorStop(1, '#ece5d6')
   g.fillStyle = grad
   g.fillRect(0, 0, W, H)
   g.textBaseline = 'alphabetic'
-  g.fillStyle = '#6b6457'
-  g.font = '500 30px "Inter Variable", Inter, system-ui, sans-serif'
-  g.fillText('Now showing', 64, 92)
+
   g.fillStyle = '#1b1d1f'
-  g.font = '600 104px "Inter Variable", Inter, system-ui, sans-serif'
-  g.fillText(slide.title, 60, 250, W - 120)
-  g.fillStyle = '#3d4247'
-  g.font = '400 40px "Inter Variable", Inter, system-ui, sans-serif'
-  g.fillText(slide.role, 64, 320, W - 128)
+  fitFont(g, slide.title, 500, 96, max)
+  g.fillText(slide.title, PAD - 3, 172)
+
   if (slide.metric) {
-    g.font = '500 34px "JetBrains Mono Variable", ui-monospace, monospace'
-    g.fillStyle = accent
-    g.fillText(slide.metric, 64, 420, W - 128)
+    const { value, label } = slide.metric
+    g.fillStyle = SLIDE_ACCENT
+    fitFont(g, value, 500, 168, max, (t) => tabularWidth(g, t))
+    fillTabular(g, value, PAD - 7, 420)
+    g.fillStyle = '#3d4247'
+    fitFont(g, label, 500, 64, max)
+    g.fillText(label, PAD, 522)
   }
-  g.fillStyle = '#6b6457'
-  g.font = '500 30px "Inter Variable", Inter, system-ui, sans-serif'
-  g.fillText('Click to run the demo', 64, H - 64)
+
+  // Which flagship this is, as short bars (no text to read).
+  if (count > 1) {
+    const bw = 56
+    const gap = 14
+    for (let i = 0; i < count; i += 1) {
+      g.fillStyle = i === index ? SLIDE_ACCENT : '#cfc7b6'
+      g.fillRect(PAD + i * (bw + gap), H - 82, bw, 8)
+    }
+  }
+}
+
+function blobTexture() {
+  const c = textCanvas(128, 128)
+  const g = c.getContext('2d')
+  const rg = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  rg.addColorStop(0, 'rgba(0, 0, 0, 1)')
+  rg.addColorStop(0.5, 'rgba(0, 0, 0, 0.55)')
+  rg.addColorStop(1, 'rgba(0, 0, 0, 0)')
+  g.fillStyle = rg
+  g.fillRect(0, 0, 128, 128)
+  const t = new THREE.CanvasTexture(c)
+  t.colorSpace = THREE.SRGBColorSpace
+  return t
 }
 
 // ---------- objects ----------
@@ -120,12 +226,20 @@ function mesh(geo, mat, { cast = true, receive = true } = {}) {
   return m
 }
 
+const prefersReduced = () => {
+  try {
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  } catch {
+    return false
+  }
+}
+
 /**
  * @param {HTMLCanvasElement} canvas
  * @param {{
  *   theme: 'light'|'dark',
  *   terminal: [string, string][],
- *   slides: { slug: string, title: string, role: string, metric?: string }[],
+ *   slides: { slug: string, title: string, metric: { value: string, label: string } | null }[],
  *   onHover?: (id: string|null, clientX: number, clientY: number) => void,
  *   onSelect?: (id: string, slide: object|null) => void,
  *   onSlide?: (slide: object) => void,
@@ -134,24 +248,26 @@ function mesh(geo, mat, { cast = true, receive = true } = {}) {
 export function createDeskScene(canvas, opts) {
   const { terminal, slides, onHover = () => {}, onSelect = () => {}, onSlide = () => {} } = opts
   let pal = palette(opts.theme)
+  const reduced = prefersReduced()
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.05
+  renderer.toneMappingExposure = 1.08
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
 
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 30)
-  const LOOK = new THREE.Vector3(0, 1.12, -0.4)
-  const HOME = new THREE.Vector3(0.05, 1.72, 3.35)
+  const LOOK = new THREE.Vector3(-0.06, 1.44, -0.55)
+  const VIEW_DIR = new THREE.Vector3(0.02, 0.12, 1).normalize() // a low eye line keeps the desk compact
+  const HOME = new THREE.Vector3().copy(LOOK).addScaledVector(VIEW_DIR, 3.2)
   camera.position.copy(HOME)
   camera.lookAt(LOOK)
 
   // Room
-  const wallMat = std(pal.wall, { roughness: 0.95 })
+  const wallMat = std(pal.wall, { roughness: 0.95, emissive: pal.wall.clone(), emissiveIntensity: pal.wallGlow })
   const wall = mesh(new THREE.PlaneGeometry(9, 5), wallMat, { cast: false })
   wall.position.set(0, 1.6, -1.25)
   scene.add(wall)
@@ -162,6 +278,32 @@ export function createDeskScene(canvas, opts) {
   desk.position.set(0, 0.745, -0.15)
   scene.add(desk)
   const TOP = 0.78
+
+  // Soft contact shadows: a dark blob under each object, and one on the wall behind the desk,
+  // so every object has a silhouette even where the lamp's shadow map does not reach.
+  const blobTex = blobTexture()
+  const contactMats = []
+  const contact = (w, d, x, z, strength = 1, wallY = null) => {
+    const m = new THREE.MeshBasicMaterial({ map: blobTex, color: 0x000000, transparent: true, opacity: pal.contact * strength, depthWrite: false })
+    m.userData.strength = strength
+    contactMats.push(m)
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), m)
+    if (wallY === null) {
+      p.rotation.x = -Math.PI / 2
+      p.position.set(x, TOP + 0.0015, z)
+    } else {
+      p.position.set(x, wallY, z)
+    }
+    p.renderOrder = 1
+    scene.add(p)
+  }
+  contact(0.92, 0.66, 0.08, 0.1)
+  contact(0.56, 0.44, -0.62, 0.18)
+  contact(0.42, 0.34, 0.68, 0.3, 0.9)
+  contact(0.18, 0.18, 0.45, 0.46, 0.9)
+  contact(0.32, 0.32, -1.0, -0.38, 0.9)
+  contact(0.42, 0.36, 0.86, -0.45, 0.9)
+  contact(3.2, 1.1, 0, -1.248, 0.8, 0.62) // under the desk, on the wall
 
   const hot = {} // id -> group
   // Invisible, slightly larger click areas for thin objects (the lamp pole, the headset band).
@@ -306,6 +448,7 @@ export function createDeskScene(canvas, opts) {
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.9), poolMat)
   pool.rotation.x = -Math.PI / 2
   pool.position.set(-0.5, TOP + 0.002, 0.02)
+  pool.renderOrder = 2
   const haloMat = new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: pal.halo, blending: THREE.AdditiveBlending, depthWrite: false })
   const halo = new THREE.Sprite(haloMat)
   halo.scale.set(0.26, 0.26, 1)
@@ -327,18 +470,25 @@ export function createDeskScene(canvas, opts) {
   projector.updateMatrixWorld(true)
   lens.getWorldPosition(lensWorld)
 
-  const slideCanvas = textCanvas(1280, 720)
-  const slideTex = new THREE.CanvasTexture(slideCanvas)
-  slideTex.colorSpace = THREE.SRGBColorSpace
-  slideTex.anisotropy = 4
-  // Unlit, so the projected slide shows its own colours (lit + glowing washed the text out by day).
-  const slideMat = new THREE.MeshBasicMaterial({ map: slideTex, transparent: true, toneMapped: false })
+  // Two stacked slide faces, so one can crossfade over the other. Unlit, so the slide shows its own
+  // colours (lit + glowing washed the text out by day).
   const SW = 1.28
   const SH = 0.72
-  const slidePlane = mesh(new THREE.PlaneGeometry(SW, SH), slideMat, { cast: false })
-  slidePlane.position.set(-0.3, 1.86, -1.245)
+  const SLIDE_POS = new THREE.Vector3(-0.3, 1.86, -1.245)
+  const slideGeo = new THREE.PlaneGeometry(SW, SH)
   const wallHot = new THREE.Group()
-  wallHot.add(slidePlane)
+  const faces = [0, 1].map((i) => {
+    const c = textCanvas(1280, 720)
+    const tex = new THREE.CanvasTexture(c)
+    tex.colorSpace = THREE.SRGBColorSpace
+    tex.anisotropy = 4
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: i === 0 ? 1 : 0, toneMapped: false, depthWrite: false })
+    const plane = mesh(slideGeo, mat, { cast: false })
+    plane.position.copy(SLIDE_POS)
+    plane.renderOrder = 3 + i
+    wallHot.add(plane)
+    return { canvas: c, tex, mat, plane }
+  })
   tag('wall', wallHot)
   wallHot.add(projector) // clicking the projector also runs the demo
   scene.remove(projector)
@@ -351,7 +501,7 @@ export function createDeskScene(canvas, opts) {
     [SW / 2, -SH / 2],
     [SW / 2, SH / 2],
     [-SW / 2, SH / 2],
-  ].map(([x, yy]) => new THREE.Vector3(slidePlane.position.x + x, slidePlane.position.y + yy, slidePlane.position.z + 0.002))
+  ].map(([x, yy]) => new THREE.Vector3(SLIDE_POS.x + x, SLIDE_POS.y + yy, SLIDE_POS.z + 0.002))
   const beamGeo = new THREE.BufferGeometry()
   const pts = []
   for (let i = 0; i < 4; i += 1) {
@@ -362,6 +512,7 @@ export function createDeskScene(canvas, opts) {
   beamGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3))
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6, transparent: true, opacity: pal.beam, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
   const beam = new THREE.Mesh(beamGeo, beamMat)
+  beam.renderOrder = 5
   scene.add(beam)
 
   // Light
@@ -378,6 +529,11 @@ export function createDeskScene(canvas, opts) {
   sun.shadow.camera.bottom = -1
   sun.shadow.bias = -0.0004
   scene.add(sun, sun.target)
+  // Cool rim from behind-left. It lights the backs and tops of things, never the wall's face.
+  const rim = new THREE.DirectionalLight(0xa9c8ff, pal.rim)
+  rim.position.set(-2.4, 2.6, -2.2)
+  rim.target.position.set(0.1, TOP, 0)
+  scene.add(rim, rim.target)
   const screenLight = new THREE.PointLight(0x9fd8ff, pal.dark ? 0.6 : 0, 1.4, 2)
   screenLight.position.set(0.12, TOP + 0.3, 0.05)
   scene.add(screenLight)
@@ -388,45 +544,115 @@ export function createDeskScene(canvas, opts) {
   }
   castShadows()
 
+  // ---------- framing ----------
+  // Points that must stay in view: the slide's top corners, the lamp, the projector, the front of the desk
+  // objects. The camera backs off just far enough that they span FILL_X by FILL_Y of the canvas (the canvas is
+  // a little larger than the hero column and fades at its edges, so the scene fills about 85% of the column), then the view is re-centred on them.
+  const KEEP = [
+    [SLIDE_POS.x - SW / 2, SLIDE_POS.y + SH / 2, SLIDE_POS.z],
+    [SLIDE_POS.x + SW / 2, SLIDE_POS.y + SH / 2, SLIDE_POS.z],
+    [-1.12, TOP, -0.38],
+    [-0.73, TOP + 0.68, -0.38],
+    [1.0, TOP + 0.1, -0.45],
+    [0.86, TOP + 0.1, 0.3],
+    [-0.84, TOP, 0.34],
+    [0.46, TOP, 0.52],
+    [0.08, TOP, 0.4],
+  ].map(([x, yy, z]) => new THREE.Vector3(x, yy, z))
+  const FILL_X = 0.8
+  const FILL_Y = 0.82
+  const probe = new THREE.Vector3()
+  const look = LOOK.clone()
+  function spread(dist) {
+    camera.position.copy(look).addScaledVector(VIEW_DIR, dist)
+    camera.lookAt(look)
+    camera.updateMatrixWorld(true)
+    let x0 = Infinity
+    let x1 = -Infinity
+    let y0 = Infinity
+    let y1 = -Infinity
+    for (const p of KEEP) {
+      probe.copy(p).project(camera)
+      x0 = Math.min(x0, probe.x)
+      x1 = Math.max(x1, probe.x)
+      y0 = Math.min(y0, probe.y)
+      y1 = Math.max(y1, probe.y)
+    }
+    return { x0, x1, y0, y1 }
+  }
+  function fitDistance() {
+    let lo = 1.8
+    let hi = 6
+    for (let i = 0; i < 18; i += 1) {
+      const mid = (lo + hi) / 2
+      const s = spread(mid)
+      const fits = Math.max(-s.x0, s.x1) <= FILL_X && Math.max(-s.y0, s.y1) <= FILL_Y
+      if (fits) hi = mid
+      else lo = mid
+    }
+    return hi
+  }
+  function frame() {
+    const saved = camera.position.clone()
+    look.copy(LOOK)
+    let dist = fitDistance()
+    // Re-centre: move the look point by the off-centre amount (in world units at the look distance), fit again.
+    const s = spread(dist)
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0)
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1)
+    look.addScaledVector(right, ((s.x0 + s.x1) / 2) * halfH * camera.aspect)
+    look.addScaledVector(up, ((s.y0 + s.y1) / 2) * halfH)
+    dist = fitDistance()
+    HOME.copy(look).addScaledVector(VIEW_DIR, dist)
+    camera.position.copy(saved)
+    camera.lookAt(look)
+  }
+
   // ---------- state ----------
   let slideIndex = 0
+  let front = 0 // which face is showing
   const slideAt = () => slides[slideIndex] || null
-  function paintSlide() {
+  function paintFace(face) {
     const s = slideAt()
     if (!s) return
-    drawSlide(slideCanvas, s, `#${pal.accent.clone().multiplyScalar(pal.dark ? 0.75 : 1).getHexString()}`)
-    slideTex.needsUpdate = true
-    onSlide(s)
+    drawSlide(face.canvas, s, slideIndex, slides.length)
+    face.tex.needsUpdate = true
   }
-  paintSlide()
+  paintFace(faces[front])
+  if (slideAt()) onSlide(slideAt())
 
   const targets = {
-    cam: HOME.clone(),
     sway: new THREE.Vector2(0, 0),
+    cam: null, // a temporary camera goal (the laptop push); null = HOME
     hemi: pal.hemi,
     sun: pal.sun,
+    rim: pal.rim,
     lamp: pal.lamp,
     bulb: pal.bulb,
     beam: pal.beam,
     glow: pal.screenGlow,
     pool: pal.pool,
     halo: pal.halo,
-    slideFade: 1,
+    contact: pal.contact,
+    wallGlow: pal.wallGlow,
     wall: pal.wall.clone(),
   }
-  let slideFade = 1
+  let intro = null // { start } while the one-time dolly runs
+  let fade = null // { start, from, to } while a crossfade runs
   let hovered = null
   let raf = 0
   let running = false
   let visible = true
   let disposed = false
   const highlight = new THREE.Color()
+  const goal = new THREE.Vector3()
 
   function setHover(id) {
     if (hovered === id) return
     for (const [hid, g] of Object.entries(hot)) {
       g.traverse((o) => {
-        if (!o.isMesh || !o.material?.emissive || o.material === screenMat || o.material === slideMat || o.material === bulbMat) return
+        if (!o.isMesh || !o.material?.emissive || o.material === screenMat || o.material === bulbMat) return
         if (hid === id) {
           o.userData.baseEmissive ??= o.material.emissive.clone()
           highlight.copy(pal.accent).multiplyScalar(pal.dark ? 0.35 : 0.22)
@@ -438,6 +664,7 @@ export function createDeskScene(canvas, opts) {
     }
     hovered = id
     canvas.style.cursor = id ? 'pointer' : ''
+    syncCycle()
     wake()
   }
 
@@ -448,24 +675,31 @@ export function createDeskScene(canvas, opts) {
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    frame()
     wake()
   }
 
   const near = (a, b) => Math.abs(a - b) < 0.002
-  function step() {
+  function step(now = performance.now()) {
     raf = 0
     if (disposed || !visible) {
       running = false
       return
     }
     let moving = false
-    // camera: home + pointer sway
-    const goal = targets.cam.clone().add(new THREE.Vector3(targets.sway.x * 0.22, targets.sway.y * 0.1, 0))
-    if (camera.position.distanceTo(goal) > 0.0008) {
+    // camera: home (or a push target) + pointer sway; the intro dolly is timed, everything else eases
+    goal.copy(targets.cam ?? HOME).add(new THREE.Vector3(targets.sway.x * 0.22, targets.sway.y * 0.1, 0))
+    if (intro) {
+      const k = ease(Math.min(1, (now - intro.start) / INTRO_MS))
+      camera.position.copy(goal).addScaledVector(VIEW_DIR, 1.1 * (1 - k))
+      camera.position.y += 0.18 * (1 - k)
+      if (k >= 1) intro = null
+      moving = true
+    } else if (camera.position.distanceTo(goal) > 0.0008) {
       camera.position.lerp(goal, EASE)
       moving = true
     }
-    camera.lookAt(LOOK)
+    camera.lookAt(look)
     // lights and materials
     const lerpNum = (obj, key, to) => {
       if (!near(obj[key], to)) {
@@ -475,20 +709,29 @@ export function createDeskScene(canvas, opts) {
     }
     lerpNum(hemi, 'intensity', targets.hemi)
     lerpNum(sun, 'intensity', targets.sun)
+    lerpNum(rim, 'intensity', targets.rim)
     lerpNum(lampLight, 'intensity', targets.lamp)
     lerpNum(bulbMat, 'emissiveIntensity', targets.bulb)
     lerpNum(beamMat, 'opacity', targets.beam)
     lerpNum(poolMat, 'opacity', targets.pool)
     lerpNum(haloMat, 'opacity', targets.halo)
     lerpNum(screenMat, 'emissiveIntensity', targets.glow)
-    if (!near(slideFade, targets.slideFade)) {
-      slideFade += (targets.slideFade - slideFade) * 0.2
-      slideMat.opacity = slideFade
-      moving = true
-    }
+    lerpNum(wallMat, 'emissiveIntensity', targets.wallGlow)
+    for (const m of contactMats) lerpNum(m, 'opacity', targets.contact * m.userData.strength)
     if (!wallMat.color.equals(targets.wall)) {
       wallMat.color.lerp(targets.wall, EASE)
       if (Math.abs(wallMat.color.r - targets.wall.r) < 0.002) wallMat.color.copy(targets.wall)
+      wallMat.emissive.copy(wallMat.color)
+      moving = true
+    }
+    // slide crossfade: the incoming face fades in on top of the outgoing one, then the old face is cleared
+    if (fade) {
+      const k = ease(Math.min(1, (now - fade.start) / FADE_MS))
+      faces[fade.to].mat.opacity = k
+      if (k >= 1) {
+        faces[fade.from].mat.opacity = 0
+        fade = null
+      }
       moving = true
     }
     renderer.render(scene, camera)
@@ -539,12 +782,12 @@ export function createDeskScene(canvas, opts) {
   function select(id) {
     if (id === 'laptop') {
       // push the camera toward the laptop screen, then hand over
-      targets.cam.set(0.14, 1.22, 0.95)
+      targets.cam = new THREE.Vector3(0.14, 1.22, 0.95)
       wake()
       clearTimeout(pushTimer)
       pushTimer = setTimeout(() => {
         onSelect(id, slideAt())
-        targets.cam.copy(HOME)
+        targets.cam = null
         wake()
       }, 520)
       return
@@ -552,46 +795,86 @@ export function createDeskScene(canvas, opts) {
     onSelect(id, slideAt())
   }
 
-  // slides
+  // slides: cycle through the flagships while the hero is on screen, the tab is shown and the visitor is not
+  // pointing at the wall. One static slide under reduced motion. Nothing cycles until the intro dolly and the
+  // canvas fade-in are over (`armed`), and the first slide holds for FIRST_MS, so the first slide a visitor
+  // can read is always the first flagship.
   let slideTimer = 0
-  function scheduleSlide() {
-    clearTimeout(slideTimer)
-    if (slides.length < 2) return
-    slideTimer = setTimeout(() => {
-      if (!visible || document.hidden) return scheduleSlide()
-      targets.slideFade = 0
-      wake()
-      setTimeout(() => {
-        slideIndex = (slideIndex + 1) % slides.length
-        paintSlide()
-        targets.slideFade = 1
-        wake()
-        scheduleSlide()
-      }, 260)
-    }, SLIDE_MS)
+  let armed = false
+  let armTimer = 0
+  const canCycle = () =>
+    armed && slides.length > 1 && !reduced && !disposed && visible && !document.hidden && hovered !== 'wall'
+  function syncCycle() {
+    if (canCycle()) {
+      if (!slideTimer) slideTimer = setTimeout(advance, slideIndex === 0 ? FIRST_MS : SLIDE_MS)
+    } else if (slideTimer) {
+      clearTimeout(slideTimer)
+      slideTimer = 0
+    }
   }
-  scheduleSlide()
+  function advance() {
+    slideTimer = 0
+    if (!canCycle()) return
+    if (fade) faces[fade.from].mat.opacity = 0
+    const from = fade ? fade.to : front
+    const to = 1 - from
+    slideIndex = (slideIndex + 1) % slides.length
+    paintFace(faces[to])
+    // the incoming face sits just in front of the outgoing one
+    faces[to].plane.position.z = SLIDE_POS.z + 0.0008
+    faces[from].plane.position.z = SLIDE_POS.z
+    faces[to].plane.renderOrder = 4
+    faces[from].plane.renderOrder = 3
+    faces[to].mat.opacity = 0
+    front = to
+    fade = { start: performance.now(), from, to }
+    onSlide(slideAt())
+    wake()
+    syncCycle()
+  }
+  syncCycle()
 
-  // visibility
+  /** Back to the first flagship at once (no crossfade): used when the hero comes back into view. */
+  function resetSlides() {
+    if (slideIndex === 0 && !fade) return
+    if (slideTimer) {
+      clearTimeout(slideTimer)
+      slideTimer = 0
+    }
+    fade = null
+    slideIndex = 0
+    paintFace(faces[front])
+    faces[front].mat.opacity = 1
+    faces[1 - front].mat.opacity = 0
+    onSlide(slideAt())
+  }
+
+  // visibility: leaving the screen and coming back starts the run again from the first flagship.
   const io = new IntersectionObserver((entries) => {
+    const was = visible
     visible = entries.some((en) => en.isIntersecting)
+    if (visible && !was) resetSlides()
+    syncCycle()
     if (visible) wake()
   })
   io.observe(canvas)
   const ro = new ResizeObserver(resize)
   ro.observe(canvas)
   const onVis = () => {
+    syncCycle()
     if (!document.hidden) wake()
   }
   document.addEventListener('visibilitychange', onVis)
 
   resize()
+  camera.position.copy(HOME)
+  camera.lookAt(look)
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
       if (disposed) return
       drawTerminal(termCanvas, terminal, `#${pal.accent.getHexString()}`)
       termTex.needsUpdate = true
-      paintSlide()
+      paintFace(faces[front])
       wake()
     })
   }
@@ -624,9 +907,33 @@ export function createDeskScene(canvas, opts) {
       renderer.setPixelRatio(1)
       resize()
     },
+    /** The one-time dolly-in, played once when the desk first appears. Skipped under reduced motion. */
+    intro() {
+      if (reduced || intro || armed) return
+      intro = { start: performance.now() }
+      wake()
+      // Start cycling only once the dolly has landed and the canvas is fully shown.
+      clearTimeout(armTimer)
+      armTimer = setTimeout(() => {
+        armed = true
+        syncCycle()
+      }, Math.max(INTRO_MS, FADE_IN_MS))
+    },
     setTheme(theme) {
       pal = palette(theme)
-      Object.assign(targets, { hemi: pal.hemi, sun: pal.sun, lamp: pal.lamp, bulb: pal.bulb, beam: pal.beam, glow: pal.screenGlow, pool: pal.pool, halo: pal.halo })
+      Object.assign(targets, {
+        hemi: pal.hemi,
+        sun: pal.sun,
+        rim: pal.rim,
+        lamp: pal.lamp,
+        bulb: pal.bulb,
+        beam: pal.beam,
+        glow: pal.screenGlow,
+        pool: pal.pool,
+        halo: pal.halo,
+        contact: pal.contact,
+        wallGlow: pal.wallGlow,
+      })
       targets.wall = pal.wall.clone()
       hemi.color.copy(pal.hemiSky)
       hemi.groundColor.copy(pal.hemiGround)
@@ -639,7 +946,6 @@ export function createDeskScene(canvas, opts) {
       bookMats[0].color.copy(pal.accent)
       drawTerminal(termCanvas, terminal, `#${pal.accent.getHexString()}`)
       termTex.needsUpdate = true
-      paintSlide()
       wake()
     },
     focus(id) {
@@ -651,6 +957,7 @@ export function createDeskScene(canvas, opts) {
       disposed = true
       cancelAnimationFrame(raf)
       clearTimeout(slideTimer)
+      clearTimeout(armTimer)
       clearTimeout(pushTimer)
       io.disconnect()
       ro.disconnect()

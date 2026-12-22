@@ -1,6 +1,7 @@
-// Start here (F1): the four flagship projects first, each with result chips and one-click links.
-// The right column (the projector) comes in through the `stage` render prop, so this file never
-// imports reel code. Numbers come from projects.js via featured.js; nothing is retyped.
+// Start here (F1): the four flagship projects first, production work on top, each with its results,
+// one primary action and a quiet row of secondary links. Hovering, focusing or clicking a card picks
+// what the projector shows. The right column (the projector) comes in through the `stage` render prop,
+// so this file never imports reel code. Numbers come from projects.js via featured.js; nothing is retyped.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { featuredProjects } from '../../data/featured.js'
@@ -9,6 +10,19 @@ import { stagger } from '../../lib/motion/index.js'
 import './StartHere.css'
 
 export const WORK_NOTE = 'Re-created on public/fictional data; the original ran on internal data.'
+
+/**
+ * The origin line for work projects, read from the project's own summary ("Built at <employer>: ...").
+ * A production system re-created on fictional data says so plainly; any other work project keeps WORK_NOTE.
+ */
+export function originLine(p) {
+  if (p.origin !== 'work') return null
+  const at = p.summary?.match(/^Built at ([^:,.]+)/)?.[1]
+  if (at && /\bproduction\b/.test(p.summary) && /\bfictional\b/.test(p.summary)) {
+    return `Built at ${at}, in production; re-created here on fictional data`
+  }
+  return WORK_NOTE
+}
 
 function NewTab({ href, children, hint = ' (opens in a new tab)' }) {
   return (
@@ -37,11 +51,21 @@ export default function StartHere({ stage }) {
             {items.map(({ slug, project: p, metrics }, i) => {
               const hasDemo = statusOf(p) !== 'upcoming'
               const isSel = stage && slug === selected
+              const origin = originLine(p)
+              // Pointer, focus and click all pick this card for the projector (focus covers keyboard users).
+              const pick = stage ? () => setSelected(slug) : undefined
               return (
-                <li key={slug} className={isSel ? 'start-row m-scroll-rise is-selected' : 'start-row m-scroll-rise'} style={stagger(i, 40)}>
+                <li
+                  key={slug}
+                  className={isSel ? 'start-row m-scroll-rise is-selected' : 'start-row m-scroll-rise'}
+                  style={stagger(i, 40)}
+                  onMouseEnter={pick}
+                  onFocus={pick}
+                  onClick={pick}
+                >
                   <h3 className="start-title">{p.title}</h3>
+                  {origin && <p className="start-origin">{origin}</p>}
                   <p className="start-role">{p.role}</p>
-                  {p.origin === 'work' && <p className="project-note start-note">{WORK_NOTE}</p>}
                   {metrics.length > 0 && (
                     <ul className="start-metrics" aria-label={`${p.title} results`}>
                       {metrics.map((m) => (
@@ -57,24 +81,15 @@ export default function StartHere({ stage }) {
                         Run the demo<span className="sr-only">: {p.title}</span>
                       </Link>
                     )}
-                    {stage && (
-                      <button
-                        type="button"
-                        className="start-link start-preview"
-                        aria-pressed={isSel ? 'true' : 'false'}
-                        aria-controls="projector-stage"
-                        onClick={() => setSelected(slug)}
-                      >
-                        Preview<span className="sr-only"> {p.title}</span>
-                      </button>
-                    )}
-                    {hasDemo && (
-                      <Link className="start-link" to={`/projects/${slug}/system-design`}>
-                        System design<span className="sr-only">: {p.title}</span>
-                      </Link>
-                    )}
-                    {p.liveApp && <NewTab href={p.liveApp}>Open live app</NewTab>}
-                    {p.repo && <NewTab href={p.repo} hint=" (opens GitHub in a new tab)">Code</NewTab>}
+                    <span className="start-more">
+                      {hasDemo && (
+                        <Link className="start-link" to={`/projects/${slug}/system-design`}>
+                          System design<span className="sr-only">: {p.title}</span>
+                        </Link>
+                      )}
+                      {p.repo && <NewTab href={p.repo} hint=" (opens GitHub in a new tab)">Code</NewTab>}
+                      {p.liveApp && <NewTab href={p.liveApp}>Live app</NewTab>}
+                    </span>
                   </div>
                 </li>
               )

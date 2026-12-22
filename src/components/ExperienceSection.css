@@ -1,0 +1,71 @@
+/* Experience: dated rows divided by hairlines. Dates sit in a fixed left column on desktop and
+   stack above the content on phones. Tokens only. */
+.exp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+.exp-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: var(--s-6, 1.5rem);
+  padding: var(--s-6, 1.5rem) 0;
+  border-bottom: 1px solid var(--border);
+}
+.exp-dates {
+  margin: 0;
+  padding-top: var(--s-1, 0.25rem);
+  color: var(--muted);
+  font-size: var(--fs-small, 0.85rem);
+  font-variant-numeric: tabular-nums;
+}
+.exp-body {
+  display: grid;
+  gap: var(--s-2, 0.5rem);
+  min-width: 0;
+  max-width: 68ch;
+}
+.exp-role {
+  margin: 0;
+  font-size: var(--fs-h3, 1.35rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.exp-company {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+.exp-summary { margin: 0; }
+.exp-metrics {
+  list-style: none;
+  display: grid;
+  gap: var(--s-1, 0.25rem);
+  margin: var(--s-1, 0.25rem) 0 0;
+  padding: 0;
+}
+.exp-metrics .metric { max-width: 100%; overflow-wrap: anywhere; }
+.exp-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+.exp-link:hover { text-decoration-color: currentColor; }
+.exp-edu { border-bottom: 0; }
+
+@media (max-width: 640px) {
+  .exp-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2, 0.5rem);
+    padding: var(--s-5, 1.25rem) 0;
+  }
+  .exp-dates { padding-top: 0; }
+}

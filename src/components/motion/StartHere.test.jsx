@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { createElement as h } from 'react'
 import { MemoryRouter } from 'react-router-dom'
-import StartHere, { WORK_NOTE } from './StartHere.jsx'
+import StartHere, { WORK_NOTE, originLine } from './StartHere.jsx'
 import { featured, featuredProjects } from '../../data/featured.js'
 import { projectBySlug } from '../../data/projects.js'
 
@@ -17,8 +17,8 @@ const stage = (slug) => {
 }
 
 describe('featured data', () => {
-  it('lists the four flagships in order and resolves metrics from projects.js by index', () => {
-    expect(featured.map((f) => f.slug)).toEqual(['sanwaad', 'regrag', 'voice-agent-audit', 'negotiation-gate'])
+  it('lists the four flagships, production work first, and resolves metrics from projects.js by index', () => {
+    expect(featured.map((f) => f.slug)).toEqual(['negotiation-gate', 'sanwaad', 'voice-agent-audit', 'regrag'])
     const resolved = featuredProjects()
     expect(resolved).toHaveLength(4)
     for (const [k, f] of featured.entries()) {
@@ -39,6 +39,18 @@ describe('featured data', () => {
       expect(src).not.toContain(`'${m.value}'`)
       expect(src).not.toContain(m.label)
     }
+  })
+  it('leads Negotiation Gate with defects, the replay and languages, and drops the test count from Sanwaad', () => {
+    const byslug = Object.fromEntries(featuredProjects().map((f) => [f.slug, f.metrics.map((m) => m.id)]))
+    expect(byslug['negotiation-gate']).toEqual(['OT-05', 'OT-09', 'OT-02'])
+    const sanwaad = featuredProjects().find((f) => f.slug === 'sanwaad').metrics.map((m) => m.label)
+    expect(sanwaad).toEqual(['trajectory scenarios passed', 'safety violations'])
+    expect(sanwaad).not.toContain('tests')
+  })
+  it('adds the replay metric last, so earlier indices never shift', () => {
+    const ms = projectBySlug['negotiation-gate'].metrics
+    expect(ms.at(-1)).toEqual({ id: 'OT-09', value: '99.1%', label: 'agreement on a 3,110-call replay' })
+    expect(ms.slice(0, 3).map((m) => m.id)).toEqual(['OT-03', 'OT-05', 'OT-02'])
   })
 })
 
@@ -66,28 +78,42 @@ describe('StartHere', () => {
     expect(chips).toEqual(expected)
   })
 
-  it('adds the work note verbatim only to work projects', () => {
+  it('shows the origin line under the Negotiation Gate title, read from its summary', () => {
+    const line = 'Built at OTO Capital, in production; re-created here on fictional data'
+    expect(originLine(projectBySlug['negotiation-gate'])).toBe(line)
+    expect(plain).toContain(`<h3 class="start-title">Negotiation Gate</h3><p class="start-origin">${line}</p>`)
     const works = featured.filter((f) => projectBySlug[f.slug].origin === 'work').length
-    expect(works).toBeGreaterThan(0)
-    expect(count(plain, WORK_NOTE)).toBe(works)
-    expect(WORK_NOTE).toBe('Re-created on public/fictional data; the original ran on internal data.')
+    expect(count(plain, 'class="start-origin"')).toBe(works)
+    expect(originLine(projectBySlug.sanwaad)).toBeNull()
+    expect(originLine({ origin: 'work', summary: 'Built at Somewhere: a tool.' })).toBe(WORK_NOTE)
   })
 
-  it('has exactly one pressed Preview, controlling the projector stage, and passes the selected slug to stage', () => {
+  it('has no Preview control: the first card is selected and passed to the stage', () => {
     seen.length = 0
     const out = render({ stage })
-    expect(count(out, 'aria-pressed="true"')).toBe(1)
-    expect(count(out, 'aria-pressed="false"')).toBe(3)
-    expect(count(out, 'aria-controls="projector-stage"')).toBe(4)
-    expect(seen).toEqual(['sanwaad'])
-    expect(out).toContain('data-slug="sanwaad"')
+    expect(out).not.toContain('Preview')
+    expect(out).not.toContain('aria-pressed')
+    expect(count(out, 'is-selected')).toBe(1)
+    expect(out).toMatch(/<li class="start-row m-scroll-rise is-selected"[^>]*><h3 class="start-title">Negotiation Gate</)
+    expect(seen).toEqual(['negotiation-gate'])
+    expect(out).toContain('data-slug="negotiation-gate"')
   })
 
-  it('renders no Preview buttons and no stage column without a stage prop', () => {
+  it('renders no selection and no stage column without a stage prop', () => {
     const out = render({})
-    expect(out).not.toContain('aria-pressed')
+    expect(out).not.toContain('is-selected')
     expect(out).not.toContain('start-stage')
     expect(out).toContain('class="start-grid"')
+  })
+
+  it('puts the secondary links in one row: System design, Code, then Live app', () => {
+    const rows = [...decode(html).matchAll(/<span class="start-more">([\s\S]*?)<\/span><\/div><\/li>/g)].map((m) =>
+      [...m[1].matchAll(/<a [^>]*>([^<]+)</g)].map((a) => a[1].trim()),
+    )
+    expect(rows).toHaveLength(4)
+    const vaa = featured.findIndex((f) => f.slug === 'voice-agent-audit')
+    expect(rows[vaa]).toEqual(['System design', 'Code', 'Live app'])
+    for (const r of rows) expect(r[0]).toBe('System design')
   })
 
   it('links each row to its demo and system design, with exactly one filled button per row', () => {

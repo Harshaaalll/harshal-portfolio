@@ -32,7 +32,7 @@
 .nav-links a:hover { color: var(--text); text-decoration: none; }
 
 /* Hero */
-.hero { padding: 5rem 0 3.5rem; }
+.hero { padding: var(--s-12) 0 var(--s-10); }
 .hero-inner {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -44,12 +44,52 @@
   font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.04;
-  margin: var(--s-4) 0 var(--s-5);
+  margin: var(--s-5) 0 var(--s-5);
 }
 .hero h1 span { display: block; }
-.hero-h-accent { color: var(--accent); }
+/* Line 2 stays in the text colour: the one Mark on "follow the policy" carries the emphasis. */
+.hero-h-accent { color: var(--text); }
+/* The name is the most visible small element: text colour, a step larger; the role follows, muted. */
+.hero-name {
+  color: var(--text);
+  font-size: 1.12rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+/* Who before: one short muted line under the name, plain weight, sentence case. */
+.hero-background {
+  margin-top: var(--s-1);
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-wrap: balance;
+}
 .hero-sub { color: var(--muted); font-size: 1.12rem; max-width: 46ch; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-7); }
+/* One quiet proof line: muted text, a hairline underline that firms up on hover. */
+.hero-proof { margin-top: var(--s-4); max-width: 52ch; font-size: 0.95rem; font-weight: 400; }
+.hero-proof a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+.hero-proof a:hover { color: var(--text); text-decoration-color: currentColor; }
+/* One row on desktop: Start here, Résumé, Copy email, then GitHub and LinkedIn as quiet text. */
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
+.hero-email { white-space: nowrap; }
+.hero-social { display: inline-flex; gap: var(--s-4); margin-left: var(--s-2); }
+.hero-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hero-social a:hover { color: var(--text); }
 
 /* Terminal card */
 .terminal {
@@ -107,17 +147,17 @@
   gap: var(--s-6);
   flex-wrap: wrap;
 }
-.year-group + .year-group { margin-top: var(--s-12); }
+.year-group + .year-group { margin-top: var(--s-10); }
+/* The year label sits on the one rule that opens its rows (.project-rows border-top): no second rule. */
 .year-divider {
   display: flex;
   align-items: center;
   gap: var(--s-4);
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-2);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   color: var(--muted);
 }
-.year-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .project-list { display: grid; gap: var(--s-6); }
 
 .project-card {
@@ -199,13 +239,18 @@
 
 .empty-note { padding: var(--s-8) 0; }
 
-/* Skills */
+/* Skills: a quiet surface with a hairline, like the rest of the page (no dark green slab). */
 .skills-panel {
-  background: var(--skills-bg);
-  color: var(--skills-text);
-  border-radius: calc(var(--radius) + 6px);
-  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--panel-pad);
 }
+/* The panel's own padding counts toward the section gap, so its heading sits on the same rhythm
+   as every other section heading instead of a panel-padding further down. */
+.skills-section { --panel-pad: clamp(1.5rem, 4vw, 3rem); }
+.section.skills-section { padding-top: calc(var(--section-gap) - var(--panel-pad)); }
 .skills-head {
   display: flex;
   justify-content: space-between;
@@ -215,11 +260,7 @@
   margin-bottom: var(--s-8);
 }
 .skills-head h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; }
-.skills-head p { color: var(--skills-muted); margin-top: var(--s-2); }
-.skills-tabs .tab { color: var(--skills-muted); border-color: var(--skills-rule); }
-.skills-tabs .tab:hover { color: var(--skills-text); background: var(--skills-chip-bg); border-color: var(--skills-accent); }
-.skills-tabs .tab[aria-pressed='true'] { background: var(--skills-text); color: var(--skills-on-accent); border-color: var(--skills-text); }
-.skills-panel :focus-visible { outline-color: var(--skills-accent); }
+.skills-head p { color: var(--muted); margin-top: var(--s-2); }
 
 .skills-body {
   display: grid;
@@ -227,6 +268,19 @@
   gap: var(--s-8);
   align-items: start;
 }
+.skills-main { display: grid; gap: var(--s-5); min-width: 0; justify-items: start; }
+.skill-groups { display: grid; gap: var(--s-4); width: 100%; }
+/* Each row: the group name on the left, its chips on the right; stacked on narrow screens. */
+.skill-group {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: baseline;
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--border);
+}
+.skill-group:last-child { padding-bottom: 0; border-bottom: 0; }
+.skill-group-label { margin: 0; font-size: 0.92rem; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .skill-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -236,21 +290,27 @@
   padding: 0;
 }
 .skill-chip {
-  border: 1px solid var(--skills-rule);
-  background: var(--skills-chip-bg);
-  color: var(--skills-text);
-  padding: var(--s-2) var(--s-3);
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: var(--s-1) var(--s-3);
   border-radius: var(--radius-chip);
   font-size: 0.86rem;
   cursor: pointer;
   transition: background-color var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro);
 }
-.skill-chip:hover { background: var(--skills-chip-hover); }
-.skill-chip[aria-pressed='true'] { background: var(--skills-accent); color: var(--skills-on-accent); border-color: var(--skills-accent); font-weight: 500; }
+.skill-chip:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.skill-chip[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
+.skills-toggle { margin-left: calc(-1 * var(--s-2)); }
+/* In the grouped view the toggle lines up with the chip column, not the group labels. */
+.skills-toggle-chips { margin-left: calc(11rem + var(--s-4) - var(--s-2)); }
 
 /* The detail is a column beside the chips, set off by a hairline rule (no box inside the panel). */
 .skill-detail {
-  border-left: 1px solid var(--skills-rule);
+  border-left: 1px solid var(--border);
   padding: var(--s-1) 0 var(--s-1) var(--s-6);
   position: sticky;
   top: 88px;
@@ -259,15 +319,15 @@
 .skill-detail-cat {
   font-size: var(--fs-small);
   letter-spacing: 0;
-  color: var(--skills-accent);
+  color: var(--accent);
   font-weight: 500;
 }
 .skill-detail h3 { font-size: 1.35rem; font-weight: 500; margin: var(--s-1) 0 var(--s-3); }
-.skill-detail-lead { color: var(--skills-muted); font-size: var(--fs-small); }
+.skill-detail-lead { color: var(--muted); font-size: var(--fs-small); }
 .skill-detail ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
 .skill-detail li { display: grid; gap: 0.125rem; }
-.skill-detail a { color: var(--skills-text); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--skills-accent) 60%, transparent); text-underline-offset: 3px; }
-.skill-detail-role { color: var(--skills-muted); font-size: var(--fs-small); }
+.skill-detail a { color: var(--text); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: 3px; }
+.skill-detail-role { color: var(--muted); font-size: var(--fs-small); }
 
 /* About */
 .about {
@@ -300,7 +360,7 @@
   .skill-detail {
     position: static;
     border-left: 0;
-    border-top: 1px solid var(--skills-rule);
+    border-top: 1px solid var(--border);
     padding: var(--s-6) 0 0;
   }
 }
@@ -308,15 +368,17 @@
   .nav-inner { gap: var(--s-3); }
   .nav-links { gap: var(--s-4); }
   .nav-links a { white-space: nowrap; }
-  .nav-links li:nth-child(2), .nav-links li:nth-child(3) { display: none; }
+  /* Phones keep Experience and Résumé; Projects, Skills and About are a scroll away. */
+  .nav-links li:nth-child(2), .nav-links li:nth-child(3), .nav-links li:nth-child(4) { display: none; }
   .nav .theme-icon { display: none; }
   .nav .theme-toggle button { padding: var(--s-1) var(--s-2); }
-  .section { padding: 4rem 0; }
-  .section.section-tight { padding-top: var(--s-8); }
-  .hero { padding-top: var(--s-12); }
+  .hero + .section.section-tight { padding-top: var(--s-8); }
+  .hero { padding-top: var(--s-8); }
   .project-card { padding: var(--s-5); }
+  .skill-group { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
+  .skills-toggle-chips { margin-left: calc(-1 * var(--s-2)); }
 }
-/* Small phones: the page itself is the project list, and Search reaches every project. */
+/* Small phones: Experience follows the hero, so the bar keeps only Résumé; Search reaches every project. */
 @media (max-width: 420px) {
   .nav-links li:first-child { display: none; }
 }
@@ -349,25 +411,73 @@
   .project-card.reveal:not(.is-visible) { transform: none; }
 }
 
-/* ---- All projects: one compact row per project; Details opens the full card ---- */
+/* ---- More work: one compact row per project (about 52px); Details opens the full card ---- */
 .project-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .project-row { border-bottom: 1px solid var(--border); }
+/* The last row of a year closes without a rule, so the next year label never sits between two. */
+.project-row:last-child { border-bottom: 0; }
 .project-row-line {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-4, 1rem);
-  padding: var(--s-4, 1rem) 0;
+  padding: var(--s-2, 0.5rem) 0;
+  min-height: 52px;
 }
-.project-row-name { display: grid; gap: 0.15rem; min-width: 0; }
-.project-row-title { font-size: var(--fs-h3, 1.15rem); margin: 0; }
+.project-row-name { display: grid; gap: 0.125rem; min-width: 0; }
+.project-row-title { font-size: 1.15rem; font-weight: 500; line-height: 1.25; margin: 0; }
 .project-row-title a { color: var(--text); }
+/* Role, then the first result right after it on the same line. */
+.project-row-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-4, 1rem);
+  margin: 0;
+  min-width: 0;
+}
 .project-row-role { color: var(--muted); font-size: var(--fs-small, 0.88rem); }
-.project-row-metric { justify-self: start; max-width: 100%; }
-.project-row-actions { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-.project-row-soon { font-size: var(--fs-small, 0.88rem); }
+.project-row-metric { max-width: 100%; overflow-wrap: anywhere; font-size: var(--fs-small, 0.88rem); }
+.project-row-metric strong { font-size: 0.95rem; }
+.project-row-actions { display: flex; gap: var(--s-2, 0.5rem); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+/* Year filters, then a hairline, then the kind filters (Live, Building, Deployed apps). */
+.tabs-sep {
+  align-self: stretch;
+  width: 1px;
+  margin: var(--s-1) var(--s-2);
+  background: var(--border);
+}
 .project-row-panel { padding-bottom: var(--s-6, 1.5rem); }
+
+/* Earlier years: one disclosure, closed by default. Opens with a height and opacity step. */
+.earlier { margin-top: var(--s-6); }
+.earlier-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-short) var(--ease),
+    opacity var(--dur-short) var(--ease),
+    visibility 0s linear var(--dur-short);
+}
+.earlier-panel[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-short) var(--ease),
+    opacity var(--dur-short) var(--ease),
+    visibility 0s linear 0s;
+}
+.earlier-inner { min-height: 0; overflow: hidden; }
+.earlier-inner > .year-group:first-child { margin-top: var(--s-6); }
+@media (prefers-reduced-motion: reduce) {
+  .earlier-panel,
+  .earlier-panel[data-open] { transition: none; }
+}
+
 @media (max-width: 720px) {
-  .project-row-line { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+  .project-row-line { grid-template-columns: minmax(0, 1fr); gap: var(--s-2, 0.5rem); padding: var(--s-3, 0.75rem) 0; }
   .project-row-actions { justify-content: flex-start; }
 }

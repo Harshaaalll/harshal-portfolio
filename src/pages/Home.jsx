@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Nav from '../components/Nav.jsx'
 import Hero from '../components/Hero.jsx'
+import ExperienceSection from '../components/ExperienceSection.jsx'
 import ProjectsSection from '../components/ProjectsSection.jsx'
 import SkillsSection from '../components/SkillsSection.jsx'
 import AboutSection from '../components/AboutSection.jsx'
@@ -22,6 +23,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <CompanyNote />
         <Hero />
+        <ExperienceSection />
         <StartHere stage={projectorStage} />
         <ProjectsSection />
         <SkillsSection />

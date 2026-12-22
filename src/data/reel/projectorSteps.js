@@ -1,7 +1,8 @@
-// Projector walkthrough frames for the four flagship demos (docs/UPGRADE_SPEC.md F2).
+// Start here preview captions for the four flagship demos (docs/UPGRADE_SPEC.md F2).
 // Titles and bodies are copied word for word from `meta.steps` in src/demos/<slug>/index.jsx.
 // They live here so the home page never imports a demo bundle. Projector.test.jsx checks they still match.
 // `video` stays null until a real recording exists: { src, poster, captions } (captions = a .vtt path).
+// Once set, the frame plays that footage (muted, inline, only while on screen) instead of the step captions.
 
 export const projectorSteps = {
   sanwaad: {

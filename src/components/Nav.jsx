@@ -12,6 +12,7 @@ export default function Nav() {
         </Link>
         <nav aria-label="Main">
           <ul className="nav-links">
+            <li><Link to="/#experience">Experience</Link></li>
             <li><Link to="/#projects">Projects</Link></li>
             <li><Link to="/#skills">Skills</Link></li>
             <li><Link to="/#about">About</Link></li>

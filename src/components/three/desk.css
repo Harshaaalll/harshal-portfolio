@@ -11,9 +11,20 @@
   display: block;
   opacity: 0;
   transition: opacity var(--dur-long, 420ms) var(--ease);
-  /* Let the room fade into the page instead of ending at a hard edge. */
-  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+  /* Let the room dissolve into the page. One wide ellipse rounds the fade off, so no straight edge or corner
+     reads as a framed panel; two thin edge fades make sure it reaches nothing at the canvas border. The camera
+     frames the desk and the slide inside the solid middle (deskScene.js frame()), so nothing that matters sits
+     in the fade. */
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, black 58%, transparent 100%),
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, black 58%, transparent 100%),
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 94%, transparent);
+  mask-composite: intersect;
 }
 .desk-stage.is-3d .desk-canvas { opacity: 1; }
 

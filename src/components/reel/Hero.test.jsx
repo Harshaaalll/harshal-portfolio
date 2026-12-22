@@ -6,26 +6,42 @@ import { MemoryRouter } from 'react-router-dom'
 import Hero from '../Hero.jsx'
 import { links } from '../../lib/links.js'
 
-// Built from parts so this file never contains the work domain itself (designRules guard).
-const WORK_MAIL = new RegExp(['oto', 'capital'].join(''), 'i')
+// Built from parts so this file never contains the guarded strings themselves (designRules guard).
+const WORK_MAIL = new RegExp(['oto', 'capital', '\\.in'].join(''), 'i')
+const WRONG_DEGREE = ['Computer', 'Science'].join(' ')
 
 // The hero's 3D desk opens demos through the router, as it does on the site.
 const html = renderToStaticMarkup(h(MemoryRouter, null, h(Hero)))
 const src = readFileSync(new URL('../Hero.jsx', import.meta.url), 'utf8')
 const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
-describe('Hero shortcut to proof', () => {
+describe('Hero identity', () => {
   it('has no eyebrow and no middle dot', () => {
     expect(html).not.toContain('eyebrow')
     expect(text(html)).not.toContain('·')
     expect(src).not.toContain('·')
   })
-  it('opens with a plain role line at --i 0', () => {
-    expect(html).toMatch(/<p class="hero-role hero-line" style="--i:0">[\s\S]*AI engineer building voice and LLM agents for regulated finance/)
+  it('opens with the full name and current employer at --i 0, the name set apart', () => {
+    const role = html.match(/<p class="hero-role hero-line" style="--i:0">([\s\S]*?)<\/p>/)
+    expect(role).not.toBeNull()
+    expect(role[1]).toContain('<span class="hero-name">Harshal Bhambhani</span>')
+    expect(text(role[1]).replace(' ,', ',')).toBe('Harshal Bhambhani, AI Engineer at OTO Capital')
+    expect(html).toContain('Harshal Bhambhani')
+    expect(html).toContain('OTO Capital')
   })
-  it('keeps hero-line order 0..5', () => {
+  it('adds one short muted background line (the degree detail lives in Experience and About)', () => {
+    const bg = html.match(/<p class="hero-background hero-line" style="--i:1">([\s\S]*?)<\/p>/)
+    expect(bg).not.toBeNull()
+    expect(text(bg[1])).toBe('Previously at Standard Chartered GBS. BITS Pilani Hyderabad, class of 2026.')
+  })
+  it('never names the wrong degree, the work email or CGPA', () => {
+    expect(html).not.toContain(WRONG_DEGREE)
+    expect(html).not.toMatch(WORK_MAIL)
+    expect(html).not.toMatch(/cgpa/i)
+  })
+  it('keeps hero-line order sequential', () => {
     const order = [...html.matchAll(/hero-line[^"]*" style="--i:(\d)/g)].map((m) => Number(m[1]))
-    expect(order).toEqual([0, 1, 2, 3, 4, 5])
+    expect(order).toEqual([0, 1, 2, 3, 4, 5, 6, 7])
   })
   it('first action is Start here, a filled link to #start with no arrow', () => {
     const actions = html.match(/<div class="hero-actions[^>]*>([\s\S]*)<\/div>\s*<\/div>\s*<div class="hero-card/)[1]
@@ -34,14 +50,17 @@ describe('Hero shortcut to proof', () => {
     expect(text(first)).toBe('Start here')
     expect(actions.match(/btn-primary/g).length).toBe(1)
   })
-  it('has the résumé link with new-tab text, and the email', () => {
+  it('has the résumé link with new-tab text, and a short Copy email action that falls back to mailto', () => {
     expect(html).toMatch(new RegExp(`href="${links.resume}" target="_blank" rel="noopener noreferrer">Résumé \\(PDF\\)<span class="sr-only"> \\(opens in a new tab\\)</span>`))
-    expect(html).toContain(`mailto:${links.email}`)
-    expect(html).not.toMatch(WORK_MAIL)
+    const email = html.match(/<a class="btn hero-email"[^>]*>([\s\S]*?)<\/a>/)
+    expect(email[0]).toContain(`href="mailto:${links.email}"`)
+    expect(text(email[1])).toBe(`Copy email : ${links.email}`)
   })
-  it('no longer links GitHub or LinkedIn from the hero', () => {
-    expect(html).not.toContain(links.github)
-    expect(html).not.toContain(links.linkedin)
+  it('ends the actions with quiet GitHub and LinkedIn text links that open in a new tab', () => {
+    const social = html.match(/<span class="hero-social">([\s\S]*?)<\/span><\/div>/)[1]
+    for (const [href, label] of [[links.github, 'GitHub'], [links.linkedin, 'LinkedIn']]) {
+      expect(social).toContain(`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}<span class="sr-only"> (opens in a new tab)</span></a>`)
+    }
   })
   it('wraps the profile card in the avatar, plus a badge for phones', () => {
     expect(html).toContain('class="avatar"')
@@ -50,24 +69,28 @@ describe('Hero shortcut to proof', () => {
   })
 })
 
-describe('Hero animations (round 2)', () => {
-  it('keeps the sub sentence as plain text with two decorative stickers beside rulebook and the test phrase', () => {
+describe('Hero emphasis and proof', () => {
+  it('has exactly one highlighter mark, on "follow the policy"', () => {
+    expect(html.match(/<mark class="hl"/g)).toHaveLength(1)
+    expect(html).toMatch(/<mark class="hl" style="--hl-delay:850ms">follow the policy<\/mark>/)
+  })
+  it('keeps the sub sentence as plain text with no stickers', () => {
     const sub = html.match(/<p class="hero-sub[^>]*>([\s\S]*?)<\/p>/)[1]
-    expect(text(sub).replace(/ \./, '.')).toBe('I read the rulebook first, then build agents that work inside it, and test them until I trust them.')
-    const stickers = [...sub.matchAll(/<span class="a-sticker a-sticker-(\w+)"[^>]*aria-hidden="true"/g)].map((m) => m[1])
-    expect(stickers).toEqual(['rulebook', 'check'])
-    expect(sub).toMatch(/rulebook<span class="a-sticker/)
+    expect(text(sub)).toBe('I read the rulebook first, then build agents that work inside it, and test them until I trust them.')
+    expect(html).not.toContain('a-sticker')
+  })
+  it('links one proof line to the Negotiation Gate system design', () => {
+    const proof = html.match(/<p class="hero-proof hero-line" style="--i:5">([\s\S]*?)<\/p>/)[1]
+    expect(proof).toMatch(/^<a href="\/projects\/negotiation-gate\/system-design"[^>]*>/)
+    expect(text(proof)).toBe('A collections voice agent live for 5 lenders in 10 languages; 49 live-call defects, each pinned by a regression check.')
   })
   it('makes the avatar card a parallax host with a far and a near layer', () => {
     // The 2D card sits inside the 3D desk stage (three/DeskHero.jsx), which keeps it as the fallback.
-    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:5"><div class="desk-stage" data-mode="flat"><div class="desk-flat"><div class="a-depth"><div class="avatar">/)
+    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:7"><div class="desk-stage" data-mode="flat"><div class="desk-flat"><div class="a-depth"><div class="avatar">/)
     expect(src).toContain('usePointerParallax(cardRef)')
   })
-  it('draws the name under the card, below the h1 in the DOM, with a text alternative', () => {
-    const sign = html.match(/<p class="a-sign">([\s\S]*?)<\/p>/)
-    expect(sign).not.toBeNull()
-    expect(sign[1]).toMatch(/<span class="sr-only">Harshal<\/span><svg class="a-sign-svg"[^>]*aria-hidden="true"/)
-    expect(html.indexOf('a-sign')).toBeGreaterThan(html.indexOf('</h1>'))
-    expect(html.indexOf('a-sign')).toBeGreaterThan(html.indexOf('class="avatar"'))
+  it('leaves the hand-drawn signature to About', () => {
+    expect(html).not.toContain('a-sign')
+    expect(src).not.toContain('Signature')
   })
 })

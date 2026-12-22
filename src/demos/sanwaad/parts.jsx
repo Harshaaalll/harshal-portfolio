@@ -44,6 +44,9 @@ export function Trace({ step, gateStatus }) {
   )
 }
 
+/** The one thing to try at the gate, shown next to the approval control. */
+export const TRY_IT = 'Change the amount, then approve: the old approval is refused.'
+
 export function ActionCard({ gate, checks, reviewDigest, onEdit, onApprove, onReject, onReview }) {
   const a = gate.action
   const stale = gate.status === 'awaiting' && reviewDigest !== gate.digest
@@ -76,9 +79,10 @@ export function ActionCard({ gate, checks, reviewDigest, onEdit, onApprove, onRe
         </div>
       )}
       {!decided ? (
-        <div className="sw-row" style={{ justifyContent: 'flex-start' }}>
-          <button type="button" className="btn btn-primary btn-sm" onClick={onApprove}>Approve {reviewDigest}</button>
+        <div className="sw-row sw-approve-row">
+          <button type="button" className="btn btn-primary btn-sm" onClick={onApprove} aria-describedby={stale ? undefined : 'sw-try'}>Approve {reviewDigest}</button>
           <button type="button" className="btn btn-sm sw-btn-reject" onClick={onReject}>Reject</button>
+          {!stale && <p className="sw-callout" id="sw-try">{TRY_IT}</p>}
         </div>
       ) : (
         <strong role="status">

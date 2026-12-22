@@ -1,3 +1,14 @@
 /* About: Short / Long switch. Reuses the .theme-toggle segmented look from global.css. */
 .about-length { justify-self: start; }
 .about-bio { display: grid; gap: 1rem; }
+
+/* The name column owns the hand-drawn signature (moved here from the hero) and stays in view
+   while the longer text scrolls past on desktop. */
+.about .about-sign { justify-content: flex-start; margin-top: var(--s-2, 0.5rem); }
+@media (min-width: 901px) {
+  .about-intro {
+    position: sticky;
+    top: calc(64px + var(--s-6, 1.5rem));
+    align-self: start;
+  }
+}

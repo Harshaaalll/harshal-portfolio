@@ -4,10 +4,10 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { readFileSync } from 'node:fs'
 import { check3D } from './capable.js'
-import { HOTSPOTS, hotspotLabel, resolveAction } from './hotspots.js'
-import DeskHero, { deskSlides } from './DeskHero.jsx'
+import { HOTSPOTS, hotspotHint, hotspotLabel, resolveAction } from './hotspots.js'
+import DeskHero, { deskLabel, deskSlides } from './DeskHero.jsx'
 import Hero from '../Hero.jsx'
-import { featured } from '../../data/featured.js'
+import { featuredProjects } from '../../data/featured.js'
 import { projectBySlug } from '../../data/projects.js'
 
 function fakeWin({ reduced = false, desktop = true, memory = 8, cores = 8, gl = true, renderer = 'ANGLE (NVIDIA GeForce)', search = '' } = {}) {
@@ -60,19 +60,61 @@ describe('3D desk: objects and actions', () => {
       if (a.type === 'demo') expect(projectBySlug[a.slug]).toBeTruthy()
     }
   })
-  it('slides are the Start here flagships, with numbers taken from projects.js', () => {
+  it('the click hint lives in the tooltip, not on the slide', () => {
+    expect(hotspotHint('wall', 'RegRAG')).toBe('Click to run the RegRAG demo')
+    expect(hotspotHint('lamp')).toBe(hotspotLabel('lamp'))
+    const scene = readFileSync(new URL('./deskScene.js', import.meta.url), 'utf8')
+    expect(scene).not.toMatch(/Click to run|Now showing|slide\.role/)
+  })
+  it('slides follow featuredProjects() order, each with its first resolved metric', () => {
     const slides = deskSlides()
-    expect(slides.map((s) => s.slug)).toEqual(featured.map((f) => f.slug))
-    for (const s of slides) {
+    const fp = featuredProjects()
+    expect(slides.map((s) => s.slug)).toEqual(fp.map((f) => f.slug))
+    slides.forEach((s, i) => {
       const p = projectBySlug[s.slug]
       expect(s.title).toBe(p.title)
-      expect(s.role).toBe(p.role)
-      if (s.metric) expect(p.metrics.some((m) => s.metric === `${m.value} ${m.label}`)).toBe(true)
-    }
+      expect(s).not.toHaveProperty('role')
+      const m = fp[i].metrics[0]
+      expect(s.metric).toEqual(m ? { value: m.value, label: m.label } : null)
+      if (s.metric) expect(p.metrics.some((x) => x.value === s.metric.value && x.label === s.metric.label)).toBe(true)
+    })
+  })
+  it('the scene cycles about every 4 s, crossfades, pauses off screen and stays still under reduced motion', () => {
+    const scene = readFileSync(new URL('./deskScene.js', import.meta.url), 'utf8')
+    expect(scene).toMatch(/const SLIDE_MS = 4000/)
+    expect(scene).toMatch(/const INTRO_MS = 1200/)
+    expect(scene).toMatch(/!reduced && !disposed && visible && !document\.hidden/)
+    expect(scene).toMatch(/intro\(\) \{\s*if \(reduced/)
+    expect(scene).toContain("'--surface-3'")
+    expect(scene).toMatch(/requestAnimationFrame\(step\)/)
+    expect(scene).not.toMatch(/setInterval/)
+  })
+  it('opens on the first flagship: no cycling before the intro lands, a longer first dwell, reset on return', () => {
+    const scene = readFileSync(new URL('./deskScene.js', import.meta.url), 'utf8')
+    expect(scene).toMatch(/const FIRST_MS = 6000/)
+    expect(scene).toMatch(/armed && slides\.length > 1/)
+    expect(scene).toMatch(/slideIndex === 0 \? FIRST_MS : SLIDE_MS/)
+    expect(scene).toMatch(/if \(visible && !was\) resetSlides\(\)/)
+  })
+  it('the light wall is the page colour and the canvas fades out on an ellipse, not a box', () => {
+    const scene = readFileSync(new URL('./deskScene.js', import.meta.url), 'utf8')
+    expect(scene).toContain("cssVar('--bg'")
+    const css = readFileSync(new URL('./desk.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/mask-image:\s*radial-gradient\(ellipse/)
   })
 })
 
 describe('3D desk: rendering', () => {
+  it('the canvas names the desk, the projected project and who this is', () => {
+    const label = deskLabel('Negotiation Gate')
+    expect(label).toContain('3D desk')
+    expect(label).toContain('projector showing Negotiation Gate')
+    expect(label).toContain('Harshal Bhambhani, AI Engineer at OTO Capital')
+    expect(deskLabel(undefined)).toContain('Harshal Bhambhani, AI Engineer at OTO Capital')
+    const src = readFileSync(new URL('./DeskHero.jsx', import.meta.url), 'utf8')
+    expect(src).toMatch(/role=\{is3d \? 'img' : undefined\}/)
+    expect(src).toMatch(/aria-label=\{is3d \? deskLabel\(slide\?\.title\) : undefined\}/)
+  })
   it('server render shows the 2D card, no canvas', () => {
     const html = renderToStaticMarkup(h(MemoryRouter, null, h(DeskHero, null, h('p', null, 'flat card'))))
     expect(html).toContain('flat card')
