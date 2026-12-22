@@ -604,17 +604,25 @@ export function createDeskScene(canvas, opts) {
      * Average time to draw one frame, to catch slow graphics. It times the drawing itself (forcing the GPU to
      * finish with a 1-pixel read), not the browser's frame clock, which a background or throttled tab slows down.
      */
-    benchmark(n = 12) {
+    benchmark(n = 9) {
       const gl = renderer.getContext()
       const px = new Uint8Array(4)
-      renderer.render(scene, camera) // warm-up: shader compile
-      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px)
-      const t0 = performance.now()
-      for (let i = 0; i < n; i += 1) {
+      const once = () => {
+        const t = performance.now()
         renderer.render(scene, camera)
         gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px)
+        return performance.now() - t
       }
-      return (performance.now() - t0) / n
+      once() // warm-up: shader compile and texture upload
+      once()
+      // Median, so one slow frame (graphics chip waking up from idle) does not decide it.
+      const times = Array.from({ length: n }, once).sort((x, y) => x - y)
+      return times[Math.floor(n / 2)]
+    },
+    /** Draw fewer pixels (used when the first speed check is slow). */
+    lowerResolution() {
+      renderer.setPixelRatio(1)
+      resize()
     },
     setTheme(theme) {
       pal = palette(theme)

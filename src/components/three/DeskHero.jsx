@@ -17,7 +17,7 @@ export function deskSlides() {
   }))
 }
 
-const SLOW_FRAME_MS = 30 // one frame takes longer than 30 ms to draw: keep the 2D hero
+const SLOW_FRAME_MS = 40 // a frame still takes longer than 40 ms to draw at the lower resolution: keep the 2D hero
 
 /**
  * The hero's right column. Renders the 2D card (children) for everyone; on capable desktops it loads
@@ -29,6 +29,7 @@ export default function DeskHero({ children }) {
   const stageRef = useRef(null)
   const sceneRef = useRef(null)
   const [mode, setMode] = useState('flat') // flat | loading | 3d
+  const [reason, setReason] = useState('') // why this mode, shown as data-reason for checking
   const [tip, setTip] = useState(null)
   const [slide, setSlide] = useState(null)
   const [theme] = useTheme()
@@ -48,7 +49,10 @@ export default function DeskHero({ children }) {
 
   useEffect(() => {
     const gate = check3D()
-    if (!gate.ok) return undefined
+    if (!gate.ok) {
+      setReason(gate.reason)
+      return undefined
+    }
     // ?3d=on (for checking the scene) skips the speed check; everyone else must pass it.
     const skipBenchmark = gate.reason === 'forced on'
     let cancelled = false
@@ -71,8 +75,13 @@ export default function DeskHero({ children }) {
           onSlide: setSlide,
         })
         sceneRef.current = scene
-        const ms = skipBenchmark ? 0 : scene.benchmark()
+        let ms = skipBenchmark ? 0 : scene.benchmark()
+        if (ms > SLOW_FRAME_MS) {
+          scene.lowerResolution()
+          ms = scene.benchmark()
+        }
         if (cancelled) return
+        setReason(`${gate.reason}, ${ms.toFixed(1)} ms a frame`)
         if (ms > SLOW_FRAME_MS) {
           scene.dispose()
           sceneRef.current = null
@@ -81,8 +90,10 @@ export default function DeskHero({ children }) {
         }
         setMode('3d')
       })
-      .catch(() => {
-        if (!cancelled) setMode('flat')
+      .catch((err) => {
+        if (cancelled) return
+        setReason(`error: ${err?.message || err}`)
+        setMode('flat')
       })
     return () => {
       cancelled = true
@@ -97,7 +108,7 @@ export default function DeskHero({ children }) {
 
   const is3d = mode === '3d'
   return (
-    <div ref={stageRef} className={`desk-stage${is3d ? ' is-3d' : ''}`} data-mode={mode}>
+    <div ref={stageRef} className={`desk-stage${is3d ? ' is-3d' : ''}`} data-mode={mode} data-reason={reason || undefined}>
       <div className="desk-flat" aria-hidden={is3d || undefined}>
         {children}
       </div>
