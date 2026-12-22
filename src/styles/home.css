@@ -56,6 +56,8 @@
   font-weight: 500;
   letter-spacing: -0.01em;
 }
+/* The role breaks as one unit after the comma, never "AI Engineer at" / "OTO Capital". */
+.hero-title { white-space: nowrap; }
 /* Who before: one short muted line under the name, plain weight, sentence case. */
 .hero-background {
   margin-top: var(--s-1);
@@ -370,17 +372,52 @@
   .nav-links a { white-space: nowrap; }
   /* Phones keep Experience and Résumé; Projects, Skills and About are a scroll away. */
   .nav-links li:nth-child(2), .nav-links li:nth-child(3), .nav-links li:nth-child(4) { display: none; }
-  .nav .theme-icon { display: none; }
-  .nav .theme-toggle button { padding: var(--s-1) var(--s-2); }
+  .nav-links a { display: inline-flex; align-items: center; gap: 0.25em; min-height: 44px; }
   .hero + .section.section-tight { padding-top: var(--s-8); }
   .hero { padding-top: var(--s-8); }
-  .project-card { padding: var(--s-5); }
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
   .skills-toggle-chips { margin-left: calc(-1 * var(--s-2)); }
+
+  /* Hero actions: Start here is the one full-width action; Résumé and Copy email share the next row
+     at equal widths; GitHub and LinkedIn sit underneath as one quiet text row. */
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-2); }
+  .hero-actions .btn { justify-content: center; min-height: 44px; }
+  .hero-actions .btn-primary { grid-column: 1 / -1; }
+  .hero-social { grid-column: 1 / -1; margin-left: 0; gap: var(--s-5); }
+  /* The highlight starts at the text edge instead of a hair outside the column. */
+  .hero h1 mark.hl { margin-inline: 0; }
+
+  /* Project cards: no side frame, so the text sits on the same gutter as Experience and About;
+     the accent stripe on top and a hairline below separate the cards. */
+  .project-card {
+    padding: var(--s-5) 0 var(--s-6);
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .project-list { gap: var(--s-4); }
+  /* Every card has the same rhythm: the demo button on its own row, then the text links. */
+  .project-links .btn-primary { flex: 1 0 100%; justify-content: center; }
+  .project-links .btn-sm { min-height: 44px; }
+
+  /* Skills: no panel frame on phones, so the heading and chips share the page's left edge. */
+  .skills-section { --panel-pad: 0; }
+  .skills-panel { border: 0; border-radius: 0; background: none; }
 }
-/* Small phones: Experience follows the hero, so the bar keeps only Résumé; Search reaches every project. */
+/* Small phones keep both pages recruiters look for: "Work" (Experience) and Résumé. The theme is one
+   44px icon button and "Jump to" opens every section and project, so nothing else needs the bar. */
+.nav-short { display: none; }
 @media (max-width: 420px) {
-  .nav-links li:first-child { display: none; }
+  .nav-inner { gap: var(--s-2); }
+  .nav-links { gap: var(--s-3); }
+  .nav-long { display: none; }
+  .nav-short { display: inline; }
+}
+/* 320px screens: drop the decorative new-tab arrow (the link still says so to screen readers). */
+@media (max-width: 340px) {
+  .nav-links a > span[aria-hidden='true'] { display: none; }
 }
 
 /* ---- Hero: lines fade and rise in one after another (opacity/transform only: no layout shift) ---- */
@@ -437,7 +474,7 @@
   min-width: 0;
 }
 .project-row-role { color: var(--muted); font-size: var(--fs-small, 0.88rem); }
-.project-row-metric { max-width: 100%; overflow-wrap: anywhere; font-size: var(--fs-small, 0.88rem); }
+.project-row-metric { max-width: 100%; min-width: 0; font-size: var(--fs-small, 0.88rem); }
 .project-row-metric strong { font-size: 0.95rem; }
 .project-row-actions { display: flex; gap: var(--s-2, 0.5rem); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
 /* Year filters, then a hairline, then the kind filters (Live, Building, Deployed apps). */

@@ -201,7 +201,10 @@ button { font: inherit; color: inherit; }
   font-size: 0.9rem;
   color: var(--muted);
 }
+/* The value is one unbreakable unit ("78%", "INR 0.22"); only the label beside it may wrap. */
 .metric strong {
+  flex: none;
+  white-space: nowrap;
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
@@ -263,6 +266,27 @@ button { font: inherit; color: inherit; }
 .theme-toggle button[aria-pressed='true'] {
   background: var(--text);
   color: var(--bg);
+}
+/* Phones: one 44px sun/moon button replaces the labelled pair (ThemeToggle.jsx). */
+.theme-switch { display: none; }
+@media (max-width: 640px) {
+  .nav .theme-seg,
+  .demo-header .theme-seg { display: none; }
+  .nav .theme-switch,
+  .demo-header .theme-switch {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-ctl);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .theme-switch .theme-icon { margin: 0; width: 18px; height: 18px; }
 }
 
 /* Reveal on scroll */

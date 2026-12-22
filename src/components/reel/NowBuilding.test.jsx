@@ -33,7 +33,7 @@ describe('Now building: data', () => {
 describe('Now building: widget', () => {
   it('collapsed pill is a round button named "Now building: <name>", hidden until placed', () => {
     const html = render(h(NowBuilding, { variant: 'demo' }))
-    expect(html).toMatch(/<aside class="now-building" aria-label="Now building" data-shown="false" inert="">/)
+    expect(html).toMatch(/<aside class="now-building" aria-label="Now building" data-variant="demo" data-shown="false" inert="">/)
     expect(html).toMatch(/<button type="button" class="nb-pill" aria-label="Now building: RegRAG" aria-expanded="false">/)
     expect(html).toContain('<span class="nb-label" aria-hidden="true">Now building: RegRAG</span>')
     expect(html).not.toContain('role="dialog"')
@@ -51,6 +51,19 @@ describe('Now building: widget', () => {
     const base = { variant: 'demo', mounted: true, hero: true, heroExists: false, start: true, projects: true, footer: false }
     expect(pillShown(base)).toBe(true)
     expect(pillShown({ ...base, footer: true })).toBe(false)
+  })
+  it('phones: home only while the footer is on screen, demo pages never', () => {
+    const home = { variant: 'home', mounted: true, hero: false, heroExists: true, start: false, projects: false, footer: false, phone: true }
+    expect(pillShown(home)).toBe(false)
+    expect(pillShown({ ...home, footer: true })).toBe(true)
+    expect(pillShown({ ...home, footer: true, mounted: false })).toBe(false)
+    const demo = { ...home, variant: 'demo', heroExists: false }
+    expect(pillShown(demo)).toBe(false)
+    expect(pillShown({ ...demo, footer: true })).toBe(false)
+  })
+  it('CSS: below 720px demo pages drop it entirely', () => {
+    const phone = css.slice(css.indexOf('@media (max-width: 719.98px) {'))
+    expect(phone).toMatch(/\.now-building\[data-variant='demo'\] \{ display: none; \}/)
   })
   it('panel holds demo, system design, start here, résumé, email copy, LinkedIn, GitHub and Hide', () => {
     const p = projectBySlug.regrag

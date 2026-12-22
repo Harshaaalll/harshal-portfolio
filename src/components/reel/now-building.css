@@ -136,11 +136,21 @@
   }
 }
 
+/* Phones (below 720px): never a floating overlay. Demo pages drop it completely (it sat on the step text and
+   demo controls); on the home page NowBuilding.jsx shows it only while the footer is on screen, inside the
+   footer's reserved bottom padding. It gets a solid surface there and a tighter corner offset. */
+@media (max-width: 719.98px) {
+  .now-building[data-variant='demo'] { display: none; }
+  .now-building { right: calc(0.75rem + env(safe-area-inset-right, 0px)); bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); }
+  .nb-pill { background: var(--surface); border-color: var(--border); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .now-building,
   .now-building[data-shown='false'] { transition: none; transform: none; }
 }
 
 /* Room under the footer so the fixed pill never covers "Back to top". The widget is always in the DOM on the
-   home page and on every /projects/* page (hidden or not), so this applies on demo pages too. */
+   home page and on every /projects/* page (hidden or not), so this applies on demo pages too. On phones this
+   is the only place the pill ever appears. */
 body:has(.now-building) .footer { padding-bottom: calc(2rem + 44px + 1rem + env(safe-area-inset-bottom, 0px)); }

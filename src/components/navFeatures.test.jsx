@@ -45,6 +45,11 @@ describe('nav', () => {
     expect(html).toContain('aria-keyshortcuts="Control+K Meta+K"')
     expect(text(html)).toContain('Search')
   })
+  it('labels the phone menu "Jump to" and gives Experience a short "Work" label for small phones', () => {
+    const html = render(h(Nav))
+    expect(html).toContain('<span class="nav-search-phone">Jump to</span>')
+    expect(html).toContain('<span class="nav-long">Experience</span><span class="nav-short">Work</span>')
+  })
   it('lists Experience first, before Projects, and keeps Résumé last', () => {
     const html = render(h(Nav))
     const items = [...html.matchAll(/<li><a [^>]*href="([^"]+)"/g)].map((m) => m[1])

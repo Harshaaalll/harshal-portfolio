@@ -18,6 +18,7 @@ import { useSyncExternalStore } from 'react'
 export function buildPaletteItems({ projects, statusOf, links, theme = 'light' }) {
   const items = [
     { id: 'sec-start', group: 'Sections', label: 'Start here', to: '/#start', keywords: 'flagship best featured top projects first section' },
+    { id: 'sec-experience', group: 'Sections', label: 'Experience', to: '/#experience', keywords: 'work jobs roles oto standard chartered section' },
     { id: 'sec-projects', group: 'Sections', label: 'Projects', to: '/#projects', keywords: 'work demos section' },
     { id: 'sec-skills', group: 'Sections', label: 'Skills', to: '/#skills', keywords: 'stack tools section' },
     { id: 'sec-about', group: 'Sections', label: 'About', to: '/#about', keywords: 'bio contact email section' },

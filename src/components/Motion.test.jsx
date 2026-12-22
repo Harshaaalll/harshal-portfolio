@@ -94,6 +94,12 @@ describe('ThemeToggle sun/moon', () => {
     expect(html).toMatch(/<button type="button" aria-pressed="true">Light<\/button>/)
     expect(html).toMatch(/<button type="button" aria-pressed="false">Dark<\/button>/)
   })
+  it('has one 44px phone button with a stable name and a pressed state', () => {
+    expect(html).toMatch(/<button type="button" class="theme-switch" aria-label="Dark theme" aria-pressed="false">/)
+    const ids = [...html.matchAll(/<mask id="([^"]+)"/g)].map((m) => m[1])
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(globalCss).toMatch(/\.theme-switch \{ display: none; \}/)
+  })
   it('adds a decorative icon whose mask id is referenced correctly', () => {
     expect(html).toMatch(/<svg class="theme-icon" data-mode="light"[^>]*aria-hidden="true" focusable="false"/)
     const id = html.match(/<mask id="([^"]+)"/)[1]

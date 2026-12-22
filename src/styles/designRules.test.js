@@ -228,6 +228,19 @@ describe('metrics read as proof', () => {
     )
     expect(bad).toEqual([])
   })
+  // On a 390px phone "78%" broke into "78" over "%": a value must never break inside itself.
+  it('no .metric rule lets the value break, and the value is nowrap', () => {
+    const files = existing([...PAGE_CSS, 'src/styles/motion.css', ...LANE_CSS, 'src/components/ExperienceSection.css'])
+    const bad = files.flatMap((f) =>
+      rules(read(f))
+        .filter((r) => r.sel.includes('metric') && /overflow-wrap:\s*anywhere|word-break:/.test(r.body))
+        .map((r) => `${f}: ${r.sel}`),
+    )
+    expect(bad).toEqual([])
+    const value = rules(read('src/styles/global.css')).find((r) => r.sel === '.metric strong').body
+    expect(value).toMatch(/white-space:\s*nowrap/)
+    expect(value).toMatch(/flex:\s*none/)
+  })
   it('a metric is unfilled text with a sans, tabular, text-coloured value', () => {
     const all = rules(read('src/styles/global.css'))
     const metric = all.find((r) => r.sel === '.metric').body

@@ -61,7 +61,7 @@ export default function Hero() {
           <p className="hero-role hero-line" style={line(0)}>
             <Avatar variant="badge" />
             <span>
-              <span className="hero-name">Harshal Bhambhani</span>, AI Engineer at OTO Capital
+              <span className="hero-name">Harshal Bhambhani</span>, <span className="hero-title">AI Engineer at OTO Capital</span>
             </span>
           </p>
           <p className="hero-background hero-line" style={line(1)}>

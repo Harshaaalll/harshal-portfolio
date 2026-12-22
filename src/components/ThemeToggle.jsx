@@ -28,17 +28,34 @@ export function ThemeIcon({ theme }) {
   )
 }
 
-/** Light/Dark buttons. Switching to dark plays "lights out + projector on" (src/lib/theme.js, reel/lights.css). */
+/**
+ * Light/Dark buttons. Switching to dark plays "lights out + projector on" (src/lib/theme.js, reel/lights.css).
+ * Phones (640px and below, in the nav and the demo header) swap the labelled pair for one 44px
+ * sun/moon button, so the bar has room for navigation. Its name stays "Dark theme" and
+ * aria-pressed carries the state, so the label never changes under the visitor.
+ */
 export default function ThemeToggle() {
   const [theme] = useTheme()
+  const dark = theme === 'dark'
   return (
-    <div className="theme-toggle" role="group" aria-label="Colour theme">
-      <ThemeIcon theme={theme} />
-      {['light', 'dark'].map((t) => (
-        <button key={t} type="button" aria-pressed={theme === t} onClick={() => switchTheme(t)}>
-          {t === 'light' ? 'Light' : 'Dark'}
-        </button>
-      ))}
-    </div>
+    <>
+      <div className="theme-toggle theme-seg" role="group" aria-label="Colour theme">
+        <ThemeIcon theme={theme} />
+        {['light', 'dark'].map((t) => (
+          <button key={t} type="button" aria-pressed={theme === t} onClick={() => switchTheme(t)}>
+            {t === 'light' ? 'Light' : 'Dark'}
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        className="theme-switch"
+        aria-label="Dark theme"
+        aria-pressed={dark}
+        onClick={() => switchTheme(dark ? 'light' : 'dark')}
+      >
+        <ThemeIcon theme={theme} />
+      </button>
+    </>
   )
 }

@@ -125,13 +125,28 @@
 .nav-search:hover { color: var(--text); border-color: var(--accent); }
 
 .nav-search-icon { display: none; flex: none; }
+.nav-search-phone { display: none; }
 
-/* Phones: icon-only button. The visually hidden word keeps the accessible name "Search". */
+/* Phones: a labelled "Jump to" pill, 44px tall, so it reads as the menu for every section and
+   project. Only the visible word is rendered, so the accessible name matches the label. */
 @media (max-width: 640px) {
   .nav-search kbd { display: none; }
-  .nav-search { padding: 0.45rem; }
+  .nav-search {
+    flex: none;
+    gap: 0.35rem;
+    min-height: 44px;
+    padding: 0 0.75rem 0 0.65rem;
+    color: var(--text);
+  }
   .nav-search-icon { display: block; }
-  .nav-search-text {
+  .nav-search-text { display: none; }
+  .nav-search-phone { display: inline; white-space: nowrap; }
+  .palette-foot { display: none; }
+}
+/* Narrow phones (under 375px): icon only; the word stays as the visually hidden name. */
+@media (max-width: 374px) {
+  .nav-search { width: 44px; padding: 0; justify-content: center; }
+  .nav-search-phone {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -139,7 +154,6 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  .palette-foot { display: none; }
 }
 
 @media (forced-colors: active) {

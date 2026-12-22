@@ -12,7 +12,13 @@ export default function Nav() {
         </Link>
         <nav aria-label="Main">
           <ul className="nav-links">
-            <li><Link to="/#experience">Experience</Link></li>
+            {/* Small phones show "Work": the hidden span drops out of the name, so it matches what is seen. */}
+            <li>
+              <Link to="/#experience">
+                <span className="nav-long">Experience</span>
+                <span className="nav-short">Work</span>
+              </Link>
+            </li>
             <li><Link to="/#projects">Projects</Link></li>
             <li><Link to="/#skills">Skills</Link></li>
             <li><Link to="/#about">About</Link></li>

@@ -11,6 +11,22 @@
 .demo-header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 60px; flex-wrap: wrap; padding-top: var(--s-2); padding-bottom: var(--s-2); }
 .back-link { color: var(--text); font-weight: 500; font-size: 0.92rem; }
 .demo-header-actions { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+.demo-header-links { display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap; }
+/* Phone-only row of the page's links under the title (DemoLayout.jsx); desktop has them in the header. */
+.demo-links-inline { display: none; flex-wrap: wrap; gap: 0 var(--s-4); margin-top: var(--s-1); }
+.demo-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+.demo-text-link:hover { text-decoration-color: currentColor; }
 .demo-main { flex: 1; padding: var(--s-10) 0 var(--s-12); outline: none; }
 .demo-title-row { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-4); flex-wrap: wrap; margin-bottom: var(--s-5); }
 .demo-title-row > div { min-width: 0; }
@@ -252,7 +268,7 @@
   border-radius: var(--radius);
   min-width: 0;
 }
-.kpi dd { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: 0; overflow-wrap: anywhere; color: var(--text); line-height: 1.1; }
+.kpi dd { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: 0; overflow-wrap: break-word; color: var(--text); line-height: 1.1; }
 .kpi dt { color: var(--muted); font-size: 0.84rem; line-height: 1.35; }
 
 /* Problem / Approach / Impact */
@@ -366,9 +382,39 @@
   .scroll-hint { display: block; }
 }
 @media (max-width: 640px) {
-  /* The actions wrap to two or three rows on phones; a pinned bar that tall would cover the demo. */
-  .demo-header { position: static; }
-  .demo-header-actions .theme-toggle { order: -1; }
+  /* Phones: the header is one 56px row (All projects, then the sun/moon button), so it stays
+     sticky. The page links move under the title as text links (.demo-links-inline). */
+  .demo-header-inner { flex-wrap: nowrap; min-height: 56px; gap: var(--s-3); padding-top: var(--s-1); padding-bottom: var(--s-1); }
+  .back-link { display: inline-flex; align-items: center; gap: 0.3em; min-height: 44px; }
+  .demo-header-links { display: none; }
+  .demo-links-inline { display: flex; }
+
+  /* Reach the demo within about one screen: tighter top, title and badge rows. */
+  .demo-main { padding-top: var(--s-6); }
+  .demo-title { font-size: 1.85rem; }
+  .demo-role { font-size: 0.98rem; }
+  .demo-title-row { gap: var(--s-2); margin-bottom: var(--s-3); }
+  .demo-main .project-note { margin-bottom: var(--s-3); }
+  .demo-stage { margin-top: var(--s-4); }
+
+  /* The how-to steps become one swipeable row; the next card peeks in to show there is more. */
+  .stepper {
+    display: flex;
+    gap: var(--s-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    padding-bottom: var(--s-2);
+    -webkit-overflow-scrolling: touch;
+  }
+  .stepper li {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    padding: var(--s-3);
+    gap: var(--s-2);
+  }
+  .stepper p { font-size: 0.84rem; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; }

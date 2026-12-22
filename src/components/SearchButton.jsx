@@ -21,7 +21,9 @@ export default function SearchButton() {
         <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
         <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
-      <span className="nav-search-text">Search</span> <kbd aria-hidden="true">{label}</kbd>
+      {/* Phones show "Jump to" instead: the palette is their menu (sections first). Only the visible word names the button. */}
+      <span className="nav-search-text">Search</span>
+      <span className="nav-search-phone">Jump to</span> <kbd aria-hidden="true">{label}</kbd>
     </button>
   )
 }

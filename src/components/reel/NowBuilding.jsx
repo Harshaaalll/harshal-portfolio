@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { Link } from 'react-router-dom'
 import { projects } from '../../data/projects.js'
 import { statusOf } from '../../demos/registry.js'
@@ -106,12 +106,34 @@ const footerRef = {
 /**
  * Whether the pill shows. Home: only after the hero has left the screen, and never while Start here,
  * All projects or the footer is on screen. Demo pages: until the footer comes into view.
+ * Phones (below 720px) have no room for an overlay: on the home page it shows only while the footer is on
+ * screen, where it sits in the footer's reserved bottom padding and covers nothing; on demo pages it never
+ * shows, because there it would sit on the demo controls.
  */
-export function pillShown({ variant, mounted, hero, heroExists, start, projects, footer }) {
-  if (!mounted || footer) return false
+export function pillShown({ variant, mounted, hero, heroExists, start, projects, footer, phone = false }) {
+  if (!mounted) return false
+  if (phone) return variant === 'home' && Boolean(footer)
+  if (footer) return false
   if (variant !== 'home') return true
   return !(hero && heroExists) && !start && !projects
 }
+
+// Same breakpoint as now-building.css. False without matchMedia (SSR, tests), so the desktop rules apply there.
+const PHONE = '(max-width: 719.98px)'
+function subscribePhone(cb) {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {}
+  const mq = window.matchMedia(PHONE)
+  mq.addEventListener?.('change', cb)
+  return () => mq.removeEventListener?.('change', cb)
+}
+function isPhone() {
+  try {
+    return window.matchMedia(PHONE).matches
+  } catch {
+    return false
+  }
+}
+const notPhone = () => false
 
 function BuildIcon() {
   // A small wrench: decorative, the button carries the name.
@@ -129,6 +151,7 @@ export default function NowBuilding({ variant = 'home' }) {
   const startVisible = useInView(startRef)
   const projectsVisible = useInView(projectsRef)
   const footerVisible = useInView(footerRef)
+  const phone = useSyncExternalStore(subscribePhone, isPhone, notPhone)
   const [hidden, setHidden] = useState(readHidden)
   const [open, setOpen] = useState(false)
   // The sections mount in the same commit, so they can only be looked up after the first render.
@@ -148,6 +171,7 @@ export default function NowBuilding({ variant = 'home' }) {
     start: startVisible,
     projects: projectsVisible,
     footer: footerVisible,
+    phone,
   })
 
   useEffect(() => {
@@ -192,7 +216,7 @@ export default function NowBuilding({ variant = 'home' }) {
   // Stays in the DOM while hidden (so it can fade, and the footer keeps its room); `inert` takes it out of
   // the tab order and the accessibility tree meanwhile.
   return (
-    <aside className="now-building" ref={rootRef} aria-label="Now building" data-shown={shown ? 'true' : 'false'} inert={!shown || undefined}>
+    <aside className="now-building" ref={rootRef} aria-label="Now building" data-variant={variant} data-shown={shown ? 'true' : 'false'} inert={!shown || undefined}>
       {open && shown && <NowBuildingPanel project={project} id={panelId} headingId={headingId} onHide={hide} panelRef={panelRef} />}
       <button
         type="button"

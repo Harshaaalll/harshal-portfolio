@@ -45,7 +45,8 @@
   margin: var(--s-1, 0.25rem) 0 0;
   padding: 0;
 }
-.exp-metrics .metric { max-width: 100%; overflow-wrap: anywhere; }
+/* The number never breaks (global .metric strong is nowrap); only the label text wraps beside it. */
+.exp-metrics .metric { max-width: 100%; min-width: 0; }
 .exp-link {
   justify-self: start;
   display: inline-flex;
