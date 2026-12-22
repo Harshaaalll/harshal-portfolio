@@ -3,7 +3,7 @@ import { projects } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
 import { prefersReducedMotion } from '../lib/motion/index.js'
 
-const FIELDS = [
+export const FIELDS = [
   ['name', 'Harshal Bhambhani'],
   ['education', 'BITS Pilani Hyderabad'],
   ['role', 'AI Engineer at OTO Capital'],

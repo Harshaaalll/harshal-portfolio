@@ -2,13 +2,15 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement as h } from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import Hero from '../Hero.jsx'
 import { links } from '../../lib/links.js'
 
 // Built from parts so this file never contains the work domain itself (designRules guard).
 const WORK_MAIL = new RegExp(['oto', 'capital'].join(''), 'i')
 
-const html = renderToStaticMarkup(h(Hero))
+// The hero's 3D desk opens demos through the router, as it does on the site.
+const html = renderToStaticMarkup(h(MemoryRouter, null, h(Hero)))
 const src = readFileSync(new URL('../Hero.jsx', import.meta.url), 'utf8')
 const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
@@ -57,7 +59,8 @@ describe('Hero animations (round 2)', () => {
     expect(sub).toMatch(/rulebook<span class="a-sticker/)
   })
   it('makes the avatar card a parallax host with a far and a near layer', () => {
-    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:5"><div class="a-depth"><div class="avatar">/)
+    // The 2D card sits inside the 3D desk stage (three/DeskHero.jsx), which keeps it as the fallback.
+    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:5"><div class="desk-stage" data-mode="flat"><div class="desk-flat"><div class="a-depth"><div class="avatar">/)
     expect(src).toContain('usePointerParallax(cardRef)')
   })
   it('draws the name under the card, below the h1 in the DOM, with a text alternative', () => {

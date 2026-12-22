@@ -5,6 +5,7 @@ import Avatar from './reel/Avatar.jsx'
 import CopyEmail from './reel/CopyEmail.jsx'
 import Signature from './anim/Signature.jsx'
 import Sticker from './anim/Sticker.jsx'
+import DeskHero from './three/DeskHero.jsx'
 import { links } from '../lib/links.js'
 import { usePointerParallax } from '../lib/motion/index.js'
 import './anim/parallax.css'
@@ -49,13 +50,16 @@ export default function Hero() {
           </div>
         </div>
         <div ref={cardRef} className="hero-card hero-line a-parallax" style={line(5)}>
-          <div className="a-depth">
-            <Avatar>
-              <div className="a-depth a-depth-near">
-                <TerminalCard />
-              </div>
-            </Avatar>
-          </div>
+          {/* Capable desktops get the 3D desk (three/DeskHero.jsx) over this card; everyone else sees the card. */}
+          <DeskHero>
+            <div className="a-depth">
+              <Avatar>
+                <div className="a-depth a-depth-near">
+                  <TerminalCard />
+                </div>
+              </Avatar>
+            </div>
+          </DeskHero>
           <Signature />
         </div>
       </div>

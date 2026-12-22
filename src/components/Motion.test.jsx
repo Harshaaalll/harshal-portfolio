@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import Hero from './Hero.jsx'
 import Mark from './Mark.jsx'
 import ThemeToggle, { ThemeIcon } from './ThemeToggle.jsx'
@@ -46,7 +47,7 @@ function contrast(a, b) {
 }
 
 describe('Hero line-by-line fade-in', () => {
-  const html = render(Hero)
+  const html = render(MemoryRouter, null, createElement(Hero)) // the 3D desk opens demos through the router
   it('staggers every hero line with an increasing --i', () => {
     const order = [...html.matchAll(/hero-line[^"]*" style="--i:(\d)/g)].map((m) => Number(m[1]))
     expect(order).toEqual([0, 1, 2, 3, 4, 5])
