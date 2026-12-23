@@ -86,7 +86,7 @@ describe('Hero emphasis and proof', () => {
   })
   it('makes the avatar card a parallax host with a far and a near layer', () => {
     // The 2D card sits inside the 3D desk stage (three/DeskHero.jsx), which keeps it as the fallback.
-    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:7"><div class="desk-stage" data-mode="flat"><div class="desk-flat"><div class="a-depth"><div class="avatar">/)
+    expect(html).toMatch(/class="hero-card hero-line a-parallax" style="--i:7"><div class="desk-stage" data-mode="flat"><div class="desk-poster" aria-hidden="true">.*?<\/div><div class="desk-flat"><div class="a-depth"><div class="avatar">/)
     expect(src).toContain('usePointerParallax(cardRef)')
   })
   it('leaves the hand-drawn signature to About', () => {

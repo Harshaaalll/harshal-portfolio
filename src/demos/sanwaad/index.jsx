@@ -30,18 +30,18 @@ const design = {
       {
         steps: [
           { id: 'complaint', title: 'Public complaint', lines: ['Reviews and posts that are not tagged at the company'] },
-          { id: 'listener', title: 'Listener · Triage', core: true, lines: ['Finds the complaint', 'Author: customer, audience, troll or bot'] },
-          { id: 'pattern', title: 'Pattern · Judge', core: true, lines: ['Each agent declares the state it writes and the tools it may call'] },
+          { id: 'listener', title: 'Listener, Triage', core: true, lines: ['Finds the complaint', 'Author: customer, audience, troll or bot'] },
+          { id: 'pattern', title: 'Pattern, Judge', core: true, lines: ['Each agent declares the state it writes and the tools it may call'] },
           { id: 'prioritise', title: 'Prioritise', core: true, lines: ['Priority score and author score, explained in the console'] },
         ],
       },
       {
         steps: [
-          { id: 'retrieve', title: 'Retrieve', core: true, lines: ['Local hybrid RAG', 'BM25 + ONNX embeddings merged by RRF'], note: 'Hindi · English · Hinglish' },
+          { id: 'retrieve', title: 'Retrieve', core: true, lines: ['Local hybrid RAG', 'BM25 + ONNX embeddings merged by RRF'], note: 'Hindi, English, Hinglish' },
           { id: 'ghostwriter', title: 'Ghostwriter', core: true, lines: ['Reply grounded in written policy', 'Ground check verifies'], note: 'bounded rewrite loop' },
-          { id: 'plan', title: 'Plan · Lookup', core: true, lines: ['Model only suggests a fix; code checks it against the ledger'], note: '9 validation checks' },
+          { id: 'plan', title: 'Plan, Lookup', core: true, lines: ['Model only suggests a fix; code checks it against the ledger'], note: '9 validation checks' },
           { id: 'gate', title: 'Human review gate', core: true, lines: ['A person approves the exact amount, bound to a digest of the arguments'], note: 'executor re-checks' },
-          { id: 'close', title: 'Publish · Act · Close', lines: ['Posting is disabled unless explicitly enabled', 'Audit records redacted'] },
+          { id: 'close', title: 'Publish, Act, Close', lines: ['Posting is disabled unless explicitly enabled', 'Audit records redacted'] },
         ],
       },
     ],
@@ -74,13 +74,13 @@ const design = {
     nodes: [
       { id: 'listener', lane: 'Listen and triage', title: 'Listener', sub: 'finds untagged complaints' },
       { id: 'triage', lane: 'Listen and triage', title: 'Triage', sub: 'customer, audience, troll or bot' },
-      { id: 'pattern', lane: 'Listen and triage', title: 'Pattern · Judge · Prioritise', sub: 'declared state and tool contracts' },
+      { id: 'pattern', lane: 'Listen and triage', title: 'Pattern, Judge, Prioritise', sub: 'declared state and tool contracts' },
       { id: 'retrieve', lane: 'Ground and draft', title: 'Hybrid retrieval', sub: 'BM25 + ONNX embeddings, RRF' },
       { id: 'ghost', lane: 'Ground and draft', title: 'Ghostwriter', sub: 'reply grounded in written policy' },
       { id: 'ground', lane: 'Ground and draft', title: 'Ground check', sub: 'bounded rewrite loop' },
-      { id: 'plan', lane: 'Decide', title: 'Plan · Lookup', sub: 'model suggests, code checks ledger' },
+      { id: 'plan', lane: 'Decide', title: 'Plan, Lookup', sub: 'model suggests, code checks ledger' },
       { id: 'gate', lane: 'Decide', title: 'Human review gate', sub: 'approval bound to argument digest' },
-      { id: 'act', lane: 'Act', title: 'Publish · Act · Close', sub: 'executor re-checks; posting off by default' },
+      { id: 'act', lane: 'Act', title: 'Publish, Act, Close', sub: 'executor re-checks; posting off by default' },
       { id: 'audit', lane: 'Act', title: 'Audit record', sub: 'redacted' },
     ],
     edges: [

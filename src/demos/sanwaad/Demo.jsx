@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { SampleButton, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
-import { prefersReducedMotion, useReducedMotion } from '../../lib/motion.js'
+import { useReducedMotion } from '../../lib/motion.js'
 import { BANK, POLICIES, SAMPLES } from './data.js'
 import { buildIndex, search } from './bm25.js'
 import { triage, proposeAction, validate } from './triage.js'
@@ -13,7 +13,7 @@ const index = buildIndex(POLICIES)
 const now = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 const NODE_MS = 450 // one trace node lights up every 450 ms
 
-// The demo opens on its point: the "Double debit" case runs on its own and stops at a refund held for approval.
+// The demo opens on its point: a replay of the "Double debit" case, already at the refund held for approval.
 const FIRST = SAMPLES.find((s) => s.id === 'double-debit')
 
 /** What one case produces: the trace notes in order, and the money action to hold (or none). */
@@ -38,16 +38,11 @@ function settled(c) {
   return { kase: c, step: 4, log: notes.map((msg) => ({ at, msg })), gate, reviewDigest: gate.status === 'awaiting' ? gate.digest : null }
 }
 
-/** First state. With motion (in a browser) the case starts at its first node and plays; otherwise it starts at the end. */
-function firstState() {
-  const animate = typeof window !== 'undefined' && !prefersReducedMotion()
-  if (!animate) return { ...settled(FIRST), animate }
-  return { kase: FIRST, step: 0, log: [], gate: initialGate, reviewDigest: null, animate }
-}
-
 export default function Demo() {
   const reduced = useReducedMotion()
-  const [first] = useState(firstState)
+  // Never open empty: the first paint is the Double debit case run to the gate, labelled as a replay.
+  const [first] = useState(() => settled(FIRST))
+  const [replay, setReplay] = useState(true)
   const [author, setAuthor] = useState(FIRST.author)
   const [text, setText] = useState(FIRST.text)
   const [kase, setKase] = useState(first.kase) // { author, text, id?, draft? }
@@ -67,6 +62,7 @@ export default function Demo() {
   function file(c) {
     if (!c.text.trim()) return
     timers.current.forEach(clearTimeout)
+    setReplay(false)
     setAuthor(c.author)
     setText(c.text)
     setKase(c)
@@ -91,6 +87,7 @@ export default function Demo() {
   function reset() {
     timers.current.forEach(clearTimeout)
     timers.current = []
+    setReplay(false)
     setAuthor('')
     setText('')
     setKase(null)
@@ -99,12 +96,6 @@ export default function Demo() {
     dispatch({ type: 'RESET' })
     setReviewDigest(null)
   }
-
-  // On first mount, play the Double debit case through the trace (re-run safely if effects run twice in dev).
-  useEffect(() => {
-    if (first.animate) file(FIRST)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
 
   useEffect(() => { if (gate.status === 'awaiting' && reviewDigest === null) setReviewDigest(gate.digest) }, [gate.status, gate.digest, reviewDigest])
 
@@ -134,7 +125,7 @@ export default function Demo() {
           </section>
           <section className="sw-panel" aria-labelledby="sw-tr-h">
             <h2 className="sw-h" id="sw-tr-h">Trace</h2>
-            {step < 0 ? <p className="muted">Each node lights up as the case moves through the graph.</p> : <Trace step={step} gateStatus={gate.status} />}
+            {step < 0 || !t ? <p className="muted">Each step appears as the case moves through the graph.</p> : <Trace step={step} kase={kase} t={t} hits={hits} gate={gate} />}
           </section>
         </div>
 
@@ -146,6 +137,12 @@ export default function Demo() {
               <span>Pick a sample complaint. "Double debit" ends at a refund waiting for your approval.</span>
             </div>
           )}
+          {replay && (
+            <p className="sw-replay">
+              <Prepared kind="replay">Replay</Prepared>
+              <span>The Double debit sample, run when the page opened. Pick a sample or write your own to run it again.</span>
+            </p>
+          )}
           {/* The held action leads the column, so the approval moment is the first thing in view. */}
           {step >= 4 && gate.action && checks && (
             <ActionCard gate={gate} checks={checks.checks} reviewDigest={reviewDigest} onEdit={edit}
@@ -154,7 +151,7 @@ export default function Demo() {
               onReview={() => setReviewDigest(gate.digest)} />
           )}
           {step >= 1 && t && (
-            <section className="sw-panel" aria-label="Triage">
+            <section className="sw-panel m-row-enter" style={{ '--i': 1 }} aria-label="Triage">
               <div className="sw-row"><h2 className="sw-h">Triage</h2><span className="sw-pill">Rule-based, live</span></div>
               <dl className="sw-kv">
                 <dt>Author</dt><dd>{t.author}</dd>
@@ -165,17 +162,17 @@ export default function Demo() {
             </section>
           )}
           {step >= 2 && (
-            <section className="sw-panel" aria-label="Retrieved policy">
+            <section className="sw-panel m-row-enter" style={{ '--i': 2 }} aria-label="Retrieved policy">
               <div className="sw-row"><h2 className="sw-h">Policy retrieved</h2><span className="sw-pill">BM25, scores live</span></div>
               {hits.length ? (
                 <ul className="sw-pols">{hits.map((h) => (
-                  <li key={h.doc.id} className="sw-pol"><b>{h.doc.id} · score {h.score.toFixed(2)}</b><strong>{h.doc.title}</strong>{h.doc.text}</li>
+                  <li key={h.doc.id} className="sw-pol"><b>{h.doc.id}, score <span className="m-pop" key={`${kase.text}-${h.doc.id}`}>{h.score.toFixed(2)}</span></b><strong>{h.doc.title}</strong>{h.doc.text}</li>
                 ))}</ul>
               ) : <p className="muted">No policy matched. The draft falls back to a general reply.</p>}
             </section>
           )}
           {step >= 3 && (
-            <section className="sw-panel" aria-label="Draft reply">
+            <section className="sw-panel m-row-enter" style={{ '--i': 3 }} aria-label="Draft reply">
               <div className="sw-row"><h2 className="sw-h">Draft reply</h2>
                 {kase.draft ? <Prepared>Prepared draft</Prepared> : <span className="sw-pill">Template draft, filled live (the original used Gemini)</span>}
               </div>
@@ -183,9 +180,9 @@ export default function Demo() {
             </section>
           )}
           {audit.length > 0 && (
-            <section className="sw-panel" aria-label="Audit log">
+            <section className="sw-panel m-row-enter" style={{ '--i': 4 }} aria-label="Audit log">
               <h2 className="sw-h">Audit log</h2>
-              <ol className="sw-log">{audit.map((e, i) => <li key={i}><span>{e.at}</span><span>{e.msg}</span></li>)}</ol>
+              <ol className="sw-log">{audit.map((e, i) => <li key={i} className="m-row-enter" style={{ '--i': i }}><span>{e.at}</span><span>{e.msg}</span></li>)}</ol>
             </section>
           )}
         </div>

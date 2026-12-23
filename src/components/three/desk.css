@@ -80,7 +80,55 @@
   clip-path: none;
 }
 
+/* Still of the desk (DeskHero.jsx). On desktop it sits exactly where the canvas will, with the same fade,
+   and the card stays in the flow (transparent) to keep the box size and its screen-reader text. */
+.desk-poster {
+  position: absolute;
+  inset: -8% -10% -4% -10%;
+  pointer-events: none;
+  transition: opacity var(--dur-long, 420ms) var(--ease);
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, black 58%, transparent 100%),
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 72% 70% at 50% 50%, black 58%, transparent 100%),
+    linear-gradient(to right, transparent, black 6%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 5%, black 94%, transparent);
+  mask-composite: intersect;
+}
+.desk-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-theme='light'] .desk-poster-dark,
+[data-theme='dark'] .desk-poster-light,
+html:not([data-theme]) .desk-poster-light { display: none; }
+.desk-stage .desk-flat { opacity: 0; pointer-events: none; }
+.desk-stage.is-3d .desk-poster { opacity: 0; }
+
+/* Phones and tablets: no canvas ever loads here. The still takes the card's place in the flow, cropped to
+   the desk and the slide; the card is kept only for screen readers. */
+@media (max-width: 900px) {
+  .desk-poster {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    aspect-ratio: 640 / 470;
+  }
+  .desk-poster img { object-position: 50% 48%; }
+  .desk-stage .desk-flat {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .desk-flat,
+  .desk-poster,
   .desk-canvas { transition: none; }
 }

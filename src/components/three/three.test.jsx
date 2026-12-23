@@ -138,3 +138,25 @@ describe('3D desk: rendering', () => {
     expect(css).toMatch(/prefers-reduced-motion: reduce\)[\s\S]*transition: none/)
   })
 })
+
+describe('desk still (poster)', () => {
+  const html = renderToStaticMarkup(h(MemoryRouter, null, h(DeskHero, null, h('p', null, 'card'))))
+  it('ships a lazy, low-priority still for each theme that exists in public/hero', () => {
+    for (const t of ['dark', 'light']) {
+      expect(html).toContain(`desk-poster-${t}`)
+      for (const w of [640, 1100]) {
+        expect(readFileSync(new URL(`../../../public/hero/desk-${t}-${w}.webp`, import.meta.url)).length).toBeGreaterThan(5000)
+      }
+    }
+    expect(html).toMatch(/<div class="desk-poster" aria-hidden="true">/)
+    expect(html.match(/loading="lazy"/g)).toHaveLength(2)
+    expect(html.match(/fetchPriority="low"|fetchpriority="low"/gi)).toHaveLength(2)
+    expect(html).toContain('width="1100" height="1182"')
+  })
+  it('keeps the card in the page for screen readers and hides the still once 3D is live', () => {
+    expect(html).toContain('<div class="desk-flat"><p>card</p>')
+    const css = readFileSync(new URL('./desk.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.desk-stage\.is-3d \.desk-poster \{ opacity: 0; \}/)
+    expect(css).toMatch(/max-width: 900px\)[\s\S]*\.desk-poster \{[\s\S]*position: relative/)
+  })
+})

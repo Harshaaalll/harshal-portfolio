@@ -308,3 +308,100 @@ describe('honest copy', () => {
     expect(read('src/components/ProjectCard.jsx').match(/btn-primary/g)).toHaveLength(1)
   })
 })
+
+describe('demos follow the same rules (legacy allowlist only shrinks)', () => {
+  // Older non-flagship demos that still break a rule below: hex colours, an 'infinite' animation, or
+  // middle dots in their copy. This list should only ever shrink: fix a file, then delete its line.
+  // Never add a file to it, and never add a flagship demo (negotiation-gate, sanwaad, voice-agent-audit, regrag).
+  const ALLOWLIST = [
+  'src/demos/airfare-ml/AirfareDemo.jsx',
+  'src/demos/airfare-ml/afm.css',
+  'src/demos/airfare-ml/d25.css',
+  'src/demos/airfare-ml/index.jsx',
+  'src/demos/audit-insight/AuditDemo.jsx',
+  'src/demos/audit-insight/aud.css',
+  'src/demos/audit-insight/d25.css',
+  'src/demos/audit-insight/index.jsx',
+  'src/demos/audit-insight/parts.jsx',
+  'src/demos/autotransflow/AtfDemo.jsx',
+  'src/demos/autotransflow/atf.css',
+  'src/demos/autotransflow/d25.css',
+  'src/demos/autotransflow/index.jsx',
+  'src/demos/autotransflow/page.js',
+  'src/demos/career-copilot/CareerDemo.jsx',
+  'src/demos/career-copilot/d25.css',
+  'src/demos/career-copilot/index.jsx',
+  'src/demos/hastkala-setu/ArtisanTab.jsx',
+  'src/demos/hastkala-setu/StudyTab.jsx',
+  'src/demos/hastkala-setu/d25.css',
+  'src/demos/hastkala-setu/hks.css',
+  'src/demos/hastkala-setu/index.jsx',
+  'src/demos/hydrera/HydDemo.jsx',
+  'src/demos/hydrera/d25.css',
+  'src/demos/hydrera/hyd.css',
+  'src/demos/hydrera/index.jsx',
+  'src/demos/kg-rag/Demo.jsx',
+  'src/demos/kg-rag/index.jsx',
+  'src/demos/kg-rag/kg.css',
+  'src/demos/lma-clause/LmaDemo.jsx',
+  'src/demos/lma-clause/d25.css',
+  'src/demos/lma-clause/index.jsx',
+  'src/demos/lma-clause/lma.css',
+  'src/demos/market-sentiment/MarketDemo.jsx',
+  'src/demos/market-sentiment/index.jsx',
+  'src/demos/market-sentiment/kit.css',
+  'src/demos/market-sentiment/market.css',
+  'src/demos/medical-bill-ocr/BillDemo.jsx',
+  'src/demos/medical-bill-ocr/bill.css',
+  'src/demos/medical-bill-ocr/d25.css',
+  'src/demos/medical-bill-ocr/index.jsx',
+  'src/demos/medical-bill-ocr/parts.jsx',
+  'src/demos/nvidia-catalog/Results.jsx',
+  'src/demos/nvidia-catalog/index.jsx',
+  'src/demos/nvidia-catalog/nv.css',
+  'src/demos/opsagent/MockApp.jsx',
+  'src/demos/opsagent/index.jsx',
+  'src/demos/opsagent/opsagent.css',
+  'src/demos/rag-chatbot/index.jsx',
+  'src/demos/rag-chatbot/kit.css',
+  'src/demos/rag-chatbot/rag.css',
+  'src/demos/road-safety/MapSvg.jsx',
+  'src/demos/road-safety/RoadDemo.jsx',
+  'src/demos/road-safety/index.jsx',
+  'src/demos/road-safety/kit.css',
+  'src/demos/road-safety/road.css',
+  'src/demos/stemcells-dbms/StemDemo.jsx',
+  'src/demos/stemcells-dbms/kit.css',
+  'src/demos/stemcells-dbms/stem.css',
+  'src/demos/urdu-asr/UrduDemo.jsx',
+  'src/demos/urdu-asr/index.jsx',
+  'src/demos/urdu-asr/kit.css',
+  'src/demos/urdu-asr/urdu.css',
+  ]
+  const FLAGSHIPS = ['negotiation-gate', 'sanwaad', 'voice-agent-audit', 'regrag']
+  const demoCss = cssIn('src/demos')
+  const demoSrc = walk('src/demos', (f) => /\.jsx?$/.test(f) && !/\.test\.jsx?$/.test(f))
+  const hasHex = (f) => /#[0-9a-fA-F]{3,8}\b/.test(stripComments(read(f)))
+  const hasInfinite = (f) => /\binfinite\b/.test(stripComments(read(f)))
+  const hasDot = (f) => read(f).includes('\u00b7')
+  const fails = (f) => (f.endsWith('.css') ? hasHex(f) || hasInfinite(f) : hasDot(f))
+
+  it.each(demoCss.filter((f) => !ALLOWLIST.includes(f)))('%s has no hex colour literal', (file) => {
+    expect(stripComments(read(file)).match(/#[0-9a-fA-F]{3,8}\b/g) || []).toEqual([])
+  })
+  it.each(demoCss.filter((f) => !ALLOWLIST.includes(f)))('%s has no infinite animation', (file) => {
+    expect(hasInfinite(file)).toBe(false)
+  })
+  it.each(demoSrc.filter((f) => !ALLOWLIST.includes(f)))('%s has no middle dots', (file) => {
+    expect(hasDot(file)).toBe(false)
+  })
+  it('no flagship demo is on the allowlist', () => {
+    for (const slug of FLAGSHIPS) expect(ALLOWLIST.filter((f) => f.startsWith(`src/demos/${slug}/`))).toEqual([])
+  })
+  it('every allowlisted file still exists and still fails, so fixed files leave the list', () => {
+    for (const f of ALLOWLIST) {
+      expect(existsSync(at(f)), f).toBe(true)
+      expect(fails(f), `${f} passes now: remove it from ALLOWLIST`).toBe(true)
+    }
+  })
+})

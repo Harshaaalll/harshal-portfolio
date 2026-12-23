@@ -5,6 +5,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { featuredProjects } from '../../data/featured.js'
+import { proofLines } from '../../data/proofLines.js'
 import { statusOf } from '../../demos/registry.js'
 import { stagger } from '../../lib/motion/index.js'
 import './StartHere.css'
@@ -75,6 +76,7 @@ export default function StartHere({ stage }) {
                       ))}
                     </ul>
                   )}
+                  {proofLines[slug] && <p className="start-proof"><code>{proofLines[slug]}</code></p>}
                   <div className="start-actions">
                     {hasDemo && (
                       <Link className="btn btn-sm btn-primary" to={`/projects/${slug}`}>

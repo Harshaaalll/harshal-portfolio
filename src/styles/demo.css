@@ -52,44 +52,36 @@
 .mode-mixed { background: var(--warn-bg); color: var(--warn-text); }
 .mode-replay { background: var(--surface-2); color: var(--muted); border-color: var(--border); }
 
-/* Stepper */
+/* Stepper: a quiet numbered list (no cards), so the demo's own Ask and Result panels are the
+   first strong shapes on the page. */
 .stepper {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.75rem;
-  counter-reset: step;
+  gap: var(--s-2) var(--s-6);
 }
-.stepper li {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-.stepper li.is-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.stepper li.is-done .stepper-num { background: var(--accent); color: var(--accent-contrast); }
+.stepper li { display: flex; gap: var(--s-2); align-items: baseline; }
 .stepper-num {
   flex: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  min-width: 1.1em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-small);
+  font-weight: 500;
 }
-.stepper strong { display: block; font-size: 0.95rem; }
-.stepper p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin-top: 0.15rem; }
+.stepper li.is-active .stepper-num, .stepper li.is-done .stepper-num { color: var(--accent); }
+.stepper li.is-active strong { color: var(--accent); }
+.stepper strong { display: block; font-size: 0.92rem; font-weight: 500; }
+.stepper p { color: var(--muted); font-size: 0.86rem; line-height: 1.5; margin-top: 0.1rem; }
 
 /* Demo kit */
 .sample-btn { border-color: var(--accent); color: var(--accent); }
 .sample-btn:hover { background: var(--accent-soft); }
+/* The thesis chip: keep .btn-primary's filled look (.sample-btn would otherwise paint accent text on accent). */
+.sample-btn.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.sample-btn.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); border-color: color-mix(in srgb, var(--accent) 88%, var(--text)); }
 .what-happened {
   margin-top: 1.25rem;
   border: 1px solid var(--border);
@@ -109,6 +101,7 @@
   cursor: pointer;
   text-align: left;
 }
+.what-happened-head:focus-visible { outline-offset: -2px; }
 .what-happened-body { padding: 0 1.1rem 1rem; color: var(--muted); font-size: 0.92rem; }
 .what-happened-body ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
 .what-happened-body strong { color: var(--text); }
@@ -128,17 +121,70 @@
 .prepared-replay { color: var(--muted); background: var(--surface-2); }
 
 /* States */
-.demo-loading { display: flex; align-items: center; gap: 0.7rem; padding: 3rem 0; color: var(--muted); }
+.demo-loading { display: grid; gap: var(--s-3); padding: var(--s-8) 0; color: var(--muted); }
+.demo-loading-shapes { display: grid; gap: var(--s-2); max-width: 36rem; }
 .page-loading { padding-top: 4rem; }
-.spinner {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  border-top-color: var(--accent);
-  animation: spin 0.8s linear infinite;
+
+/* Tool call row (CallRow in demo-kit.jsx): native details, one mono line when closed. */
+.call-row {
+  --call-c: var(--muted);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--call-c);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  min-width: 0;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+.call-approved { --call-c: var(--accent); }
+.call-refused { --call-c: color-mix(in srgb, var(--pa-rose) 80%, var(--text)); }
+.call-abstained { --call-c: var(--warn-text); }
+.call-info { --call-c: var(--muted); }
+.call-summary {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border-radius: var(--radius-sm);
+}
+.call-summary::-webkit-details-marker { display: none; }
+.call-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.call-chevron {
+  flex: none;
+  align-self: center;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+}
+.call-row[open] .call-chevron { transform: rotate(45deg); }
+.call-line { font: inherit; color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.call-fn { font-weight: 500; }
+.call-args { color: var(--muted); }
+.call-arrow { color: var(--muted); }
+.call-verdict { display: inline-flex; align-items: center; gap: 0.35em; color: var(--call-c); font-weight: 500; overflow-wrap: anywhere; }
+.call-icon { flex: none; }
+.call-body { padding: 0 var(--s-3) var(--s-3) calc(var(--s-3) + 0.45rem + var(--s-2)); font-size: 0.86rem; }
+.call-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-1) var(--s-3); margin: 0; }
+.call-facts dt { color: var(--muted); }
+.call-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.call-facts code { font-family: var(--font-mono); font-size: 0.8rem; }
+
+/* Motion primitives for demos (static parts). The moving parts are in the reduced-motion block at
+   the end of this file. */
+.m-pop { display: inline-block; font-variant-numeric: tabular-nums; }
+.m-accordion { display: grid; grid-template-rows: 0fr; }
+.m-accordion.is-open { grid-template-rows: 1fr; }
+.m-accordion > .m-accordion-inner { min-height: 0; overflow: hidden; }
+/* A static placeholder shape: no shimmer, no loop. */
+.m-skeleton { display: block; background: var(--surface-2); border-radius: var(--radius-sm); }
+.m-skeleton-line { height: 0.9rem; }
+.m-skeleton-block { height: 8rem; border-radius: var(--radius); }
 .demo-progress, .demo-error { padding: clamp(1.25rem, 3vw, 2rem); display: grid; gap: 1rem; justify-items: start; }
 .demo-progress h2, .demo-error h2 { font-size: var(--fs-h3); }
 .demo-progress .stepper { width: 100%; }
@@ -415,26 +461,59 @@
   .demo-main .project-note { margin-bottom: var(--s-3); }
   .demo-stage { margin-top: var(--s-4); }
 
-  /* The how-to steps become one swipeable row; the next card peeks in to show there is more. */
-  .stepper {
-    display: flex;
-    gap: var(--s-2);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 0;
-    padding-bottom: var(--s-2);
-    -webkit-overflow-scrolling: touch;
-  }
-  .stepper li {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
-    padding: var(--s-3);
-    gap: var(--s-2);
-  }
+  /* The how-to steps stack as a short numbered list: no sideways swipe, no scrollbar. */
+  .stepper { grid-template-columns: 1fr; gap: var(--s-2); }
   .stepper p { font-size: 0.84rem; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .spinner { animation: none; }
   .sd-toc-line { transition: none; }
+}
+
+/* Demo motion primitives (hand-ported from transitions.dev recipes). Transform, opacity and
+   stroke-dashoffset only, except the accordion, which animates grid rows. Every one plays once;
+   closing is faster than opening; under reduced motion everything is simply in its end state.
+   .m-row-enter  10px rise + fade; set --i for a 40ms stagger, capped at 70ms (whole run < 300ms).
+   .m-check      an svg path with pathLength="1" draws itself.
+   .m-shake      one pass sideways, 4px at most, for a refused or abstained verdict.
+   .m-pop        a small scale pop for a number that just changed (re-key it to replay).
+   .m-accordion  grid-template-rows 0fr to 1fr; add .is-open. Wrap the body in .m-accordion-inner. */
+@media (prefers-reduced-motion: no-preference) {
+  .m-row-enter {
+    animation: m-row-enter var(--dur-short) var(--ease-out) both;
+    animation-delay: min(calc(var(--i, 0) * 40ms), 70ms);
+  }
+  .m-check {
+    stroke-dasharray: 1;
+    animation: m-check var(--dur-short) var(--ease-out) both;
+    animation-delay: min(calc(var(--i, 0) * 40ms), 70ms);
+  }
+  .m-shake { animation: m-shake var(--dur-short) var(--ease) 1; }
+  .m-pop { animation: m-pop var(--dur-short) var(--ease-out) both; }
+
+  .m-accordion { transition: grid-template-rows var(--dur-micro) var(--ease); }
+  .m-accordion.is-open { transition-duration: var(--dur-short); transition-timing-function: var(--ease-out); }
+  .m-accordion > .m-accordion-inner { opacity: 0; transition: opacity var(--dur-micro) var(--ease); }
+  .m-accordion.is-open > .m-accordion-inner { opacity: 1; transition-duration: var(--dur-short); }
+
+  .call-chevron { transition: transform var(--dur-micro) var(--ease); }
+  .call-row[open] .call-chevron { transition-duration: var(--dur-short); }
+
+  @keyframes m-row-enter {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes m-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes m-shake {
+    0%, 100% { transform: none; }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-2px); }
+  }
+  @keyframes m-pop {
+    from { opacity: 0.4; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
 }

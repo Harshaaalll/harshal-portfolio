@@ -5,8 +5,12 @@ import { Stepper } from './demo-kit.jsx'
 export function Loading({ label = 'Loading the demo…' }) {
   return (
     <div className="demo-loading" role="status">
-      <span className="spinner" aria-hidden="true" />
-      {label}
+      <span className="demo-loading-label">{label}</span>
+      <div className="demo-loading-shapes" aria-hidden="true">
+        <span className="m-skeleton m-skeleton-line" style={{ width: '40%' }} />
+        <span className="m-skeleton m-skeleton-block" />
+        <span className="m-skeleton m-skeleton-line" style={{ width: '70%' }} />
+      </div>
     </div>
   )
 }

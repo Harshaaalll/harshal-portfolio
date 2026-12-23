@@ -9,7 +9,6 @@
   padding: min(14vh, 7rem) var(--gutter) 2rem;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   backdrop-filter: blur(6px);
-  animation: palette-fade 0.16s var(--ease);
 }
 
 .palette {
@@ -20,7 +19,6 @@
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--shadow-lift);
-  animation: palette-rise 0.18s var(--ease);
 }
 
 .palette-search {
@@ -167,8 +165,12 @@
   from { opacity: 0; transform: translateY(-8px) scale(0.99); }
 }
 
+/* Opens in 250ms; closing unmounts at once, so it is always faster than opening. */
+@media (prefers-reduced-motion: no-preference) {
+  .palette-backdrop { animation: palette-fade 250ms var(--ease-out); }
+  .palette { animation: palette-rise 250ms var(--ease-out); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .palette-backdrop,
-  .palette { animation: none; }
   .nav-search { transition: none; }
 }

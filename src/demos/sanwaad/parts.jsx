@@ -1,4 +1,5 @@
 import { ACTION_LABEL } from './triage.js'
+import { CallRow } from '../../components/demo-kit.jsx'
 
 export const NODES = [
   { id: 'intake', title: 'Intake', sub: 'complaint captured' },
@@ -9,6 +10,7 @@ export const NODES = [
   { id: 'action', title: 'Action', sub: 'execute or close' },
 ]
 
+/** State class for trace row i: done, active, waiting, skipped or halted. */
 export function nodeState(i, step, gateStatus) {
   if (i === 4 && step >= 4) {
     return { awaiting: 'is-waiting', no_action: 'is-skipped', executed: 'is-done', rejected: 'is-halted', blocked: 'is-halted' }[gateStatus] || 'is-active'
@@ -19,24 +21,56 @@ export function nodeState(i, step, gateStatus) {
   return i < step ? 'is-done' : i === step ? 'is-active' : ''
 }
 
-const NODE_NOTE = {
-  awaiting: 'waiting for you',
+const GATE_NOTE = {
+  awaiting: 'waiting for you: approve or edit',
   no_action: 'skipped: no money action',
   executed: 'approved',
   rejected: 'rejected',
   blocked: 'blocked by executor',
 }
+const ACTION_NOTE = { executed: 'executed, case closed', awaiting: 'held' }
 
-export function Trace({ step, gateStatus }) {
+/** The six trace steps as call rows, built from the case, its triage, the policy hits and the gate. */
+export function traceRows({ kase, t, hits, gate }) {
+  const top = hits[0]?.doc
+  const a = gate.action
+  const gateStatus = gate.status
+  return [
+    { fn: 'intake', args: kase.author || 'anonymous', verdictText: 'recorded', reason: 'The complaint is captured as a case. Nothing leaves your browser.' },
+    { fn: 'triage', args: t.txn || 'no txn', verdictText: `${t.author}, ${t.urgency} urgency`, rule: t.category.id, reason: t.reasons.join(' ') },
+    { fn: 'retrieve', args: 'bm25, k=3', verdictText: top ? top.id : 'no match', reason: top ? top.title : 'No policy matched. The draft falls back to a general reply.' },
+    { fn: 'draft', args: top ? top.id : 'general', verdictText: kase.draft ? 'prepared draft' : 'template draft' },
+    {
+      fn: 'approve',
+      args: a ? `${a.type}, ${a.amount}` : '',
+      verdict: gateStatus === 'executed' ? 'approved' : 'info',
+      verdictText: gateStatus === 'executed' ? undefined : GATE_NOTE[gateStatus],
+      rule: a ? 'POL-10' : undefined,
+      reason: a
+        ? 'The model only proposes the action. Code checks it against the mock ledger, and it runs only after you approve this exact digest. Edit the amount and the digest changes.'
+        : 'No refund, credit or waiver was proposed, so there is nothing to approve.',
+      defaultOpen: gateStatus === 'awaiting',
+    },
+    { fn: 'execute', args: a ? a.type : 'reply', verdictText: ACTION_NOTE[gateStatus] || 'reply only, case closed' },
+  ]
+}
+
+/**
+ * The case trace: one call row per step reached. Rows enter with the shared 40ms stagger;
+ * under reduced motion the kit's CSS shows them at once, in their final state.
+ */
+export function Trace({ step, kase, t, hits, gate }) {
+  const rows = traceRows({ kase, t, hits, gate })
   return (
     <ol className="sw-trace" aria-label="Case trace">
-      {NODES.map((n, i) => {
-        const cls = nodeState(i, step, gateStatus)
-        const note = i === 4 && step >= 4 ? NODE_NOTE[gateStatus] : i === 5 && step >= 4 ? (gateStatus === 'executed' ? 'executed, case closed' : gateStatus === 'awaiting' ? 'held' : 'reply only, case closed') : n.sub
+      {rows.map((r, i) => {
+        if (i < 4 ? i >= step : step < 4) return null
+        const { defaultOpen, ...props } = r
+        // Key the gate rows by status so a decision re-mounts them in their new verdict.
+        const key = i >= 4 ? `${NODES[i].id}-${gate.status}` : NODES[i].id
         return (
-          <li key={n.id} className={`sw-node ${cls}`}>
-            <span className="sw-dot" aria-hidden="true">{cls === 'is-done' ? '✓' : cls === 'is-halted' ? '×' : i + 1}</span>
-            <div><strong>{n.title}</strong><span>{note}</span></div>
+          <li key={key}>
+            <CallRow {...props} index={i} defaultOpen={defaultOpen} className={`sw-step ${nodeState(i, step, gate.status)}`} />
           </li>
         )
       })}
@@ -55,7 +89,7 @@ export function ActionCard({ gate, checks, reviewDigest, onEdit, onApprove, onRe
     <div className={`sw-action is-${gate.status}`}>
       <div className="sw-row">
         <strong>{ACTION_LABEL[a.type]} held for approval</strong>
-        <span className="sw-digest">digest {gate.digest}</span>
+        <span className="sw-digest">digest <span className="m-pop" key={gate.digest}>{gate.digest}</span></span>
       </div>
       <dl className="sw-kv">
         <dt>Transaction</dt><dd>{a.txn || 'not found in complaint'}</dd>

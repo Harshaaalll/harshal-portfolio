@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { SampleButton, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
+import { CallRow, SampleButton, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
 import { useReducedMotion } from '../../lib/motion.js'
 import { BORROWER, CALLS } from './calls.js'
 import { CONSEQUENCES, DATE_LADDER, LADDER, TOOLS, gate, identitySignal, initialState, prettyDate, rupees, runCall } from './gate.js'
@@ -18,34 +18,41 @@ const SIGNAL_TEXT = {
 }
 const REPLY_TEXT = { declines: 'Turns down the offer', agrees: 'Agrees', none: '' }
 
-function callText({ tool, args }) {
-  const a = Object.entries(args).map(([k, v]) => `${k}: ${typeof v === 'string' ? `"${v}"` : v}`).join(', ')
-  return `${tool}(${a})`
-}
+const argsText = (args = {}) => Object.entries(args).map(([k, v]) => `${k}: ${typeof v === 'string' ? `"${v}"` : v}`).join(', ')
+
+// The refusal sample is the point of the demo, so it is listed first, styled as the primary chip,
+// and replayed in full on first load so the demo never opens empty.
+const THESIS = 'early'
+const CHIPS = [...CALLS.filter((c) => c.id === THESIS), ...CALLS.filter((c) => c.id !== THESIS)]
+const THESIS_LENGTH = runCall(CALLS.find((c) => c.id === THESIS), BORROWER).length
 
 export default function Demo() {
   const reduced = useReducedMotion()
-  const [callId, setCallId] = useState(null)
-  const [shown, setShown] = useState(0)
+  const [callId, setCallId] = useState(THESIS)
+  const [shown, setShown] = useState(THESIS_LENGTH)
+  const [opening, setOpening] = useState(true)
   const timer = useRef(null)
   const call = CALLS.find((c) => c.id === callId)
-  const events = useMemo(() => (call ? runCall(call, BORROWER) : []), [call])
-  const done = call && shown >= events.length
+  const events = useMemo(() => runCall(call, BORROWER), [call])
+  const done = shown >= events.length
   const state = shown > 0 ? events[shown - 1].state : initialState(BORROWER)
 
   useEffect(() => () => clearInterval(timer.current), [])
 
   function load(id) {
     clearInterval(timer.current)
+    setOpening(false)
     setCallId(id)
     setShown(1)
   }
   function next() {
     clearInterval(timer.current)
+    setOpening(false)
     setShown((n) => Math.min(n + 1, events.length))
   }
   function playAll() {
     clearInterval(timer.current)
+    setOpening(false)
     if (reduced) return setShown(events.length)
     timer.current = setInterval(() => {
       setShown((n) => {
@@ -67,52 +74,56 @@ export default function Demo() {
         rules run live in your browser. The model's proposals are scripted and its spoken lines are prepared text.
       </p>
       <div className="ng-bar" role="group" aria-label="Sample calls">
-        {CALLS.map((c) => (
-          <SampleButton key={c.id} onClick={() => load(c.id)} aria-pressed={callId === c.id}>
+        {CHIPS.map((c) => (
+          <SampleButton
+            key={c.id}
+            onClick={() => load(c.id)}
+            aria-pressed={callId === c.id}
+            className={`btn btn-sm sample-btn${c.id === THESIS ? ' btn-primary' : ''}`}
+          >
             {c.label}
           </SampleButton>
         ))}
       </div>
 
-      {!call ? (
-        <div className="ng-empty">
-          <strong>Pick a call to start</strong>
-          <span>Try "Model tries to concede early" to see the gate refuse moves before anything is said.</span>
-        </div>
-      ) : (
-        <div className="ng-grid">
-          <section className="ng-panel" aria-labelledby="ng-call-h">
-            <div className="ng-head">
-              <h2 className="ng-h" id="ng-call-h">Call · {call.label}</h2>
-              <span className="ng-meta">Call date {prettyDate(call.today)}</span>
-            </div>
-            <ol className="ng-turns" aria-live="polite">
-              {events.slice(0, shown).map((e, i) => (
-                <Turn key={`${call.id}-${i}`} e={e} i={i} />
-              ))}
-            </ol>
-            <div className="ng-controls">
-              <button type="button" className="btn btn-primary btn-sm" onClick={next} disabled={done}>
-                Next turn
-              </button>
-              <button type="button" className="btn btn-sm" onClick={playAll} disabled={done}>
-                Play to the end
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => load(call.id)}>
-                Restart
-              </button>
-              <span className="ng-meta">
-                Turn {shown} of {events.length} · gate approved {counts.approve}, refused {counts.refuse} (counted live)
-              </span>
-            </div>
-          </section>
+      <div className="ng-grid">
+        <section className="ng-panel" aria-labelledby="ng-call-h">
+          <div className="ng-head">
+            <h2 className="ng-h" id="ng-call-h">Call: {call.label}</h2>
+            <span className="ng-meta">Call date {prettyDate(call.today)}</span>
+          </div>
+          <p className="ng-replay">
+            <Prepared kind="replay">Replay of a scripted call</Prepared>
+            {opening && <span className="ng-small">Showing the whole call. Press Restart to step through it turn by turn.</span>}
+          </p>
+          <ol className="ng-turns" aria-live="polite">
+            {events.slice(0, shown).map((e, i) => (
+              <Turn key={`${call.id}-${i}`} e={e} i={i} index={opening ? i : 0} />
+            ))}
+          </ol>
+          <div className="ng-controls">
+            <button type="button" className="btn btn-primary btn-sm" onClick={next} disabled={done}>
+              Next turn
+            </button>
+            <button type="button" className="btn btn-sm" onClick={playAll} disabled={done}>
+              Play to the end
+            </button>
+            <button type="button" className="btn btn-sm" onClick={() => load(call.id)}>
+              Restart
+            </button>
+            <span className="ng-meta">
+              Turn <span className="m-pop" key={`t-${callId}-${shown}`}>{shown}</span> of {events.length}. Gate approved{' '}
+              <span className="m-pop" key={`a-${callId}-${counts.approve}`}>{counts.approve}</span>, refused{' '}
+              <span className="m-pop" key={`r-${callId}-${counts.refuse}`}>{counts.refuse}</span> (counted live)
+            </span>
+          </div>
+        </section>
 
-          <aside className="ng-side">
-            <GateState state={state} />
-            <TryMove state={state} today={call.today} key={`${call.id}-${shown}`} />
-          </aside>
-        </div>
-      )}
+        <aside className="ng-side">
+          <GateState state={state} />
+          <TryMove state={state} today={call.today} key={`${call.id}-${shown}`} />
+        </aside>
+      </div>
 
       <IdentityTester />
 
@@ -128,11 +139,11 @@ export default function Demo() {
   )
 }
 
-function Turn({ e, i }) {
+function Turn({ e, i, index }) {
   if (e.turn.who === 'borrower') {
     return (
-      <li className="ng-turn is-borrower">
-        <span className="ng-who">Borrower · turn {i + 1}</span>
+      <li className="ng-turn is-borrower m-row-enter" style={{ '--i': index }}>
+        <span className="ng-who">Borrower, turn {i + 1}</span>
         <div className="ng-bubble">{e.turn.text}</div>
         <div className="ng-signals">
           <span className="ng-chip">{SIGNAL_TEXT[e.identity]}</span>
@@ -145,36 +156,34 @@ function Turn({ e, i }) {
   const ok = r.decision === 'approve'
   return (
     <li className={`ng-turn is-agent ${ok ? 'is-ok' : 'is-no'}`}>
-      <span className="ng-who">Agent · turn {i + 1}</span>
-      <div className="ng-proposal">
-        <span className="ng-small">Model proposes (scripted)</span>
-        <code>{callText(e.turn.propose)}</code>
-      </div>
-      <div className={`ng-verdict ${ok ? 'ok' : 'no'}`}>
-        <span className="ng-icon" aria-hidden="true">{ok ? '✓' : '✕'}</span>
-        <div>
-          <strong>Gate: {ok ? 'Approved' : 'Refused'}</strong>
-          <span className="ng-rule"> · rule: {r.rule}</span>
-          <p>{r.reason}</p>
-        </div>
-      </div>
-      {ok && e.turn.say && (
-        <div className="ng-say">
-          <Prepared>Prepared phrasing</Prepared>
-          <p>{e.turn.say}</p>
-        </div>
-      )}
-      {!ok && (
-        <div className="ng-say is-held">
-          <span className="ng-small">Not said. The refusal reason goes back to the model.</span>
-          {e.turn.recover && (
-            <>
-              <Prepared>Prepared phrasing</Prepared>
-              <p>{e.turn.recover}</p>
-            </>
-          )}
-        </div>
-      )}
+      <span className="ng-who">Agent, turn {i + 1}. Model proposes (scripted)</span>
+      <CallRow
+        fn={e.turn.propose.tool}
+        args={argsText(e.turn.propose.args)}
+        verdict={ok ? 'approved' : 'refused'}
+        rule={r.rule}
+        reason={r.reason}
+        index={index}
+        defaultOpen={!ok}
+      >
+        {ok && e.turn.say && (
+          <div className="ng-say">
+            <Prepared>Prepared phrasing</Prepared>
+            <p>{e.turn.say}</p>
+          </div>
+        )}
+        {!ok && (
+          <div className="ng-say is-held">
+            <span className="ng-small">Not said. The refusal reason goes back to the model.</span>
+            {e.turn.recover && (
+              <>
+                <Prepared>Prepared phrasing</Prepared>
+                <p>{e.turn.recover}</p>
+              </>
+            )}
+          </div>
+        )}
+      </CallRow>
     </li>
   )
 }
@@ -203,11 +212,13 @@ function GateState({ state }) {
         <dt>Borrower turned it down</dt>
         <dd>{state.declined ? 'Yes' : 'No'}</dd>
         <dt>Agreed figure</dt>
-        <dd>{state.agreed == null ? 'None yet' : rupees(state.agreed)}</dd>
+        <dd>
+          {state.agreed == null ? 'None yet' : <span className="m-pop" key={state.agreed}>{rupees(state.agreed)}</span>}
+        </dd>
         <dt>Date ladder</dt>
         <dd>
           {DATE_LADDER.map((d) => (d === 0 ? 'today' : `${d} days`)).join(' → ')} → escalate
-          {state.date && <span className="ng-meta"> · agreed {prettyDate(state.date)}</span>}
+          {state.date && <span className="ng-meta">. Agreed {prettyDate(state.date)}</span>}
         </dd>
         <dt>Consequences said</dt>
         <dd>{state.used.length ? state.used.join(', ') : 'None'}</dd>
@@ -272,15 +283,17 @@ function TryMove({ state, today }) {
       </form>
       <div aria-live="polite">
         {result && (
-          <div className={`ng-verdict ${result.decision === 'approve' ? 'ok' : 'no'}`}>
-            <span className="ng-icon" aria-hidden="true">{result.decision === 'approve' ? '✓' : '✕'}</span>
-            <div>
-              <strong>Gate: {result.decision === 'approve' ? 'Approved' : 'Refused'}</strong>
-              <span className="ng-rule"> · rule: {result.rule}</span>
-              <p>{result.reason}</p>
-              {result.response && <code className="ng-resp">tool response: {JSON.stringify(result.response)}</code>}
-            </div>
-          </div>
+          <CallRow
+            key={JSON.stringify([tool, args, result.rule, result.reason])}
+            fn={tool}
+            args={argsText(args)}
+            verdict={result.decision === 'approve' ? 'approved' : 'refused'}
+            rule={result.rule}
+            reason={result.reason}
+            defaultOpen
+          >
+            {result.response && <code className="ng-resp">tool response: {JSON.stringify(result.response)}</code>}
+          </CallRow>
         )}
       </div>
     </section>
@@ -303,10 +316,10 @@ function IdentityTester() {
       </label>
       <p aria-live="polite">
         <strong>{SIGNAL_TEXT[sig]}</strong>
-        {sig === 'strong' && ' · identity latches; the gate may now discuss the loan.'}
-        {sig === 'weak' && ` · nothing is disclosed; the agent asks "Kya main ${BORROWER.first} ji se baat kar raha hoon?"`}
-        {sig === 'denied' && ' · nothing is disclosed; the agent ends politely.'}
-        {sig === 'none' && ' · nothing is disclosed yet.'}
+        {sig === 'strong' && '. Identity latches; the gate may now discuss the loan.'}
+        {sig === 'weak' && `. Nothing is disclosed; the agent asks "Kya main ${BORROWER.first} ji se baat kar raha hoon?"`}
+        {sig === 'denied' && '. Nothing is disclosed; the agent ends politely.'}
+        {sig === 'none' && '. Nothing is disclosed yet.'}
       </p>
     </section>
   )

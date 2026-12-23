@@ -32,7 +32,7 @@ const design = {
           { id: 'question', title: 'Question', lines: ['About RBI Master Directions', '"Is an Aadhaar number mandatory for KYC?"'] },
           { id: 'guardrails', title: 'Input guardrails', core: true, lines: ['Refuse off-topic questions', 'Mask Aadhaar, PAN, phone', 'No legal or financial advice'] },
           { id: 'rewrite', title: 'Query rewriting', core: true, lines: ['Clearer standalone query', 'added as one measured technique, not assumed'] },
-          { id: 'pipelines', title: 'Six pipelines', core: true, lines: ['Classic · Hybrid · Graph', 'Agentic · STAIR-inspired', 'OKF-style'], note: 'same questions for all' },
+          { id: 'pipelines', title: 'Six pipelines', core: true, lines: ['Classic, Hybrid, Graph', 'Agentic, STAIR-inspired', 'OKF-style'], note: 'same questions for all' },
         ],
       },
       {

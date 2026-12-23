@@ -29,8 +29,18 @@ describe('DemoLayout on phones', () => {
     expect(phone).toMatch(/\.demo-header-inner \{ flex-wrap: nowrap;/)
     expect(phone).not.toMatch(/\.demo-header \{ position: static; \}/)
   })
-  it('turns the steps into one swipeable row so the demo starts near the top', () => {
-    expect(phone).toMatch(/\.stepper \{[^}]*overflow-x: auto;[^}]*scroll-snap-type: x mandatory;/)
-    expect(phone).toMatch(/\.stepper li \{[^}]*flex: 0 0 78%;[^}]*scroll-snap-align: start;/)
+  it('stacks the steps as a quiet list on phones, with no sideways swipe or scrollbar', () => {
+    expect(phone).toMatch(/\.stepper \{[^}]*grid-template-columns: 1fr;/)
+    expect(phone).not.toMatch(/overflow-x: auto|scroll-snap/)
+    expect(phone).not.toMatch(/\.stepper li \{[^}]*flex: 0 0/)
+  })
+})
+
+describe('Demo page hierarchy', () => {
+  const rule = (sel) => demoCss.match(new RegExp(`\\n${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`))[1]
+  it('the how-it-works steps are a numbered list, not cards, so the demo panels lead', () => {
+    for (const sel of ['.stepper', '.stepper li', '.stepper-num']) {
+      expect(rule(sel), sel).not.toMatch(/background|border|box-shadow/)
+    }
   })
 })

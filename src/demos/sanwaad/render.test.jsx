@@ -27,10 +27,20 @@ describe('sanwaad first load: the guardrail moment', () => {
     expect(plain).toContain('TXN-2041')
     expect(html).not.toContain('No case yet')
   })
-  it('the trace is fully lit and stops at the approval node', () => {
-    expect(html).toMatch(/class="sw-node is-waiting"/)
-    expect(plain).toContain('waiting for you')
-    expect((html.match(/class="sw-node is-done"/g) || []).length).toBe(4)
+  it('the trace is call rows, fully run and stopped at the Approve or Edit decision row', () => {
+    expect((html.match(/<details class="call-row /g) || []).length).toBe(6)
+    expect((html.match(/class="call-row call-info m-row-enter sw-step is-done"/g) || []).length).toBe(4)
+    expect(html).toMatch(/class="call-row call-info m-row-enter sw-step is-waiting" open=""/)
+    expect(plain).toContain('approve ( refund, 2400 )')
+    expect(plain).toContain('waiting for you: approve or edit')
+    expect(html).toMatch(/style="--i:4"/)
+  })
+  it('never opens empty: the first case is labelled as a replay', () => {
+    expect(html).toContain('prepared-label prepared-replay')
+    expect(plain).toContain('The Double debit sample, run when the page opened.')
+  })
+  it('has no middle dots in its copy', () => {
+    expect(html).not.toContain('\u00b7')
   })
   it('the held action leads the results column, above triage', () => {
     expect(html.indexOf('sw-action is-awaiting')).toBeLessThan(html.indexOf('aria-label="Triage"'))

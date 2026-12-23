@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { renderToString } from 'react-dom/server'
 import { createElement } from 'react'
+import { readFileSync } from 'node:fs'
 import mod from './index.jsx'
 import { projectBySlug } from '../../data/projects.js'
 
@@ -12,6 +13,33 @@ describe('negotiation-gate demo module', () => {
     const html = renderToString(createElement(mod.Demo))
     expect(html).toContain('Fictional borrower')
     expect(html).toContain('Identity check')
+  })
+
+  it('never opens empty: the refusal sample is replayed in full as CallRows on mount', () => {
+    const html = renderToString(createElement(mod.Demo))
+    expect(html).toContain('Replay of a scripted call')
+    expect(html).not.toContain('Pick a call to start')
+    expect(html).toContain('call-row call-refused')
+    expect(html).toContain('call-row call-approved')
+    expect(html).toContain('m-row-enter')
+    expect(html).toMatch(/<span class="call-fn">offer_amount<\/span>\(<span class="call-args">amount: 1000<\/span>\)/)
+    expect(html).toContain('Refused: early-concession')
+    expect(html).toContain('m-pop')
+  })
+
+  it('lists the refusal sample first, styled as the primary chip', () => {
+    const html = renderToString(createElement(mod.Demo))
+    const chips = [...html.matchAll(/<button[^>]*class="([^"]*sample-btn[^"]*)"[^>]*>(?:<span[^>]*>[^<]*<\/span>)?\s*(?:<!-- -->)?\s*([^<]*)</g)]
+    expect(chips[0][2]).toContain('Model tries to concede early')
+    expect(chips[0][1]).toContain('btn-primary')
+    expect(chips.slice(1).every((c) => !c[1].includes('btn-primary'))).toBe(true)
+  })
+
+  it('has no middle dots and no hex colours or loops in its own files', () => {
+    expect(renderToString(createElement(mod.Demo))).not.toContain('\u00b7')
+    const css = readFileSync(new URL('./gate.css', import.meta.url), 'utf8')
+    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    expect(css).not.toMatch(/\binfinite\b/)
   })
 
   it('is a 2026 work project with source-tagged KPIs and no repo link', () => {

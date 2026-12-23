@@ -66,6 +66,25 @@
   max-width: 100%;
   min-width: 0;
 }
+/* One real call line from the demo: static, muted, small mono. It wraps between words on phones
+   and never scrolls sideways. */
+.start-proof {
+  margin: var(--s-3, 0.75rem) 0 0;
+  max-width: 100%;
+  min-width: 0;
+  color: var(--muted);
+  font-size: var(--fs-small, 0.85rem);
+  line-height: 1.5;
+}
+.start-proof code {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: normal;
+}
 .start-actions {
   display: flex;
   flex-wrap: wrap;

@@ -119,6 +119,27 @@ export default function DeskHero({ children }) {
   const is3d = mode === '3d'
   return (
     <div ref={stageRef} className={`desk-stage${is3d ? ' is-3d' : ''}`} data-mode={mode} data-reason={reason || undefined}>
+      {/* A still of the same desk (public/hero, captured from this scene in each theme). Phones, slower
+          laptops and reduced-motion visitors see it in place of the card; on capable desktops it holds the
+          spot while three.js loads, then the live canvas fades in over it. Decorative: the card below keeps
+          the screen-reader text. */}
+      <div className="desk-poster" aria-hidden="true">
+        {['dark', 'light'].map((t) => (
+          <img
+            key={t}
+            className={`desk-poster-${t}`}
+            src={`/hero/desk-${t}-640.webp`}
+            srcSet={`/hero/desk-${t}-640.webp 640w, /hero/desk-${t}-1100.webp 1100w`}
+            sizes="(max-width: 900px) 92vw, 540px"
+            width="1100"
+            height="1182"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            fetchPriority="low"
+          />
+        ))}
+      </div>
       <div className="desk-flat" aria-hidden={is3d || undefined}>
         {children}
       </div>

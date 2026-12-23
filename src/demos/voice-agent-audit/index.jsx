@@ -40,7 +40,7 @@ const design = {
           { id: 'retrieval', title: 'Hybrid retrieval', core: true, lines: ['Policy chunks in pgvector', 'BM25 + multilingual embeddings, fused by RRF'], note: 'recall@3 0.53 on 49 queries' },
           { id: 'api', title: 'FastAPI service', core: true, lines: ['/respond /evaluate /retrieve', 'PostgreSQL store', 'Docker Compose'], note: '175 tests, run offline' },
           { id: 'redis', title: 'Redis', core: true, lines: ['Judge-call cache', 'Job queue and worker'], note: 'runs resume after a stop' },
-          { id: 'langfuse', title: 'Langfuse · Dashboard', lines: ['Traces, tokens, latency', 'Static HTML dashboard'], note: 'unmeasured is shown as such' },
+          { id: 'langfuse', title: 'Langfuse dashboard', lines: ['Traces, tokens, latency', 'Static HTML dashboard'], note: 'unmeasured is shown as such' },
         ],
       },
     ],
