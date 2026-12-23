@@ -22,6 +22,14 @@ describe('Project rows', () => {
     expect(html).not.toContain('project-summary')
   })
 
+  it('keeps "Details: <title>" as the toggle name, with a decorative chevron for the phone layout', () => {
+    const html = render(h('ul', null, h(ProjectRow, { project: p })))
+    expect(html).toContain('<span class="project-row-details-label">Details</span>')
+    expect(html).toContain('<span class="project-row-chevron" aria-hidden="true">›</span>')
+    expect(html).toContain(`<span class="sr-only">: ${p.title}</span>`)
+    expect(html).toContain('class="btn btn-sm project-row-demo"')
+  })
+
   it('never says "coming soon"', () => {
     const upcoming = { ...p, slug: 'not-built', status: 'upcoming' }
     const html = render(h('ul', null, h(ProjectRow, { project: upcoming })))

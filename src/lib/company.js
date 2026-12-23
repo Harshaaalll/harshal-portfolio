@@ -1,12 +1,8 @@
-// /hi/:company greeting links: turns the URL segment into a safe display name, or null.
-const SHORT_CAPS = /^[A-Z0-9&.]{2,4}$/
+// /hi/:company greeting links: maps the URL segment to a known company name, or null.
+import { COMPANIES } from '../data/companies.js'
 
-/**
- * "rapidflare" → "Rapidflare", "open-ai" → "Open Ai", "IBM" → "IBM".
- * Keeps only letters, digits, spaces, "&", "." and "-"; 1 to 40 characters after cleaning, else null.
- * The result is rendered as React text, never as HTML.
- */
-export function companyName(raw) {
+/** Lowercase, decode and strip a slug down to a-z and 0-9: "Open-AI" → "openai". */
+export function companySlug(raw) {
   if (typeof raw !== 'string') return null
   let s
   try {
@@ -14,14 +10,17 @@ export function companyName(raw) {
   } catch {
     return null
   }
-  s = s
-    .replace(/[-_]+/g, ' ')
-    .replace(/[^A-Za-z0-9 &.-]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
-  if (s.length < 1 || s.length > 40) return null
-  return s
-    .split(' ')
-    .map((w) => (SHORT_CAPS.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()))
-    .join(' ')
+  s = s.toLowerCase().replace(/[^a-z0-9]/g, '')
+  return s.length >= 1 && s.length <= 40 ? s : null
+}
+
+/**
+ * "rapidflare" → "Rapidflare", "open-ai" → "OpenAI" (only through the allowlist in
+ * src/data/companies.js). Unknown, empty or malformed slugs return null.
+ * The result is rendered as React text, never as HTML.
+ */
+export function companyName(raw) {
+  const slug = companySlug(raw)
+  if (!slug || !Object.hasOwn(COMPANIES, slug)) return null
+  return COMPANIES[slug]
 }

@@ -6,6 +6,8 @@ import { statusOf } from '../demos/registry.js'
 /**
  * One compact line per project: name, then role and its first result on one line, and a demo link.
  * "Details" opens the full ProjectCard underneath, so no card content is lost.
+ * Phones: one line per row. The title link covers the name block (Demo button hidden), and Details
+ * becomes a 44px chevron that keeps "Details: <title>" as its accessible name.
  */
 export default function ProjectRow({ project: p, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen)
@@ -31,7 +33,7 @@ export default function ProjectRow({ project: p, defaultOpen = false }) {
         </div>
         <div className="project-row-actions">
           {hasDemo && (
-            <Link className="btn btn-sm" to={`/projects/${p.slug}`}>
+            <Link className="btn btn-sm project-row-demo" to={`/projects/${p.slug}`}>
               Demo<span className="sr-only">: {p.title}</span>
             </Link>
           )}
@@ -42,7 +44,10 @@ export default function ProjectRow({ project: p, defaultOpen = false }) {
             aria-controls={panelId}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? 'Hide' : 'Details'}
+            <span className="project-row-details-label">{open ? 'Hide' : 'Details'}</span>
+            <span className="project-row-chevron" aria-hidden="true">
+              ›
+            </span>
             <span className="sr-only">: {p.title}</span>
           </button>
         </div>

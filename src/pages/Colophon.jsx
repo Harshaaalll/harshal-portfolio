@@ -20,7 +20,7 @@ export const DESIGN_RULES = [
   'One accent colour, used for actions and state, never for decoration.',
   'Colours come from tokens, so the light and dark themes stay in step.',
   'One filled button per group; the rest are outlined buttons or text links.',
-  'Numbers are set in a mono face and stay still: no count-up counters.',
+  'Numbers use tabular figures and stay still: no count-up counters.',
   'Spacing and type sizes come from one shared scale, never typed by eye.',
 ]
 

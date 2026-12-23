@@ -26,6 +26,23 @@ function approvedNumbers(slug) {
 
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0
 
+// Old write-up items and numbers deliberately dropped from a port, each with its reason.
+// Anything not listed here must still survive (see 'keeps every item and number' below).
+const RETIRED = {
+  regrag: {
+    items: ['Pipelines compared', 'Unit tests'], // "compared" overstated a benchmark not yet run; 49 tests contradicts résumé R3 (42)
+    numbers: ['49'],
+  },
+  'negotiation-gate': {
+    items: ['Live-call defects fixed', 'Languages, 5 clients'], // relabelled: defects pinned by checks; live for 5 lenders
+    numbers: ['2,732'], // a gate line count reads as padding, not a result
+  },
+  opsagent: {
+    items: ['LLMs in verifier'], // not a result; the design text still says the verifier has no LLM
+    numbers: ['0'],
+  },
+}
+
 describe('honesty checker catches invented numbers', () => {
   it('rejects a number that no approved source holds, and an untagged KPI', () => {
     const ok = approvedNumbers('voice-agent-audit')
@@ -128,14 +145,16 @@ describe('system design objects', () => {
           expect(old, `no old write-up for ${slug}`).toBeTruthy()
           const p = projectBySlug[slug]
           const hay = normalise(allStrings([design, p.kpis, p.metrics]).map(plain).join(' \n '))
+          const retired = RETIRED[slug] ?? { items: [], numbers: [] }
           for (const [group, items] of Object.entries(old.keep)) {
             for (const item of items) {
+              if (retired.items.includes(item)) continue
               const n = normalise(item)
               if (n) expect(hay.includes(n), `${group}: "${item}" is missing`).toBe(true)
             }
           }
           const have = new Set(allStrings([design, p.kpis, p.metrics]).flatMap((s) => numberTokens(plain(s))))
-          const lost = old.numbers.filter((n) => !have.has(n))
+          const lost = old.numbers.filter((n) => !have.has(n) && !retired.numbers.includes(n))
           expect(lost, 'old numbers not carried over').toEqual([])
         })
       }

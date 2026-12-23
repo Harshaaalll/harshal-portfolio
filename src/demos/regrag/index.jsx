@@ -13,12 +13,12 @@ const meta = {
 const design = {
   headline: 'Guardrails, retrieval and an evidence gate',
   intro:
-    'A question-answering tool and benchmark for RBI banking rules. It answers with page citations, says "not found" when the documents do not support an answer, and compares six RAG designs on the same questions.',
+    'A question-answering tool and benchmark for RBI banking rules. It answers with page citations, says "not found" when the documents do not support an answer, and is built to compare six RAG designs on the same questions (the end-to-end benchmark is pending).',
   tldr: {
     problem:
       'Banking regulation is a hard test for RAG: long documents, clauses that cross-reference each other, tables, amendments, and answers where a wrong reply is costly. **Most RAG demos show one pipeline working, and none says where it fails.**',
     approach:
-      'Six designs (classic, hybrid, graph, agentic, STAIR-inspired and OKF-style) on **the same questions**, with six techniques added one at a time and scored before and after. An **evidence gate** refuses to answer when the sources do not support it, and everything runs on a CPU-only laptop through Ollama.',
+      'Six designs (classic, hybrid, graph, agentic, STAIR-inspired and OKF-style) on **the same questions**, with six techniques to be added one at a time and scored before and after. An **evidence gate** refuses to answer when the sources do not support it, and everything runs on a CPU-only laptop through Ollama.',
     impact:
       'Early result: on **26 KYC questions** over a 373-chunk corpus, hybrid retrieval put the right page in the top 5 for **92%** of questions (96% on a looser page match), ahead of BM25 at 85% and dense search at 88%. **The end-to-end benchmark has not been run yet**, so its result tables are empty on purpose.',
   },
@@ -64,7 +64,7 @@ const design = {
     },
     {
       title: 'Evaluation',
-      body: 'A tagged golden set (lookup, table, multi-hop, amendment, unanswerable) with a seeded train/test split, so thresholds are tuned on one half and reported on the other. RAGAS and DeepEval are planned in GitHub Actions with thresholds.',
+      body: '57 seed golden questions, tagged (lookup, table, multi-hop, amendment, unanswerable), are written for the full benchmark and not scored yet; the 26-question retrieval check is a separate set. A seeded train/test split means thresholds are tuned on one half and reported on the other. RAGAS and DeepEval are planned in GitHub Actions with thresholds.',
       tech: ['RAGAS', 'DeepEval', 'GitHub Actions'],
     },
   ],

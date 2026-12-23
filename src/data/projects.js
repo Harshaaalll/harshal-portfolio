@@ -61,17 +61,17 @@ export const projects = [
     category: 'Regulatory AI',
     origin: 'personal',
     summary:
-      'Answers questions about RBI banking rules with page citations, and says "not found" when the documents do not support an answer. Benchmarks six RAG designs on the same questions.',
+      'Answers questions about RBI banking rules with page citations, and says "not found" when the documents do not support an answer. Six RAG designs are built to run on the same questions; the end-to-end benchmark is pending.',
     tags: ['Hybrid retrieval', 'Evidence gate', 'Page citations'],
     metrics: [
       { id: 'PJ-01', value: '0.92', label: 'recall@5 on 26 RBI KYC questions' },
-      { id: 'PJ-01', value: '6', label: 'RAG designs compared' },
+      { id: 'PJ-01', value: '6', label: 'RAG designs, end-to-end benchmark pending' },
     ],
     kpis: [
-      { id: 'PJ-01', value: '6', label: 'Pipelines compared' },
       { id: 'PJ-01', value: '0.92', label: 'Hybrid recall@5 (26 questions)' },
-      { id: 'OLD-PORTFOLIO', value: '57', label: 'Seed golden questions' },
-      { id: 'OLD-PORTFOLIO', value: '49', label: 'Unit tests' },
+      { id: 'PJ-01', value: '6', label: 'RAG designs, benchmark pending' },
+      // No number: the evidence gate's behaviour, which the demo shows live.
+      { id: 'PJ-01', value: 'Not found', label: 'Evidence gate answer when the pages do not support one' },
     ],
     stack: ['BM25 + dense embeddings', 'ChromaDB', 'Reranking', 'Ollama'],
     repo: 'https://github.com/Harshaaalll/regrag',
@@ -88,7 +88,7 @@ export const projects = [
     category: 'Voice AI evals',
     origin: 'personal',
     summary:
-      'Test a Hinglish collections voice bot before customers do. AI callers phone the bot, every broken rule is pinned to the exact turn, and the run ends in a Green, Yellow or Red go-live verdict. Underneath is an evaluation kit: rule checks, an LLM judge checked against human labels, and retrieval evals.',
+      'Test a Hinglish collections voice bot before customers do. AI callers phone the bot, every broken rule is pinned to the exact turn, and the run ends in a Green, Yellow or Red go-live verdict. Underneath is an evaluation kit: rule checks, an LLM judge, to be checked against human labels, and retrieval evals.',
     tags: ['AI callers', 'Go-live verdict', 'Hinglish'],
     metrics: [
       { id: 'PJ-03', value: '43.5%', label: 'fewer prompt tokens' },
@@ -99,7 +99,6 @@ export const projects = [
       { id: 'PJ-03', value: '43.5%', label: 'Fewer prompt tokens' },
       { id: 'PJ-03', value: '119/120', label: 'Correct actions (pruned)' },
       { id: 'PJ-03', value: '0.53', label: 'Retrieval recall@3' },
-      { id: 'OLD-PORTFOLIO', value: '175', label: 'Tests' },
     ],
     stack: ['FastAPI', 'pgvector', 'Langfuse', 'LLM evals'],
     repo: 'https://github.com/Harshaaalll/Voice_Agent_Audit',
@@ -129,9 +128,9 @@ export const projects = [
     ],
     kpis: [
       { id: 'OT-03', value: '78%', label: 'Fewer prompt tokens' },
-      { id: 'OT-05', value: '201', label: 'Regression checks' },
-      { id: 'OT-05', value: '49', label: 'Live-call defects fixed' },
-      { id: 'OT-02', value: '10', label: 'Languages, 5 clients' },
+      { id: 'OT-05', value: '201', label: 'Regression checks (first milestone)' },
+      { id: 'OT-05', value: '49', label: 'Live-call defects, each pinned by a check' },
+      { id: 'OT-02', value: '10', label: 'Languages, live for 5 lenders' },
     ],
     stack: ['Gemini Live', 'Pipecat', 'FastAPI', 'PostgreSQL'],
     status: 'building',
@@ -156,7 +155,6 @@ export const projects = [
       { id: 'PJ-02', value: '1.00', label: 'retrieval recall@5' },
     ],
     kpis: [
-      { id: 'PJ-02', value: '472', label: 'Tests' },
       { id: 'PJ-02', value: '15/15', label: 'Trajectory scenarios' },
       { id: 'PJ-02', value: '1.00', label: 'Recall@5' },
       { id: 'PJ-02', value: '0', label: 'Safety violations' },
@@ -186,7 +184,6 @@ export const projects = [
       { id: 'PJ-04', value: '11/12', label: 'Eval scenarios' },
       { id: 'OLD-PORTFOLIO', value: '20–30', label: 'Steps per run' },
       { id: 'PJ-04', value: 'about USD 0.03', label: 'Cost per run' },
-      { id: 'OLD-PORTFOLIO', value: '0', label: 'LLMs in verifier' },
     ],
     stack: ['Gemini', 'Playwright', 'FastAPI'],
     repo: 'https://github.com/Harshaaalll/opsagent',
@@ -210,7 +207,6 @@ export const projects = [
       { id: 'PJ-09', value: '1,000', label: 'Cases' },
       { id: 'OLD-PORTFOLIO', value: '211', label: 'Statutes' },
       { id: 'OLD-PORTFOLIO', value: '1,285', label: 'Precedents' },
-      { id: 'OLD-PORTFOLIO', value: '768-d', label: 'InLegalBERT' },
     ],
     stack: ['Neo4j', 'InLegalBERT', 'Vespa', 'Mistral 7B'],
     repo: null, // private repository

@@ -124,10 +124,15 @@ describe('Project cards: dim the others', () => {
 describe('Mono font', () => {
   it('has a --font-mono token led by JetBrains Mono, used for numbers and code with tabular digits', () => {
     expect(tokens.match(/--font-mono:\s*([^;]+);/)[1]).toMatch(/^'JetBrains Mono Variable'/)
-    // Metrics moved to sans tabular digits (0 and 8 were hard to tell apart in mono); KPIs and the terminal stay mono.
-    const rule = globalCss.match(/\.kpi dd,\s*\.terminal\s*\{([^}]*)\}/)[1]
+    // Metrics and KPI figures moved to sans tabular digits (0 and 8 were hard to tell apart in mono); the terminal stays mono.
+    const rule = globalCss.match(/\n\.terminal\s*\{([^}]*)\}/)[1]
     expect(rule).toContain('var(--font-mono)')
     expect(rule).toContain('tabular-nums')
+    expect(globalCss).not.toMatch(/\.kpi dd/)
+    const demoCss = readFileSync(new URL('../styles/demo.css', import.meta.url), 'utf8')
+    const kpi = demoCss.match(/\.kpi dd \{([^}]*)\}/)[1]
+    expect(kpi).toContain('tabular-nums')
+    expect(kpi).not.toContain('--font-mono')
     expect(globalCss).toMatch(/code, kbd, samp, pre \{ font-family: var\(--font-mono\)/)
     const main = readFileSync(new URL('../main.jsx', import.meta.url), 'utf8')
     expect(main).toContain("import '@fontsource-variable/jetbrains-mono'")

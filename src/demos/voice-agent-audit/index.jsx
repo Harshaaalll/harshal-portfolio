@@ -13,26 +13,26 @@ const meta = {
 const design = {
   headline: 'Layered evaluation and a retrieval service',
   intro:
-    'AI callers phone a Hinglish collections bot, every broken rule is pinned to the exact turn, and each run ends in a Green, Yellow or Red go-live verdict. Bot Studio, Test Studio and Monitor run in the browser with no API key. Underneath is the evaluation kit: rule checks, an LLM judge checked against human labels, hybrid retrieval evals, and a FastAPI service on PostgreSQL with pgvector.',
+    'AI callers phone a Hinglish collections bot, every broken rule is pinned to the exact turn, and each run ends in a Green, Yellow or Red go-live verdict. Bot Studio, Test Studio and Monitor run in the browser with no API key. Underneath is the evaluation kit: rule checks, an LLM judge to be scored against human labels (not yet measured), hybrid retrieval evals, and a FastAPI service on PostgreSQL with pgvector.',
   tldr: {
     problem:
       'A voice agent that calls borrowers must follow strict rules: no threats, no invented fees, and never reveal loan details to a wrong number. You cannot test it on real calls, **and an LLM judge cannot be trusted until it has been checked against people**.',
     approach:
-      "Synthetic Hinglish borrowers with speech-recognition noise, **seven rule checks**, a judge model scored against human labels with Cohen's kappa, BLEU and chrF with a fact check, harmless-edit tests, and **hybrid retrieval over a policy corpus in pgvector**, all behind a FastAPI service with Redis and Langfuse tracing.",
+      "Synthetic Hinglish borrowers with speech-recognition noise, **seven rule checks**, a judge model whose agreement with human labels will be scored with Cohen's kappa once labels exist, BLEU and chrF with a fact check, harmless-edit tests, and **hybrid retrieval over a policy corpus in pgvector**, all behind a FastAPI service with Redis and Langfuse tracing.",
     impact:
       'On 120 real-model scenarios per prompt variant, retrieving only the matching rules cut prompt tokens by **43.5%** (806 to 455) and the right action was chosen **119/120** times. Hybrid retrieval reached **recall@3 0.53**, against 0.45 for BM25 alone. **175 tests** run without an API key.',
   },
   flow: {
-    title: 'Synthetic call → agent → rule checks → judge checked against humans → retrieval and service',
+    title: 'Synthetic call → agent → rule checks → judge, to be checked against humans → retrieval and service',
     caption:
-      'Practice calls with known answers go to the agent. Rules catch the clear mistakes, and a second model judges the rest. Its agreement with human labels is measured before it is trusted. The same agent is also served with retrieved policy, traced and queued.',
+      'Practice calls with known answers go to the agent. Rules catch the clear mistakes, and a second model judges the rest. Its agreement with human labels is to be measured before it is trusted; until labels exist it reads as unmeasured. The same agent is also served with retrieved policy, traced and queued.',
     stages: [
       {
         steps: [
           { id: 'calls', title: 'Synthetic calls', lines: ['6 intents, 3 language styles', 'ASR noise added on purpose', 'right answer known in advance'] },
           { id: 'agent', title: 'Agent under test', core: true, lines: ['Gemini, Ollama or mock', 'static vs pruned prompt', 'reply plus tool call'] },
           { id: 'rules', title: 'Rule checks', core: true, lines: ['7 deterministic checks:', 'format, action, amounts, threats, disclosure, length'] },
-          { id: 'judge', title: 'Judge vs humans', core: true, lines: ['Judge must be a different model from the agent', "Cohen's kappa vs human labels"], note: 'bias probes' },
+          { id: 'judge', title: 'Judge vs humans', core: true, lines: ['Judge must be a different model from the agent', "Cohen's kappa vs human labels, once they exist"], note: 'bias probes' },
         ],
       },
       {
@@ -54,7 +54,7 @@ const design = {
     },
     {
       title: 'Layered checks',
-      body: 'Seven deterministic rules, a judge model that must differ from the agent, kappa against human labels, bias probes for position and length, BLEU and chrF with a fact check, and metamorphic tests.',
+      body: 'Seven deterministic rules, a judge model that must differ from the agent, kappa against human labels once they exist, bias probes for position and length, BLEU and chrF with a fact check, and metamorphic tests.',
       tech: ['pytest', 'promptfoo', 'CI'],
     },
     {

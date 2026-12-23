@@ -2,15 +2,15 @@
 // no logos, no claim that the company endorsed or contacted him.
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { companyName } from '../../lib/company.js'
+import { companyName, companySlug } from '../../lib/company.js'
 import { links } from '../../lib/links.js'
 import './CompanyNote.css'
 
-const HIDDEN_KEY = 'hb-company-note-hidden'
+const HIDDEN_PREFIX = 'hb-company-note-hidden:'
 
-function readHidden() {
+function readHidden(key) {
   try {
-    return window.sessionStorage.getItem(HIDDEN_KEY) === '1'
+    return window.sessionStorage.getItem(key) === '1'
   } catch {
     return false
   }
@@ -35,7 +35,7 @@ export function CompanyNoteView({ name, onDismiss }) {
       <div className="container">
         <div className="company-note-paper">
           <p id="company-note-h" className="company-note-text">
-            Hi {name} team, thanks for stopping by. The four projects under{' '}
+            {name ? `Hi ${name} team, thanks` : 'Thanks'} for stopping by. The four projects under{' '}
             <a href="#start">Start here</a> are the fastest way in, and the{' '}
             <a href={links.resume} target="_blank" rel="noopener noreferrer">
               résumé<span className="sr-only"> (opens in a new tab)</span>
@@ -55,17 +55,20 @@ export function CompanyNoteView({ name, onDismiss }) {
 
 export default function CompanyNote() {
   const { company } = useParams()
+  // Known companies are greeted by name; any other slug gets the same note with no name,
+  // so a mistyped or odd slug never appears on screen.
   const name = companyName(company)
+  const key = HIDDEN_PREFIX + (companySlug(company) || 'generic')
   const [hidden, setHidden] = useState(false)
   useEffect(() => {
-    if (readHidden()) setHidden(true)
-  }, [])
+    setHidden(readHidden(key))
+  }, [key])
   useNoIndex(Boolean(company))
-  if (!name || hidden) return null
+  if (!company || hidden) return null
   const dismiss = () => {
     setHidden(true)
     try {
-      window.sessionStorage.setItem(HIDDEN_KEY, '1')
+      window.sessionStorage.setItem(key, '1')
     } catch {
       /* storage blocked: hide for this view only */
     }

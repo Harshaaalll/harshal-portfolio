@@ -18,12 +18,12 @@ const design = {
     problem:
       'A collections call is regulated and irreversible, and **a policy written in a prompt is only a suggestion**. The model conceded early, hung up mid-negotiation, invented figures, read internal refusals aloud and disclosed loan details to strangers.',
     approach:
-      'Move negotiation policy out of prose into a **deterministic Python gate** (4 gated tools, 6 severity bands, 3 concession steps) that approves or refuses each tool call in microseconds, before the model speaks. All situational content moved into tool responses, so the prompt carries only what is true on every turn.',
+      'Move negotiation policy out of prose into a **deterministic Python gate** (4 gated tools, 6 severity bands, 3 concession steps) that approves or refuses each tool call in plain code, with no model call, before the model speaks. All situational content moved into tool responses, so the prompt carries only what is true on every turn. My part: I wrote the gate, traced each live-call defect into a regression check, and built the call simulator.',
     impact:
       'Prompt tokens per turn fell **78%** (16,558 to 3,596). **49 defects** found in live-call reviews are each pinned by a committed regression check (201 at the first milestone), with the control arm byte-identical on every change. A simulated-borrower harness runs **500+ calls per change** in seconds.',
   },
   flow: {
-    title: 'Borrower call → Gemini Live → deterministic gate → tool response → telemetry, analytics and regression',
+    title: 'Call → Gemini Live → gate → tool response → telemetry and regression',
     caption:
       'The model proposes a tool call, and the Python gate approves or refuses it with a reason before anything is said. Every call writes telemetry that is joined to payments. A simulator and a committed regression suite keep each change honest.',
     stages: [
@@ -32,13 +32,13 @@ const design = {
           { id: 'call', title: 'Borrower call', lines: ['Exotel telephony', '10 languages, barge-in', 'sub-200ms latency budget'] },
           { id: 'gemini', title: 'Gemini Live', core: true, lines: ['Native-audio speech to speech', 'Pipecat + FastAPI'], note: 'proposes a tool call' },
           { id: 'gate', title: 'Negotiation gate', core: true, lines: ['Python state machine', '4 gated tools, 6 severity bands'], note: 'approves or refuses first' },
-          { id: 'response', title: 'Tool response', core: true, lines: ['Reason, floor, consequence', 'scenes and opener lines', 'paid once, only when relevant'], note: 'prompt stays small' },
+          { id: 'response', title: 'Tool response', core: true, lines: ['Reason, floor, consequence', 'scenes and opener lines', 'sent only when relevant'], note: 'prompt stays small' },
         ],
       },
       {
         steps: [
           { id: 'telemetry', title: 'Telemetry + A/B arms', core: true, lines: ['33 fields persisted per call', 'joined to payments', 'arm by SHA-256 of account id'], note: 'control arm always represented' },
-          { id: 'analytics', title: 'Post-call analytics', core: true, lines: ['Dispositions, commitments', 'Persona and PTP verification', 'text steps on OpenAI'], note: 'Gemini fallback per call' },
+          { id: 'analytics', title: 'Post-call analytics', core: true, lines: ['Dispositions, commitments', 'Persona and promise-to-pay checks', 'text steps on OpenAI'], note: 'Gemini fallback per call' },
           { id: 'sim', title: 'Simulated borrowers', core: true, lines: ['5 archetypes, seeded', '500+ calls per change', 'no audio, model or database'], note: 'tests policy, not wording' },
           { id: 'regression', title: 'Regression suite', lines: ['One check per live defect', 'prompt and gate pinned to agree on shared rules'], note: 'control arm byte-identical' },
         ],
@@ -55,11 +55,11 @@ const design = {
     {
       title: 'Gate the policy',
       body: '20 consequences that never repeat in a call, a concession ladder from 1500 to 1200, 1000 and 750 rupees, a date ladder (today, 2 days, 7 days, then escalate) that never crosses the month, a figure ratchet and a post-link hold.',
-      tech: ['Python', '2,732-line gate'],
+      tech: ['Python', 'state machine'],
     },
     {
       title: 'Mine and measure',
-      body: '36,091 call rows narrowed to 8,600 connected calls, 42 with a verified same-day payment, 26 analysed and 12 curated scenes. Same-day promises converted at 14.1% against 7.3% for next day. Outcomes are joined to payments by arm.',
+      body: '36,091 call rows narrowed to 8,600 connected calls, 42 with a verified same-day payment, 26 analysed and 12 curated scenes. Same-day promises converted at 14.1% against 7.3% for next day (observed in call data, not an effect of the agent). Outcomes are joined to payments by arm.',
       tech: ['PostgreSQL', 'SQL', 'A/B arms'],
     },
     {

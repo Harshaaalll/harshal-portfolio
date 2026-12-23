@@ -1,34 +1,37 @@
 import { describe, it, expect } from 'vitest'
-import { companyName } from './company.js'
+import { companyName, companySlug } from './company.js'
+import { COMPANIES } from '../data/companies.js'
 
 describe('companyName', () => {
-  it('title-cases plain names and turns - and _ into spaces', () => {
+  it('maps known slugs to their brand casing through the allowlist', () => {
     expect(companyName('rapidflare')).toBe('Rapidflare')
-    expect(companyName('open-ai')).toBe('Open Ai')
-    expect(companyName('acme_labs')).toBe('Acme Labs')
-    expect(companyName('  big   co  ')).toBe('Big Co')
+    expect(companyName('stripe')).toBe('Stripe')
+    expect(companyName('open-ai')).toBe('OpenAI')
+    expect(companyName('OpenAI')).toBe('OpenAI')
+    expect(companyName('Rapid%20Flare')).toBe('Rapidflare')
   })
-  it('keeps short all-caps words', () => {
-    expect(companyName('IBM')).toBe('IBM')
-    expect(companyName('AT&T')).toBe('AT&T')
-    expect(companyName('TCS digital')).toBe('TCS Digital')
-  })
-  it('decodes URL escapes', () => {
-    expect(companyName('Goldman%20Sachs')).toBe('Goldman Sachs')
-  })
-  it('strips markup and unsafe characters', () => {
-    expect(companyName('<script>')).toBe('Script')
-    expect(companyName('%3Cimg%20src%3Dx%3E')).toBe('Img Srcx')
-    expect(companyName('a"b\'c`d')).toBe('Abcd')
+  it('returns null for slugs that are not in the list', () => {
+    expect(companyName('we-reject-you')).toBe(null)
+    expect(companyName('acme')).toBe(null)
+    expect(companyName('<script>')).toBe(null)
+    expect(companyName('constructor')).toBe(null)
+    expect(companyName('__proto__')).toBe(null)
   })
   it('returns null for empty, too long, malformed or non-string input', () => {
     expect(companyName('')).toBe(null)
     expect(companyName('<>')).toBe(null)
     expect(companyName('---')).toBe(null)
     expect(companyName('a'.repeat(41))).toBe(null)
-    expect(companyName('a'.repeat(40))).toBe('A' + 'a'.repeat(39))
     expect(companyName('%E0%A4')).toBe(null)
     expect(companyName(undefined)).toBe(null)
     expect(companyName(42)).toBe(null)
+  })
+  it('normalises slugs to lowercase letters and digits', () => {
+    expect(companySlug('Open-AI')).toBe('openai')
+    expect(companySlug('a_b c')).toBe('abc')
+    expect(companySlug('<>')).toBe(null)
+  })
+  it('keeps every allowlist key a normalised slug', () => {
+    for (const k of Object.keys(COMPANIES)) expect(companySlug(k)).toBe(k)
   })
 })

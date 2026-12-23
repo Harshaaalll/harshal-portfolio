@@ -33,6 +33,7 @@ describe('FlowChart', () => {
     expect(html).toContain('<strong>Delta</strong> to <strong>Alpha</strong>: when the check fails')
     expect(html).toContain('steps run in parallel')
     expect(html).toContain('flow-step is-core')
+    expect(html).toContain('Highlighted boxes are the core path.')
   })
   it('renders nothing without stages', () => {
     expect(render(FlowChart, { flow: { title: 'x', stages: [] } })).toBe('')
@@ -57,8 +58,10 @@ describe('SystemDesign', () => {
     expect(order.every((i) => i > 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
     expect(html).toContain('<dl class="kpi-grid">')
-    expect(html).toContain('data-source="OLD-PORTFOLIO"')
-    expect(html).toContain('<dd>175</dd>')
+    // Outcome tiles only: the test-count tile (175) was dropped; the count stays in the design text.
+    expect(html).toContain('data-source="PJ-03"')
+    expect(html).toContain('<dd>119/120</dd>')
+    expect(html).not.toContain('<dd>175</dd>')
     expect(html).toContain('The problem')
     expect(html).toContain('<strong>43.5%</strong>')
     expect(html).toContain('Step by step')

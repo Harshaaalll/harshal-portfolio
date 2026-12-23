@@ -11,12 +11,19 @@ export default function FlowChart({ flow }) {
   const uid = useId()
   if (!flow?.stages?.length) return null
   const titleOf = Object.fromEntries(flow.stages.flatMap((s) => s.steps.map((st) => [st.id, st.title])))
+  const hasCore = flow.stages.some((s) => s.steps.some((st) => st.core))
 
   return (
     <figure className="flow" aria-labelledby={`${uid}-t`} aria-describedby={flow.caption ? `${uid}-c` : undefined}>
       <figcaption className="flow-head">
         <p id={`${uid}-t`} className="flow-title">{flow.title}</p>
         {flow.caption && <p id={`${uid}-c`} className="flow-caption">{flow.caption}</p>}
+        {hasCore && (
+          <p className="flow-legend">
+            <span className="flow-legend-swatch" aria-hidden="true" />
+            Highlighted boxes are the core path.
+          </p>
+        )}
       </figcaption>
 
       <ol className="flow-stages">
