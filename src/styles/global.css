@@ -37,7 +37,7 @@ h1, h2, h3, h4 {
   overflow-wrap: break-word;
   min-width: 0;
 }
-h1, h2 { text-wrap: balance; }
+h1, h2, h3, h4 { text-wrap: balance; }
 
 p { margin: 0; text-wrap: pretty; }
 
@@ -107,7 +107,7 @@ button { font: inherit; color: inherit; }
 .section-head h2 {
   font-size: var(--fs-h2);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
 }
 .section-head p {
   color: var(--muted);
@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; }
   font-size: 0.92rem;
   cursor: pointer;
   text-decoration: none;
-  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro), border-color var(--dur-micro);
+  transition: background-color var(--dur-micro), border-color var(--dur-micro);
 }
 /* Hover is a surface step, never a lift; press is a small squeeze. */
 .btn:hover {
@@ -140,7 +140,14 @@ button { font: inherit; color: inherit; }
   background: var(--surface-2);
   border-color: var(--accent);
 }
-.btn:active { transform: scale(0.98); }
+/* A trailing arrow (the aria-hidden span) is its own box so it can nudge on hover. */
+.btn > span[aria-hidden='true'] { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform 200ms var(--ease-press), background-color var(--dur-micro), border-color var(--dur-micro); }
+  .btn:active { transform: scale(0.97); }
+  .btn > span[aria-hidden='true'] { transition: transform 200ms var(--ease-press); }
+  .btn:hover > span[aria-hidden='true'] { transform: translateX(3px); }
+}
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
@@ -237,6 +244,11 @@ button { font: inherit; color: inherit; }
   border-color: var(--text);
   color: var(--bg);
 }
+/* Filter tabs press like chips: a small springy squeeze (scale only, so nothing reflows). */
+@media (prefers-reduced-motion: no-preference) {
+  .tab { transition: transform 250ms var(--ease-spring), background-color var(--dur-micro), color var(--dur-micro), border-color var(--dur-micro); }
+  .tab:active { transform: scale(0.94); }
+}
 
 .card {
   background: var(--surface);
@@ -293,7 +305,7 @@ button { font: inherit; color: inherit; }
 .reveal {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  transition: opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
 

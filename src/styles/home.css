@@ -1,16 +1,24 @@
-/* Nav: a solid bar (no glass blur) */
+/* Nav: a floating pill inset from the top and the edges (Stoop's feel), but solid, never glass.
+   The strip around the pill lets clicks through; the pill itself is the bar. 8px inset + 56px pill
+   keeps the 64px the sticky offsets elsewhere expect. */
 .nav {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 94%, transparent);
-  border-bottom: 1px solid var(--border);
+  padding: var(--s-2) var(--s-4) 0;
+  pointer-events: none;
 }
-.nav-inner {
+.nav .nav-inner {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   gap: var(--s-6);
-  height: 64px;
+  height: 56px;
+  padding: 0 var(--s-2) 0 var(--s-6);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--rim), var(--shadow);
 }
 .wordmark {
   font-weight: 600;
@@ -42,7 +50,7 @@
 .hero h1 {
   font-size: var(--fs-h1);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.04;
   margin: var(--s-5) 0 var(--s-5);
 }
@@ -168,7 +176,7 @@
   gap: var(--s-7);
   padding: var(--s-6);
   border-top: 2px solid var(--stripe);
-  transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
 }
 /* Hover is a surface step and a firmer border, never a lift. */
 .project-card:hover {
@@ -261,7 +269,7 @@
   flex-wrap: wrap;
   margin-bottom: var(--s-8);
 }
-.skills-head h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; }
+.skills-head h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.03em; }
 .skills-head p { color: var(--muted); margin-top: var(--s-2); }
 
 .skills-body {
@@ -306,6 +314,10 @@
 }
 .skill-chip:hover { background: var(--surface-2); border-color: var(--border-strong); }
 .skill-chip[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 500; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill-chip { transition: transform 250ms var(--ease-spring), background-color var(--dur-micro), border-color var(--dur-micro), color var(--dur-micro); }
+  .skill-chip:active { transform: scale(0.94); }
+}
 .skills-toggle { margin-left: calc(-1 * var(--s-2)); }
 /* In the grouped view the toggle lines up with the chip column, not the group labels. */
 .skills-toggle-chips { margin-left: calc(11rem + var(--s-4) - var(--s-2)); }
@@ -337,7 +349,7 @@
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--s-12);
 }
-.about h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.025em; }
+.about h2 { font-size: var(--fs-h2); font-weight: 500; letter-spacing: -0.03em; }
 .about-lead { font-size: 1.2rem; color: var(--muted); margin-top: var(--s-4); max-width: 34ch; }
 .about-body { display: grid; gap: var(--s-4); align-content: start; }
 .about-links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-2); }
@@ -388,7 +400,9 @@
   }
 }
 @media (max-width: 640px) {
-  .nav-inner { gap: var(--s-3); }
+  /* The pill sits 8px from the screen edges; the 44px theme button keeps 4px inside the pill. */
+  .nav { padding-inline: var(--s-2); }
+  .nav .nav-inner { gap: var(--s-3); padding: 0 var(--s-1) 0 var(--s-3); }
   .nav-links { gap: var(--s-4); }
   .nav-links a { white-space: nowrap; }
   /* Phones keep Experience and Résumé; Projects, Skills and About are a scroll away. */
@@ -431,7 +445,7 @@
    44px icon button and "Jump to" opens every section and project, so nothing else needs the bar. */
 .nav-short { display: none; }
 @media (max-width: 420px) {
-  .nav-inner { gap: var(--s-2); }
+  .nav .nav-inner { gap: var(--s-2); }
   .nav-links { gap: var(--s-3); }
   .nav-long { display: none; }
   .nav-short { display: inline; }

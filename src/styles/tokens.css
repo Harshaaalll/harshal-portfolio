@@ -43,6 +43,8 @@
   --mark: #c4e6dc;
   --selection: #c4e6dc;
   --scrollbar: #b9c8cd;
+  /* Inner top highlight on floating chrome (the nav pill) */
+  --rim: rgb(255 255 255 / 0.9);
   color-scheme: light;
 }
 
@@ -84,6 +86,7 @@
   --mark: #21463e;
   --selection: #21463e;
   --scrollbar: #3a4a54;
+  --rim: rgb(255 255 255 / 0.05);
   color-scheme: dark;
 }
 
@@ -141,6 +144,11 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* Enters and settles: fast start, long soft landing (demo kit motion primitives). */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Stoop feel: press responds instantly and lands soft; settle is for reveals; spring is a small
+     overshoot for chips (scale only, so the overshoot never moves layout). */
+  --ease-press: cubic-bezier(.22,1,.36,1);
+  --ease-settle: cubic-bezier(.2,.9,.25,1);
+  --ease-spring: cubic-bezier(.3,1.7,.5,1);
 
   --maxw: 1160px;
   --gutter: clamp(1rem, 4vw, 2rem);

@@ -148,6 +148,7 @@ export function ColophonContent() {
             </li>
           ))}
         </ul>
+        <p className="colo-credit">Grain motion in Start here adapted from the website of Stoop, my startup.</p>
       </section>
 
       <section className="container colo-section" aria-labelledby="colo-motion-h">
