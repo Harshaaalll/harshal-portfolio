@@ -1,0 +1,109 @@
+/* The kitten that follows the pointer (Kitten.jsx). The script sets the position and four states:
+   data-mode walk | sit | sleep, data-step 0 | 1 (which legs are forward), data-face, data-petted.
+   It never takes clicks. Colours come from the --kitten-* tokens. */
+.kitten {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  pointer-events: none;
+  will-change: transform;
+  visibility: hidden;
+}
+.kitten[data-ready='yes'] { visibility: visible; }
+
+.kitten-art { display: block; overflow: visible; }
+.kitten[data-face='left'] .kitten-art { transform: scaleX(-1); }
+
+/* Fur: a vertical gradient from the darker back to the cream belly, with tabby stripes on top. */
+.kitten .k-stop-back { stop-color: var(--kitten-back); }
+.kitten .k-stop-side { stop-color: var(--kitten-fur); }
+.kitten .k-stop-belly { stop-color: var(--kitten-belly); }
+.kitten .k-skin { stroke: var(--kitten-line); stroke-opacity: 0.35; stroke-width: 0.6; stroke-linejoin: round; }
+.kitten .k-head > ellipse:not([class]) { stroke: none; }
+.kitten .k-leg { stroke: var(--kitten-line); stroke-opacity: 0.35; stroke-width: 0.6; transform-box: view-box; }
+.kitten .k-near { fill: var(--kitten-fur); }
+.kitten .k-far { fill: var(--kitten-shade); }
+.kitten .k-stripe { fill: none; stroke: var(--kitten-stripe); stroke-width: 1.1; stroke-linecap: round; opacity: 0.8; }
+.kitten .k-muzzle,
+.kitten .k-bib { fill: var(--kitten-belly); }
+.kitten .k-inner-ear,
+.kitten .k-nose { fill: var(--kitten-pink); }
+.kitten .k-iris { fill: var(--kitten-eye); }
+.kitten .k-pupil { fill: var(--kitten-line); }
+.kitten .k-shine { fill: var(--kitten-shine); }
+.kitten .k-lid,
+.kitten .k-eye-shut,
+.kitten .k-eye-happy,
+.kitten .k-mouth { fill: none; stroke: var(--kitten-line); stroke-width: 0.8; stroke-linecap: round; }
+.kitten .k-whisker { fill: none; stroke: var(--kitten-line); stroke-opacity: 0.45; stroke-width: 0.35; stroke-linecap: round; }
+.kitten .k-shadow { fill: var(--kitten-line); opacity: 0.14; }
+
+/* One pose at a time: walk, sit (an upright sit, tail round the paws) or lie (asleep). */
+.kitten .k-pose { opacity: 0; }
+.kitten[data-mode='walk'] .k-walk,
+.kitten[data-mode='sit'] .k-sit,
+.kitten[data-mode='sleep'] .k-lie { opacity: 1; }
+
+/* Walk cycle: four steps a stride, diagonal legs together (near hind with far fore), tail sways. */
+.kitten .k-hind-near,
+.kitten .k-hind-far { transform-origin: 18px 26px; }
+.kitten .k-fore-near,
+.kitten .k-fore-far { transform-origin: 40px 27px; }
+.kitten .k-tail { transform-box: view-box; transform-origin: 16px 21px; }
+.kitten[data-step='0'] .k-hind-near, .kitten[data-step='0'] .k-fore-far { transform: rotate(14deg); }
+.kitten[data-step='0'] .k-hind-far, .kitten[data-step='0'] .k-fore-near { transform: rotate(-12deg); }
+.kitten[data-step='1'] .k-hind-near, .kitten[data-step='1'] .k-fore-far { transform: rotate(3deg); }
+.kitten[data-step='1'] .k-hind-far, .kitten[data-step='1'] .k-fore-near { transform: rotate(-2deg); }
+.kitten[data-step='2'] .k-hind-near, .kitten[data-step='2'] .k-fore-far { transform: rotate(-12deg); }
+.kitten[data-step='2'] .k-hind-far, .kitten[data-step='2'] .k-fore-near { transform: rotate(14deg); }
+.kitten[data-step='3'] .k-hind-near, .kitten[data-step='3'] .k-fore-far { transform: rotate(-2deg); }
+.kitten[data-step='3'] .k-hind-far, .kitten[data-step='3'] .k-fore-near { transform: rotate(3deg); }
+.kitten[data-step='0'] .k-tail { transform: rotate(-4deg); }
+.kitten[data-step='2'] .k-tail { transform: rotate(4deg); }
+.kitten[data-mode='walk'][data-step='1'] .k-torso,
+.kitten[data-mode='walk'][data-step='3'] .k-torso { transform: translateY(-0.5px); }
+
+/* The head moves between poses. */
+.kitten .k-head { transform-box: view-box; transform-origin: 49px 17px; transition: transform 220ms var(--ease-settle, ease-out); }
+.kitten[data-mode='walk'][data-step='1'] .k-head,
+.kitten[data-mode='walk'][data-step='3'] .k-head { transform: translateY(-0.4px); }
+.kitten[data-mode='sit'] .k-head { transform: translate(-8px, -6px); }
+.kitten[data-mode='sleep'] .k-head { transform: translate(-2px, 21px) rotate(8deg); }
+
+/* Eyes: open by default, shut when asleep, happy arcs while being petted. */
+.kitten .k-eye-shut,
+.kitten .k-eye-happy { opacity: 0; }
+.kitten[data-mode='sleep'] .k-eye-open { opacity: 0; }
+.kitten[data-mode='sleep'] .k-eye-shut { opacity: 1; }
+.kitten[data-petted='yes'] .k-eye-open,
+.kitten[data-petted='yes'] .k-eye-shut { opacity: 0; }
+.kitten[data-petted='yes'] .k-eye-happy { opacity: 1; }
+
+/* The heart (petted) and the z (asleep) sit above the head and never flip. */
+.kitten-heart,
+.kitten-z {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out, ease-out), transform 200ms var(--ease-out, ease-out);
+}
+.kitten-heart { top: -8px; left: 42px; fill: var(--kitten-pink); transform: translateY(4px); }
+.kitten[data-face='left'] .kitten-heart { left: 8px; }
+.kitten[data-mode='sit'] .kitten-heart { top: -16px; left: 34px; }
+.kitten[data-mode='sit'][data-face='left'] .kitten-heart { left: 16px; }
+.kitten[data-mode='sleep'] .kitten-heart { top: 12px; left: 40px; }
+.kitten[data-mode='sleep'][data-face='left'] .kitten-heart { left: 10px; }
+.kitten[data-petted='yes'] .kitten-heart { opacity: 1; transform: translateY(0); }
+.kitten-z { top: 14px; left: 54px; color: var(--muted); font-size: 0.75rem; line-height: 1; }
+.kitten[data-face='left'] .kitten-z { left: 4px; }
+.kitten[data-mode='sleep'][data-petted='no'] .kitten-z { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kitten .k-head,
+  .kitten-heart,
+  .kitten-z { transition: none; }
+}
+
+@media print {
+  .kitten { display: none; }
+}

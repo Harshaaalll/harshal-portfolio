@@ -8,7 +8,6 @@ import { stagger, usePausableLoop, useReveal, useInView, usePointerParallax } fr
 import Signature from '../components/anim/Signature.jsx'
 import Sticker from '../components/anim/Sticker.jsx'
 import ScrollLit from '../components/anim/ScrollLit.jsx'
-import SayHello from '../components/anim/SayHello.jsx'
 import '../components/anim/parallax.css'
 import './colophon.css'
 
@@ -148,7 +147,6 @@ export function ColophonContent() {
             </li>
           ))}
         </ul>
-        <p className="colo-credit">Grain motion in Start here adapted from the website of Stoop, my startup.</p>
       </section>
 
       <section className="container colo-section" aria-labelledby="colo-motion-h">
@@ -248,13 +246,6 @@ export function ColophonContent() {
             <ParallaxDemo motionOff={motionOff} />
           </figure>
 
-          <figure className="colo-demo">
-            <figcaption>
-              <code>SayHello</code>: an endless strip with a Pause button. It also pauses on hover, on focus and
-              off screen, and stands still under reduced motion.
-            </figcaption>
-            <SayHello motionOff={motionOff} />
-          </figure>
         </div>
         <p>
           <button type="button" className="btn btn-sm" onClick={() => setReplay((n) => n + 1)}>

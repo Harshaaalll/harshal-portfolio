@@ -8,7 +8,6 @@ import { featuredProjects } from '../../data/featured.js'
 import { proofLines } from '../../data/proofLines.js'
 import { statusOf } from '../../demos/registry.js'
 import { stagger } from '../../lib/motion/index.js'
-import MetricGrains from '../grains/MetricGrains.jsx'
 import './StartHere.css'
 
 export const WORK_NOTE = 'Re-created on public/fictional data; the original ran on internal data.'
@@ -39,16 +38,13 @@ export default function StartHere({ stage }) {
   const items = featuredProjects()
   const [selected, setSelected] = useState(items[0]?.slug)
   if (!items.length) return null
-  // The grains show the selected card's first result; the number itself stays as text in the card.
-  const lead = stage ? (items.find((it) => it.slug === selected) ?? items[0]).metrics[0] : null
 
   return (
     <section id="start" className="section section-tight start-here" aria-labelledby="start-h">
       <div className="container">
-        <div className={stage ? 'section-head start-head has-stage' : 'section-head start-head'}>
+        <div className="section-head">
           <h2 id="start-h">Start here</h2>
           <p>Four projects to try first. Each opens as a working demo with its system design.</p>
-          {lead && <MetricGrains value={lead.value} label={lead.label} />}
         </div>
 
         <div className={stage ? 'start-grid has-stage' : 'start-grid'}>

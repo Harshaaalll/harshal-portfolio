@@ -98,6 +98,16 @@
   --pa-amber: #c9862b;
   --pa-blue: #2f6fbf;
   --pa-rose: #c2546f;
+  /* The kitten (components/motion/Kitten.jsx): a ginger tabby, the same in both themes */
+  --kitten-fur: #e8954a;
+  --kitten-back: #c9722f;
+  --kitten-belly: #fbe3c6;
+  --kitten-shade: #b9682a;
+  --kitten-stripe: #a95a1f;
+  --kitten-line: #3f2412;
+  --kitten-pink: #ec9aa8;
+  --kitten-eye: #a8c24a;
+  --kitten-shine: #ffffff;
   /* Text on a project accent panel (cover fallback) */
   --on-stripe: #ffffff;
   --on-stripe-grid: rgb(255 255 255 / 0.16);

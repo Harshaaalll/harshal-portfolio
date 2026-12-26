@@ -1,20 +1,15 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import CopyEmail from './reel/CopyEmail.jsx'
-import SayHello from './anim/SayHello.jsx'
 import { links } from '../lib/links.js'
+import { setKittenOn, useKittenOn } from '../lib/kitten.js'
 
 const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>
 
-const isHome = (path) => path === '/' || path.startsWith('/hi/')
-
 /**
  * Shared by Home, demo pages, system design pages, the colophon and 404, so contact is one click from anywhere.
- * The "Say hello" strip sits above the contact links on the home page only (`/` and `/hi/:company`);
- * pass `sayHello` to force it on or off.
  */
-export default function Footer({ sayHello }) {
-  const { pathname } = useLocation()
-  const showHello = sayHello ?? isHome(pathname)
+export default function Footer() {
+  const kitten = useKittenOn()
   const toTop = (e) => {
     e.preventDefault()
     window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -23,7 +18,6 @@ export default function Footer({ sayHello }) {
   return (
     <footer className="footer">
       <div className="container footer-stack">
-        {showHello && <SayHello />}
         <div className="footer-contact">
           <CopyEmail compact />
           <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
@@ -43,9 +37,14 @@ export default function Footer({ sayHello }) {
           <span>
             <Link to="/">Harshal</Link> <span className="muted">/</span> <Link to="/#projects">Projects</Link>
           </span>
-          <a href="#top" onClick={toTop}>
-            Back to top <span aria-hidden="true">↑</span>
-          </a>
+          <span className="footer-end">
+            <button type="button" className="footer-kitten" onClick={() => setKittenOn(!kitten)}>
+              {kitten ? 'Hide the kitten' : 'Bring the kitten back'}
+            </button>
+            <a href="#top" onClick={toTop}>
+              Back to top <span aria-hidden="true">↑</span>
+            </a>
+          </span>
         </div>
         <p className="footer-colophon">
           Designed and built by Harshal. Demos run in your browser;{' '}

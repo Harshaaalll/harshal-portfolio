@@ -38,22 +38,3 @@ describe('Footer contact and colophon', () => {
   })
 })
 
-describe('Footer say-hello strip', () => {
-  const at = (path, props) => renderToStaticMarkup(h(MemoryRouter, { initialEntries: [path] }, h(Footer, props)))
-  it('shows on the home page and on /hi/:company, above the contact links', () => {
-    for (const path of ['/', '/hi/acme']) {
-      const page = at(path)
-      expect(page).toContain('class="say-hello')
-      expect(page.indexOf('say-hello')).toBeLessThan(page.indexOf('footer-contact'))
-    }
-  })
-  it('is absent on other pages unless asked for', () => {
-    for (const path of ['/colophon', '/projects/regrag']) expect(at(path)).not.toContain('say-hello')
-    expect(at('/colophon', { sayHello: true })).toContain('say-hello')
-    expect(at('/', { sayHello: false })).not.toContain('say-hello')
-  })
-  it('links to email and has a visible Pause button', () => {
-    expect(html).toMatch(new RegExp(`<a class="say-hello-link" href="mailto:${links.email}"><span class="sr-only">Say hello by email</span>`))
-    expect(html).toMatch(/<button type="button" class="btn btn-sm say-hello-toggle">Pause<span class="sr-only"> the say hello strip<\/span><\/button>/)
-  })
-})

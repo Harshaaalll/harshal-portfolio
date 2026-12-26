@@ -1,4 +1,4 @@
-// Round 2 animations: hand-drawn name, say-hello marquee, scroll-lit text, sticker pops, parallax CSS.
+// Round 2 animations: hand-drawn name, scroll-lit text, sticker pops, parallax CSS.
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { createElement as h } from 'react'
@@ -7,7 +7,6 @@ import { MemoryRouter } from 'react-router-dom'
 import Signature from './Signature.jsx'
 import Sticker from './Sticker.jsx'
 import ScrollLit from './ScrollLit.jsx'
-import SayHello from './SayHello.jsx'
 import AboutSection, { LongBio, ShortBio } from '../AboutSection.jsx'
 import { links } from '../../lib/links.js'
 
@@ -50,10 +49,9 @@ describe('every anim stylesheet', () => {
       if (d[1] !== 'linear') expect(d[1]).toMatch(/var\(--dur-/)
     }
   })
-  it('only marquee.css loops, and only marquee.css has the marquee keyframes', () => {
+  it('nothing loops (the say-hello marquee was removed)', () => {
     for (const f of CSS) {
       const css = noComments(read(f))
-      if (f === 'marquee.css') continue
       expect(css, f).not.toContain('infinite')
       expect(css, f).not.toContain('a-marquee')
     }
@@ -131,33 +129,6 @@ describe('ScrollLit and the About text', () => {
   })
 })
 
-describe('SayHello marquee', () => {
-  const html = renderToStaticMarkup(h(MemoryRouter, null, h(SayHello)))
-  it('is one email link whose moving words are hidden from screen readers', () => {
-    expect(html.match(/<a /g)).toHaveLength(1)
-    expect(html).toContain(`href="mailto:${links.email}"`)
-    expect(html).toMatch(/<span class="say-hello-track" aria-hidden="true">/)
-    expect(text(html.replace(/<span class="say-hello-track"[\s\S]*<\/span><\/a>/, '</a>'))).toBe('Say hello by emailPause the say hello strip')
-  })
-  it('has two identical halves so the -50% slide is seamless', () => {
-    const halves = [...html.matchAll(/<span class="say-hello-half">([\s\S]*?)<\/span><\/span><\/span>/g)].map((m) => m[1])
-    expect(halves).toHaveLength(2)
-    expect(halves[0]).toBe(halves[1])
-  })
-  it('shows Play and disables the button under the colophon switch', () => {
-    const off = renderToStaticMarkup(h(SayHello, { motionOff: true }))
-    expect(off).toContain('class="say-hello is-paused')
-    expect(off).toMatch(/<button[^>]*disabled=""[^>]*>Play/)
-  })
-  it('clips inside its own box and pauses on hover, focus, off screen and the button', () => {
-    const css = noComments(read('marquee.css'))
-    expect(css).toMatch(/\.say-hello-link\s*\{[^}]*overflow:\s*hidden/)
-    expect(css).toMatch(/\.say-hello-link\s*\{[^}]*min-width:\s*0/)
-    for (const sel of [':hover', ':focus-within', '.is-paused', '.is-offscreen']) expect(css).toContain(`.say-hello${sel} .say-hello-track`)
-    expect(css).toMatch(/animation-play-state:\s*paused/)
-    expect(css).toMatch(/translateX\(-50%\)/)
-  })
-})
 
 describe('parallax.css', () => {
   const css = noComments(read('parallax.css'))
