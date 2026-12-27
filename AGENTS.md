@@ -1,0 +1,59 @@
+# Harshal's portfolio: rules for coding agents
+
+Live site: https://harshal-portfolio-umber.vercel.app (Vercel deploys from `main`).
+Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlisted by recruiters.
+
+## Working rules (from Harshal, always follow)
+
+1. **You may run `git commit` and `git push origin main` for Harshal** once the checks below pass and he has approved
+   the change. Keep commit messages short, simple and on point. **Never add "Co-Authored-By" or any AI credit line.**
+   Do not create repos.
+2. **A push to `main` updates the live site.** Harshal does the final review, so show him the change before pushing.
+   Never deploy or publish in any other way.
+3. **Ask doubts as multiple-choice questions** (2 to 4 options, recommended one first). Ask before big changes.
+4. **No new npm packages and no global installs without asking.**
+5. **Explain all work in simple language, every time.** Short sentences, no jargon. Harshal often reads updates on his
+   phone, away from the laptop, so say what changed, why, and what is next.
+6. **Low-memory laptop.** Run tests with `npx vitest run --maxWorkers=2`. Stop any dev or preview server you start
+   (match it by its port). After a rebuild, restart `vite preview`, or it keeps serving the old files.
+
+## Honesty rules for the content
+
+- Numbers and claims only from the fact bank (`C:\Users\bhamb\Downloads\Harshal_Resume_Prompt.md`, kept outside this
+  public repo), `src/data/projects.js`, or what the site already says. Never invent metrics, users or quotes.
+- Degree: Electrical and Electronics Engineering (EEE) with a minor in Computing & Intelligence, BITS Pilani Hyderabad,
+  class of 2026. Never write "Computer Science". No CGPA.
+- Public email only: bhambhaniharshal@gmail.com. Never put the work email anywhere (a test guards this).
+- LLM demo outputs are labelled as replays, not live calls.
+
+## Stack and checks
+
+- Vite 8, React 19 (JSX), react-router 7, plain CSS with tokens in `src/styles/tokens.css`, light/dark via
+  `html[data-theme]`. three.js is used only for the 3D desk hero (`src/components/three`).
+- Commands: `npm run dev`, `npm run build`, `npx vitest run --maxWorkers=2`, `npm run lint`.
+- **Every change must pass the tests, lint and build before you commit.**
+- `src/styles/designRules.test.js` enforces the design rules. Key ones: hex colours only in `tokens.css`; no looping
+  (`infinite`) animations; heading weight 500; no uppercase tracked labels; nav is solid, not glass; hover never
+  lifts buttons; every animation is off under `prefers-reduced-motion`. It also scans `src/demos` and has a legacy
+  allowlist there that should only shrink.
+- Some files (e.g. `src/data/projects.js`) use CRLF line endings. Keep them as they are.
+- Specs and history are in `docs/` (`UPGRADE_SPEC.md`, `MOTION_LIBRARY.md`, `QA.md`, `SPEC.md`).
+
+## Current state (28 Dec 2026)
+
+Done and pushed:
+- 3D desk hero with a still image for phones and slow laptops.
+- Flagship demos open on a replay, with agent call rows and small state motion.
+- Stoop-inspired feel: springy presses, floating solid nav pill, smoother reveals, tighter headings.
+- A hand-drawn SVG ginger kitten (`src/components/motion/Kitten.jsx`, `kitten.css`, `src/lib/kitten.js`) follows
+  the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
+- New one-page résumé PDF (`public/resume.pdf`), built from the fact bank.
+- Removed: the metric grains animation and the "Say hello" marquee.
+
+Open items (ask Harshal before starting any of them):
+- Permission to name the 5 lenders on the voice-agent project.
+- Check the Negotiation Gate "My part" sentence.
+- Add companies to `src/data/companies.js` (for `/hi/:company` links).
+- Record demo videos (`docs/DEMO_VIDEO_PLAN.md`).
+- After the next deploy, check the share preview with LinkedIn Post Inspector.
+- Optional: another recruiter scoring round.
