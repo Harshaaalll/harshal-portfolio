@@ -113,14 +113,6 @@ describe('ThemeToggle sun/moon', () => {
   })
 })
 
-describe('Project cards: dim the others', () => {
-  it('uses :has() inside a mouse-only media query', () => {
-    const block = homeCss.split('@media (hover: hover) and (pointer: fine)')[1]
-    expect(block).toMatch(/\.project-list:has\(\.project-card:hover, \.project-card:focus-within\)/)
-    expect(block).toMatch(/opacity:\s*0\.7\b/)
-  })
-})
-
 describe('Mono font', () => {
   it('has a --font-mono token led by JetBrains Mono, used for numbers and code with tabular digits', () => {
     expect(tokens.match(/--font-mono:\s*([^;]+);/)[1]).toMatch(/^'JetBrains Mono Variable'/)

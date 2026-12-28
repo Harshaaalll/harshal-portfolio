@@ -4,7 +4,6 @@ import { createElement as h } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import CommandPalette, { PaletteDialog } from './CommandPalette.jsx'
 import Nav from './Nav.jsx'
-import ProjectsSection, { FILTERS, moreWork } from './ProjectsSection.jsx'
 import AboutSection, { LongBio, ShortBio } from './AboutSection.jsx'
 import { projects } from '../data/projects.js'
 import { statusOf } from '../demos/registry.js'
@@ -54,24 +53,6 @@ describe('nav', () => {
     const html = render(h(Nav))
     const items = [...html.matchAll(/<li[^>]*><a [^>]*href="([^"]+)"/g)].map((m) => m[1])
     expect(items).toEqual(['/projects', '/experience', '/about', links.resume])
-  })
-})
-
-describe('projects: Deployed apps filter', () => {
-  it('keeps the old filters and adds Deployed apps last', () => {
-    expect(FILTERS.map((f) => f.id)).toEqual(['all', '2026', '2025', '2024', 'live', 'building', 'live-apps'])
-  })
-  it('More work shows Deployed apps only when a listed project has its own app', () => {
-    const f = FILTERS.find((x) => x.id === 'live-apps')
-    const listed = moreWork().some(f.test)
-    expect(render(h(ProjectsSection)).includes('>Deployed apps</button>')).toBe(listed)
-  })
-  it('shows only projects with their own deployed app', () => {
-    const f = FILTERS.find((x) => x.id === 'live-apps')
-    const hits = projects.filter(f.test)
-    expect(hits.length).toBeGreaterThan(0)
-    expect(hits.every((p) => Boolean(p.liveApp))).toBe(true)
-    expect(hits.map((p) => p.slug)).toContain('voice-agent-audit')
   })
 })
 

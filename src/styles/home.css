@@ -151,59 +151,12 @@
 }
 
 /* Projects */
-.projects-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--s-6);
-  flex-wrap: wrap;
-}
-.year-group + .year-group { margin-top: var(--s-10); }
-/* The year label sits on the one rule that opens its rows (.project-rows border-top): no second rule. */
-.year-divider {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-  margin-bottom: var(--s-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--muted);
-}
-.project-list { display: grid; gap: var(--s-6); }
-
-.project-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: var(--s-7);
-  padding: var(--s-6);
-  border-top: 2px solid var(--stripe);
-  transition: background-color var(--dur-short) var(--ease), border-color var(--dur-short) var(--ease), opacity 0.6s var(--ease-settle), transform 0.6s var(--ease-settle);
-}
-/* Hover is a surface step and a firmer border, never a lift. */
-.project-card:hover {
-  background: color-mix(in srgb, var(--surface) 55%, var(--surface-2));
-  border-left-color: var(--border-strong);
-  border-right-color: var(--border-strong);
-  border-bottom-color: var(--border-strong);
-}
-.project-card.reveal:not(.is-visible) { transform: translateY(12px); }
-.project-text { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
-.project-meta { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
-.project-title { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.025em; }
-.project-title a { color: var(--text); }
-.project-role { display: grid; gap: 0.125rem; }
-.project-role-name { font-weight: 500; font-size: 0.95rem; }
-.project-dates { font-family: var(--font-mono); font-size: var(--fs-small); color: var(--muted); }
-.project-summary { color: var(--muted); }
 .project-note {
   font-size: 0.82rem;
   color: var(--muted);
   border-left: 2px solid var(--stripe, var(--accent));
   padding-left: var(--s-3);
 }
-.chip-row { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; margin: 0; padding: 0; }
-.project-links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: auto; padding-top: var(--s-2); }
-
 .project-cover {
   border-radius: var(--radius-ctl);
   overflow: hidden;
@@ -247,8 +200,6 @@
   overflow-wrap: break-word;
   min-width: 0;
 }
-
-.empty-note { padding: var(--s-8) 0; }
 
 /* Skills: a quiet surface with a hairline, like the rest of the page (no dark green slab). */
 .skills-panel {
@@ -395,8 +346,6 @@
 
 @media (max-width: 900px) {
   .hero-inner, .about { grid-template-columns: 1fr; gap: var(--s-8); }
-  .project-card { grid-template-columns: 1fr; }
-  .project-cover { order: -1; }
   .skills-body { grid-template-columns: 1fr; }
   .skill-detail {
     position: static;
@@ -426,21 +375,6 @@
   .hero-social { grid-column: 1 / -1; margin-left: 0; gap: var(--s-5); }
   /* The highlight starts at the text edge instead of a hair outside the column. */
   .hero h1 mark.hl { margin-inline: 0; }
-
-  /* Project cards: no side frame, so the text sits on the same gutter as Experience and About;
-     the accent stripe on top and a hairline below separate the cards. */
-  .project-card {
-    padding: var(--s-5) 0 var(--s-6);
-    border-left: 0;
-    border-right: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .project-list { gap: var(--s-4); }
-  /* Every card has the same rhythm: the demo button on its own row, then the text links. */
-  .project-links .btn-primary { flex: 1 0 100%; justify-content: center; }
-  .project-links .btn-sm { min-height: 44px; }
 
   /* Skills: no panel frame on phones, so the heading and chips share the page's left edge. */
   .skills-section { --panel-pad: 0; }
@@ -498,113 +432,7 @@
   to { transform: none; }
 }
 
-/* ---- Projects: hovering or focusing one card steps its surface and dims the others (mouse only) ---- */
-@media (hover: hover) and (pointer: fine) {
-  .project-card:focus-within {
-    background: color-mix(in srgb, var(--surface) 55%, var(--surface-2));
-  }
-  .project-list:has(.project-card:hover, .project-card:focus-within)
-    .project-card.is-visible:not(:hover):not(:focus-within),
-  .project-list:has(.project-card:hover, .project-card:focus-within)
-    .project-card:not(.reveal):not(:hover):not(:focus-within) {
-    opacity: 0.7;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-line { animation: none; opacity: 1; transform: none; }
   .hero h1 .hero-line { animation: none; transform: none; }
-  .project-card.reveal:not(.is-visible) { transform: none; }
-}
-
-/* ---- More work: one compact row per project (about 52px); Details opens the full card ---- */
-.project-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
-.project-row { border-bottom: 1px solid var(--border); }
-/* The last row of a year closes without a rule, so the next year label never sits between two. */
-.project-row:last-child { border-bottom: 0; }
-.project-row-line {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s-4, 1rem);
-  padding: var(--s-2, 0.5rem) 0;
-  min-height: 52px;
-}
-.project-row-name { display: grid; gap: 0.125rem; min-width: 0; }
-.project-row-title { font-size: 1.15rem; font-weight: 500; line-height: 1.25; margin: 0; }
-.project-row-title a { color: var(--text); }
-/* Role, then the first result right after it on the same line. */
-.project-row-sub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--s-4, 1rem);
-  margin: 0;
-  min-width: 0;
-}
-.project-row-role { color: var(--muted); font-size: var(--fs-small, 0.88rem); }
-.project-row-metric { max-width: 100%; min-width: 0; font-size: var(--fs-small, 0.88rem); }
-.project-row-metric strong { font-size: 0.95rem; }
-.project-row-actions { display: flex; gap: var(--s-2, 0.5rem); align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-/* Year filters, then a hairline, then the kind filters (Live, Building, Deployed apps). */
-.tabs-sep {
-  align-self: stretch;
-  width: 1px;
-  margin: var(--s-1) var(--s-2);
-  background: var(--border);
-}
-.project-row-panel { padding-bottom: var(--s-6, 1.5rem); }
-
-/* Earlier years: one disclosure, closed by default. Opens with a height and opacity step. */
-.earlier { margin-top: var(--s-6); }
-.earlier-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    grid-template-rows var(--dur-short) var(--ease),
-    opacity var(--dur-short) var(--ease),
-    visibility 0s linear var(--dur-short);
-}
-.earlier-panel[data-open] {
-  grid-template-rows: 1fr;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    grid-template-rows var(--dur-short) var(--ease),
-    opacity var(--dur-short) var(--ease),
-    visibility 0s linear 0s;
-}
-.earlier-inner { min-height: 0; overflow: hidden; }
-.earlier-inner > .year-group:first-child { margin-top: var(--s-6); }
-@media (prefers-reduced-motion: reduce) {
-  .earlier-panel,
-  .earlier-panel[data-open] { transition: none; }
-}
-
-/* Phones: one line per row. The title link stretches over the name block (a 44px+ target), so the
-   Demo button is redundant and hidden; Details shrinks to a 44px chevron with the same name. */
-.project-row-chevron { display: none; }
-@media (max-width: 720px) {
-  .project-row-line { gap: var(--s-2, 0.5rem); padding: var(--s-2, 0.5rem) 0; }
-  .project-row-name { position: relative; min-height: 44px; align-content: center; }
-  .project-row-title a::after { content: ''; position: absolute; inset: 0; }
-  .project-row-title a:focus-visible { outline: none; }
-  .project-row-title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-sm); }
-  .project-row-actions .project-row-demo { display: none; }
-  .project-row-actions .btn-text { position: relative; width: 44px; min-width: 44px; height: 44px; padding: 0; justify-content: center; }
-  .project-row-details-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-  .project-row-chevron { display: inline-block; font-size: 1.4rem; line-height: 1; transition: transform 0.2s var(--ease); }
-  .project-row[data-open] .project-row-chevron { transform: rotate(90deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-row-chevron { transition: none; }
 }

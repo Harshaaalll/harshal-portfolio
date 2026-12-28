@@ -55,7 +55,7 @@ function outsideNoPreference(src) {
   return out
 }
 
-const PAGE_CSS = ['src/styles/global.css', 'src/styles/home.css', 'src/styles/demo.css']
+const PAGE_CSS = ['src/styles/global.css', 'src/styles/home.css', 'src/styles/demo.css', 'src/components/ProjectsSection.css']
 const LANE_CSS = [...cssIn('src/components/reel'), ...cssIn('src/components/motion')]
 
 describe('labels are sentence case', () => {
@@ -271,8 +271,8 @@ describe('motion respects prefers-reduced-motion', () => {
     }
   })
   it('hover never lifts a card or a button', () => {
-    const css = rules(read('src/styles/global.css') + read('src/styles/home.css'))
-    const hovers = css.filter((r) => /\.(project-card|btn)[^,]*:hover/.test(r.sel))
+    const css = rules(read('src/styles/global.css') + read('src/styles/home.css') + read('src/components/ProjectsSection.css'))
+    const hovers = css.filter((r) => /\.(tile|btn)[^,]*:hover/.test(r.sel))
     expect(hovers.length).toBeGreaterThan(0)
     for (const r of hovers) expect(r.body, r.sel).not.toMatch(/translateY/)
   })
@@ -294,18 +294,18 @@ describe('honest copy', () => {
   it('never names the wrong degree', () => {
     expect(files.filter((f) => f.startsWith('src/') && read(f).includes(wrongDegree))).toEqual([])
   })
-  it.each(existing(['src/components/ProjectCard.jsx', 'src/components/Hero.jsx', 'src/components/TerminalCard.jsx']))('%s has no middle-dot meta', (file) => {
+  it.each(existing(['src/components/ProjectsSection.jsx', 'src/components/Hero.jsx', 'src/components/TerminalCard.jsx']))('%s has no middle-dot meta', (file) => {
     expect(read(file)).not.toContain('·')
   })
   it('internal links carry no arrow; every new-tab link says so to screen readers', () => {
-    const owned = ['ProjectCard', 'DemoLayout', 'Nav', 'AboutSection'].map((n) => read(`src/components/${n}.jsx`))
+    const owned = ['ProjectsSection', 'DemoLayout', 'Nav', 'AboutSection'].map((n) => read(`src/components/${n}.jsx`))
     for (const src of owned) {
       for (const m of src.matchAll(/<Link\b[^>]*>([\s\S]*?)<\/Link>/g)) expect(m[1]).not.toContain('↗')
       for (const m of src.matchAll(/<a\b[^>]*target="_blank"[^>]*>([\s\S]*?)<\/a>/g)) expect(m[1]).toMatch(/opens in a new tab/)
     }
   })
   it('each project card has exactly one filled button', () => {
-    expect(read('src/components/ProjectCard.jsx').match(/btn-primary/g)).toHaveLength(1)
+    expect(read('src/components/ProjectsSection.jsx').match(/btn-primary/g)).toHaveLength(1)
   })
 })
 

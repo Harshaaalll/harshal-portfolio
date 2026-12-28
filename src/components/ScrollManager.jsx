@@ -5,7 +5,7 @@ const positions = new Map()
 
 /** Scroll restoration: hash → section, back/forward → saved position, new page → top. */
 export default function ScrollManager() {
-  const { pathname, hash, key } = useLocation()
+  const { pathname, hash, key, state } = useLocation()
   const navType = useNavigationType()
   const keyRef = useRef(key)
   const pathRef = useRef(pathname)
@@ -50,9 +50,14 @@ export default function ScrollManager() {
       frame = requestAnimationFrame(restore)
       return stop
     }
+    // A filter that only rewrites the address (?topic= on Projects) asks to leave the reader where they are.
+    if (navType === 'REPLACE' && state?.keepScroll) {
+      positions.set(key, window.scrollY)
+      return undefined
+    }
     window.scrollTo(0, 0)
     return undefined
-  }, [pathname, hash, key, navType])
+  }, [pathname, hash, key, navType, state])
 
   return null
 }

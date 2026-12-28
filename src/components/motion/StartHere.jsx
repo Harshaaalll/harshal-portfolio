@@ -25,7 +25,7 @@ export function originLine(p) {
   return WORK_NOTE
 }
 
-function NewTab({ href, children, hint = ' (opens in a new tab)' }) {
+export function NewTab({ href, children, hint = ' (opens in a new tab)' }) {
   return (
     <a className="start-link" href={href} target="_blank" rel="noopener noreferrer">
       {children} <span aria-hidden="true">↗</span>

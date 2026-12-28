@@ -1,107 +1,91 @@
-import { Fragment, useId, useMemo, useState } from 'react'
-import { projects, years } from '../data/projects.js'
-import { featured } from '../data/featured.js'
-import { statusOf } from '../demos/registry.js'
-import ProjectRow from './ProjectRow.jsx'
-import { useReveal } from '../lib/motion.js'
+import { Link, useSearchParams } from 'react-router-dom'
+import { featuredProjects } from '../data/featured.js'
+import { projectBySlug } from '../data/projects.js'
+import { topics } from '../data/topics.js'
+import ProjectCover from './ProjectCover.jsx'
+import { NewTab, originLine } from './motion/StartHere.jsx'
+import './ProjectsSection.css'
 
-const FILTERS = [
-  { id: 'all', label: 'All', test: () => true },
-  ...years.map((y) => ({ id: String(y), label: String(y), test: (p) => p.year === y })),
-  { id: 'live', label: 'Live', test: (p) => statusOf(p) === 'live' },
-  { id: 'building', label: 'Building', test: (p) => statusOf(p) === 'building' },
-  // Projects with their own deployed app (projects.js `liveApp`), not just a demo on this site.
-  { id: 'live-apps', label: 'Deployed apps', test: (p) => Boolean(p.liveApp) },
-]
+// The flagships lead with the result featured.js picks; the others with their first one.
+const flagships = new Map(featuredProjects().map((f) => [f.slug, f.metrics[0]]))
+const ORDER = [...flagships.keys(), ...topics.flatMap((t) => t.slugs).filter((s) => !flagships.has(s))]
 
-// Start here, above this list on the same page, owns the flagships, so they are never listed twice.
-const ELSEWHERE = new Set(featured.map((f) => f.slug))
-const isYear = (f) => /^\d{4}$/.test(f.id)
-// Years shown open; older years sit behind one disclosure.
-const OPEN_YEARS = new Set([2026, 2025])
+/** The projects under a topic id, flagships first. An unknown or missing id means all of them. */
+export function projectsFor(id) {
+  const topic = topics.find((t) => t.id === id)
+  return ORDER.filter((s) => !topic || topic.slugs.includes(s)).map((s) => projectBySlug[s])
+}
 
-/** The projects this section lists: not featured, not unbuilt. */
-export const moreWork = (list = projects) => list.filter((p) => !ELSEWHERE.has(p.slug) && statusOf(p) !== 'upcoming')
+const TABS = [{ id: null, label: 'All' }, ...topics].map((t) => ({ ...t, count: projectsFor(t.id).length }))
 
-export { FILTERS }
-
-export default function ProjectsSection() {
-  const [filter, setFilter] = useState('all')
-  const [earlierOpen, setEarlierOpen] = useState(false)
-  const headRef = useReveal()
-  const earlierId = useId()
-
-  const pool = useMemo(() => moreWork(), [])
-  // Only offer filters that match something in this list.
-  const filters = useMemo(() => FILTERS.filter((f) => f.id === 'all' || pool.some(f.test)), [pool])
-
-  const groups = useMemo(() => {
-    const f = FILTERS.find((x) => x.id === filter) || FILTERS[0]
-    const list = pool.filter(f.test)
-    return years.map((y) => ({ year: y, items: list.filter((p) => p.year === y) })).filter((g) => g.items.length)
-  }, [filter, pool])
-
-  const open = groups.filter((g) => OPEN_YEARS.has(g.year) || filter === String(g.year))
-  const earlier = groups.filter((g) => !open.includes(g))
-  const earlierCount = earlier.reduce((n, g) => n + g.items.length, 0)
-
-  const yearGroup = (g) => (
-    <div key={g.year} className="year-group">
-      <div className="year-divider">
-        <span>{g.year}</span>
+function ProjectTile({ project: p }) {
+  const flagship = flagships.has(p.slug)
+  const metric = flagships.get(p.slug) ?? p.metrics?.[0]
+  const origin = originLine(p)
+  const demo = `/projects/${p.slug}`
+  return (
+    <li className={flagship ? 'tile is-flagship' : 'tile'}>
+      {/* The picture is a bigger target for the same link, so keyboards and screen readers skip it.
+          preventDefault on press keeps a mouse click from focusing a hidden link. */}
+      <Link className="tile-cover" to={demo} tabIndex={-1} aria-hidden="true" onMouseDown={(e) => e.preventDefault()}>
+        <ProjectCover project={p} />
+      </Link>
+      <div className="tile-text">
+        <h2 className="tile-title">{p.title}</h2>
+        {origin && <p className="tile-origin">{origin}</p>}
+        <p className="tile-role">{p.role}</p>
+        {metric && (
+          <p className="metric">
+            <strong className="metric-value">{metric.value}</strong> {metric.label}
+          </p>
+        )}
+        <div className="tile-actions">
+          <Link className={flagship ? 'btn btn-sm btn-primary' : 'start-link'} to={demo}>
+            Run the demo<span className="sr-only">: {p.title}</span>
+          </Link>
+          <span className="start-more">
+            {flagship && (
+              <Link className="start-link" to={`${demo}/system-design`}>
+                System design<span className="sr-only">: {p.title}</span>
+              </Link>
+            )}
+            {p.repo && <NewTab href={p.repo} hint={`: ${p.title} (opens GitHub in a new tab)`}>Code</NewTab>}
+            {p.liveApp && <NewTab href={p.liveApp} hint={`: ${p.title} (opens in a new tab)`}>Live app</NewTab>}
+          </span>
+        </div>
       </div>
-      <ul className="project-rows">
-        {g.items.map((p) => (
-          <ProjectRow key={p.slug} project={p} />
-        ))}
-      </ul>
-    </div>
+    </li>
   )
+}
+
+/** Every built project as a picture card. The topic sits in the address (?topic=voice), so Back keeps it. */
+export default function ProjectsSection() {
+  const [params, setParams] = useSearchParams()
+  const topic = topics.find((t) => t.id === params.get('topic'))?.id ?? null
+  const list = projectsFor(topic)
 
   return (
-    <section id="projects" className="section more-work" aria-labelledby="projects-h">
+    <section id="projects" className="section" aria-labelledby="page-h">
       <div className="container">
-        <div ref={headRef} className="section-head projects-head">
-          <div>
-            <h2 id="projects-h">More work</h2>
-            <p>One line each. Open Details for the full card, or go straight to the demo.</p>
-          </div>
-          <div className="tabs" role="group" aria-label="Filter projects">
-            {filters.map((f, i) => (
-              <Fragment key={f.id}>
-                {/* A hairline between the year filters and the first filter of another kind (Live). */}
-                {i > 0 && isYear(filters[i - 1]) && !isYear(f) && <span className="tabs-sep" aria-hidden="true" />}
-                <button type="button" className="tab" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
-                  {f.label}
-                </button>
-              </Fragment>
-            ))}
-          </div>
+        <div className="tabs tile-tabs" role="group" aria-label="Filter projects by topic">
+          {TABS.map((t) => (
+            <button
+              key={t.label}
+              type="button"
+              className="tab"
+              aria-pressed={topic === t.id}
+              onClick={() => setParams(t.id ? { topic: t.id } : {}, { replace: true, state: { keepScroll: true } })}
+            >
+              {t.label} <span className="tab-count">{t.count}</span>
+            </button>
+          ))}
         </div>
-
-        <div>
-          {groups.length === 0 && <p className="muted empty-note">Nothing matches this filter.</p>}
-          {open.map(yearGroup)}
-          {earlierCount > 0 && (
-            <div className="earlier">
-              <button
-                type="button"
-                className="btn btn-sm earlier-toggle"
-                aria-expanded={earlierOpen}
-                aria-controls={earlierId}
-                onClick={() => setEarlierOpen((o) => !o)}
-              >
-                {earlierOpen
-                  ? `Hide ${earlierCount} earlier ${earlierCount === 1 ? 'project' : 'projects'}`
-                  : `Show ${earlierCount} earlier ${earlierCount === 1 ? 'project' : 'projects'}`}
-              </button>
-              {/* Kept in the DOM so it can open with a height and opacity transition; inert while closed. */}
-              <div id={earlierId} className="earlier-panel" data-open={earlierOpen || undefined} inert={!earlierOpen}>
-                <div className="earlier-inner">{earlier.map(yearGroup)}</div>
-              </div>
-            </div>
-          )}
-        </div>
+        <p className="sr-only" role="status">{`Showing ${list.length} projects`}</p>
+        <ul className="tiles">
+          {list.map((p) => (
+            <ProjectTile key={p.slug} project={p} />
+          ))}
+        </ul>
       </div>
     </section>
   )

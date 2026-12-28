@@ -46,7 +46,8 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
 
 ## Current state (28 Dec 2026)
 
-Pages: Home (`/`, short: hero, jobs in brief, four flagships), `/projects`, `/experience` (with skills), `/about`, plus a
+Pages: Home (`/`, short: hero, jobs in brief, four flagships), `/projects` (picture grid with
+topic tabs from `src/data/topics.js`), `/experience` (with skills), `/about`, plus a
 demo and a system design page per project. The list lives in `src/lib/pages.js`, which also redirects old `/#section`
 links. `node scripts/shot.mjs` takes screenshots.
 

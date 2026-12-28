@@ -1,0 +1,40 @@
+/* The Projects page: topic tabs, then one picture card per project. Tokens only. */
+.page-head + #projects { padding-top: var(--s-5); }
+.tile-tabs { margin-bottom: var(--s-6); }
+.tile-tabs .tab { min-height: 44px; }
+.tab-count { font-variant-numeric: tabular-nums; }
+
+.tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-6);
+}
+.tile { min-width: 0; }
+.tile-cover { display: block; border-radius: var(--radius-ctl); }
+/* Still pictures: twenty looping covers kept the page busy while idle. Each shows complete without motion. */
+.tile-cover * { animation: none !important; }
+.tile-text { display: grid; gap: var(--s-1); padding-top: var(--s-3); min-width: 0; }
+.tile-title { font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
+.tile-role { color: var(--muted); }
+.tile-origin { color: var(--muted); font-size: var(--fs-small); }
+.tile .metric { max-width: 100%; min-width: 0; }
+.tile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); margin-top: var(--s-1); }
+
+@media (max-width: 960px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Phones: the flagships keep the full-width picture; the rest get a small one with the text beside it. */
+@media (max-width: 640px) {
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .tile:not(.is-flagship) {
+    display: grid;
+    grid-template-columns: min(7.5rem, 34%) minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+  }
+  .tile:not(.is-flagship) .tile-text { padding-top: 0; }
+  .tile .btn { min-height: 44px; }
+}
