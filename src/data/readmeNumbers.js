@@ -7,8 +7,8 @@ export const readmeNumbers = {
     '53', '58', '4', '62', '14', '1,466', '2,630', '1,212', '282', '809', '620', '189', '31', '5', '1',
     '307', '404', '442', '482', '511', '269', '148', '109', '44', '42', '38', '37',
   ],
-  // github.com/Harshaaalll/sanwaad, "Results" and "Run it"
-  sanwaad: ['490', '0.93', '0.79', '29', '0.92', '0.45', '1,080', '23'],
+  // github.com/Harshaaalll/sanwaad: README "Results", and the detail in its GUIDE.md
+  sanwaad: ['1,200', '1,440', '1,080', '45%', '92%', '13%', '55%', '50%', '0.93', '0.79', '29', '23'],
   // github.com/Harshaaalll/Voice_Agent_Audit, "What it found in a real AI bot", "How it is tested", "Limits"
   'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,004', '853'],
 }
@@ -17,12 +17,12 @@ export const readmeNumbers = {
 // check-readmes.mjs lists everything newer. Move a value forward only after the site has been updated.
 export const readmeSynced = {
   regrag: '8bac157',
-  sanwaad: 'b93ee84',
+  sanwaad: '9851c23',
   'voice-agent-audit': '90f6d22',
 }
 
 // Old write-up numbers the owner has replaced. They may not appear on the site again.
 // (Projects in REWRITTEN, systemDesign.test.jsx, drop their whole old write-up.)
 export const withdrawnNumbers = {
-  sanwaad: ['1.00', '472', '0.89', '19'],
+  sanwaad: ['1.00', '472', '490', '0.89', '19'],
 }

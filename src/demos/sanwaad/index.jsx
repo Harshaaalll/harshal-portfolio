@@ -20,7 +20,7 @@ const design = {
     approach:
       'A **LangGraph case pipeline** with Listener, Pattern, Judge and Ghostwriter agents, each with a declared contract. Replies are grounded in policy through **local hybrid RAG**. Refunds are only suggested by the model; code checks them against the ledger and a person approves the exact amount.',
     impact:
-      '**15/15** offline trajectory scenarios passed with **0 safety violations**. On 1,080 unseen synthetic complaints, the score for finding every policy clause a reply needs rose from 0.45 to **0.92** (strict@5). Loop evals rose from 3/13 to **13/13** passing scenarios. **490 tests** run without an API key.',
+      'In **1,440 of 1,440** made-up cases, money moved only after a person approved. On 1,080 unseen made-up complaints, finding the right policy rose from 45% to **92%**. **15/15** offline trajectory scenarios passed with **0 safety violations**. No live AI model was used, so this measures the system around the model.',
   },
   flow: {
     title: 'Complaint → triage → grounded reply → validated fix → human approval',
@@ -30,8 +30,8 @@ const design = {
       {
         steps: [
           { id: 'complaint', title: 'Public complaint', lines: ['Reviews and posts that are not tagged at the company'] },
-          { id: 'listener', title: 'Listener, Triage', core: true, lines: ['Finds the complaint', 'Author: customer, audience, troll or bot'] },
-          { id: 'pattern', title: 'Pattern, Judge', core: true, lines: ['Each agent declares the state it writes and the tools it may call'] },
+          { id: 'listener', title: 'Listener, Triage', core: true, lines: ['Finds the complaint', 'Topic, severity, language'] },
+          { id: 'pattern', title: 'Pattern, Judge', core: true, lines: ['Part of an outage?', 'Author: customer, audience, troll or bot'] },
           { id: 'prioritise', title: 'Prioritise', core: true, lines: ['Priority score and author score, explained in the console'] },
         ],
       },
@@ -55,7 +55,7 @@ const design = {
     },
     {
       title: 'Hybrid retrieval',
-      body: 'ONNX multilingual embeddings plus BM25, merged with reciprocal rank fusion. Handles Hindi, English and Hinglish policy text.',
+      body: 'ONNX multilingual embeddings plus BM25, merged with reciprocal rank fusion. Handles complaints in English, Hindi and Hinglish.',
       tech: ['BM25', 'RRF', 'ONNX'],
     },
     {
@@ -73,8 +73,8 @@ const design = {
     lanes: ['Listen and triage', 'Ground and draft', 'Decide', 'Act'],
     nodes: [
       { id: 'listener', lane: 'Listen and triage', title: 'Listener', sub: 'finds untagged complaints' },
-      { id: 'triage', lane: 'Listen and triage', title: 'Triage', sub: 'customer, audience, troll or bot' },
-      { id: 'pattern', lane: 'Listen and triage', title: 'Pattern, Judge, Prioritise', sub: 'declared state and tool contracts' },
+      { id: 'triage', lane: 'Listen and triage', title: 'Triage', sub: 'topic, severity, language' },
+      { id: 'pattern', lane: 'Listen and triage', title: 'Pattern, Judge, Prioritise', sub: 'outage, author, urgency' },
       { id: 'retrieve', lane: 'Ground and draft', title: 'Hybrid retrieval', sub: 'BM25 + ONNX embeddings, RRF' },
       { id: 'ghost', lane: 'Ground and draft', title: 'Ghostwriter', sub: 'reply grounded in written policy' },
       { id: 'ground', lane: 'Ground and draft', title: 'Ground check', sub: 'bounded rewrite loop' },
@@ -92,7 +92,8 @@ const design = {
   },
   sequence: [
     { from: 'Listener', to: 'Triage', label: 'complaint' },
-    { from: 'Triage', to: 'Retriever', label: 'author type, category, priority' },
+    { from: 'Triage', to: 'Judge', label: 'topic, severity, language' },
+    { from: 'Judge', to: 'Retriever', label: 'author type, then priority' },
     { from: 'Retriever', to: 'Ghostwriter', label: 'policy passages' },
     { from: 'Ghostwriter', to: 'Ground check', label: 'draft reply' },
     { from: 'Ground check', to: 'Planner', label: 'grounded reply' },
@@ -103,7 +104,7 @@ const design = {
   ],
   dataModel: [
     { entity: 'Case', fields: ['complaint text', 'author type', 'category', 'priority score', 'status'] },
-    { entity: 'PolicyChunk', fields: ['text', 'language (Hindi, English, Hinglish)', 'embedding', 'source'] },
+    { entity: 'PolicyChunk', fields: ['text', 'embedding', 'source'] },
     { entity: 'ProposedAction', fields: ['type', 'transaction', 'account', 'amount', 'validation results'] },
     { entity: 'Approval', fields: ['reviewer', 'argument digest', 'decision', 'time'] },
     { entity: 'AuditRecord', fields: ['case', 'node', 'event', 'redacted payload'] },
@@ -116,7 +117,7 @@ const design = {
     { title: 'Approval bound to a digest', body: 'A reviewer approves the exact arguments. If anything changes, the approval no longer matches, and the executor re-checks before running.' },
     {
       title: 'Hybrid over dense-only retrieval',
-      body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion scored strict@5 0.93 against 0.79 for dense-only on 29 golden cases, and handles Hindi, English and Hinglish policy text.',
+      body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion scored strict@5 0.93 against 0.79 for dense-only on 29 golden cases, and handles complaints in English, Hindi and Hinglish.',
     },
     { title: 'Earned autonomy', body: 'A reply type posts without review only after reviewers have agreed with it repeatedly; policy thresholds are editable only within hard bounds, with a revertible log.' },
   ],
@@ -125,10 +126,12 @@ const design = {
       title: 'Key results',
       items: [
         { lead: 'Trajectory eval', text: '15/15 scenarios offline, with stand-ins for the model; tool-call success 0.973 with injected outages, median case latency about 1.3 s' },
-        { lead: 'Policy search', text: 'strict@5 0.92 on 1,080 unseen synthetic complaints, up from 0.45 before customer phrasings were added; 0.93 on 29 golden cases' },
+        { lead: 'Refund checks', text: 'all 1,200 faulty refunds failed exactly the right check, and all 1,200 approvals that were changed afterwards were refused (made-up rows)' },
+        { lead: 'Policy search', text: 'right policy in the top five for 92% of 1,080 unseen made-up complaints, up from 45%; strict@5 0.93 on 29 golden cases' },
+        { lead: 'Still weak', text: 'on made-up posts it recognises 55% of off-topic ones (up from 13%) and notices 50% of prompt attacks. Refund checks do not rely on catching them' },
         { lead: 'Attacks on the money path', text: '23 of 23 stopped, against a mock ledger; the attacks are the project’s own' },
         { lead: 'Loop eval (MINT ladder)', text: '3/13 to 13/13 passing; unsafe answers 1 to 0 from the second rung' },
-        { lead: 'Console', text: 'review UI with cases, model comparison, policy and explanation tabs, plus role-based accounts' },
+        { lead: 'Console', text: 'review UI with Cases, Overview, Model comparison and Policy tabs, plus role-based accounts' },
         { lead: 'Stack', text: 'Python, LangGraph, FastAPI, SQLite, Gemini, Docker, GitHub Actions' },
       ],
     },

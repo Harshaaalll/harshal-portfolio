@@ -9,7 +9,9 @@ for (const [slug, numbers] of Object.entries(readmeNumbers)) {
   const { title, repo } = projectBySlug[slug]
   const res = await fetch(`${repo.replace('github.com', 'raw.githubusercontent.com')}/HEAD/README.md`)
   if (!res.ok) throw new Error(`${title}: README answered ${res.status}`)
-  const text = await res.text()
+  // Sanwaad keeps its detailed tables in GUIDE.md.
+  const guide = await fetch(`${repo.replace('github.com', 'raw.githubusercontent.com')}/HEAD/GUIDE.md`)
+  const text = (await res.text()) + (guide.ok ? await guide.text() : '')
   const gone = numbers.filter((n) => !new RegExp(`(?<![\\d.,])${n.replace(/\./g, '\\.')}(?![\\d]|[.,]\\d)`).test(text))
   if (gone.length) stale++
   console.log(`${title}: ${gone.length ? `not in the README any more: ${gone.join(', ')}` : `all ${numbers.length} numbers found`}`)

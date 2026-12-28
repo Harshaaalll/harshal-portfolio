@@ -37,7 +37,7 @@ const isStr = (s) => typeof s === 'string' && s.trim().length > 0
 // Old write-up items and numbers deliberately dropped from a port, each with its reason.
 // Anything not listed here must still survive (see 'keeps every item and number' below).
 const RETIRED = {
-  sanwaad: { items: ['Recall@5'], numbers: withdrawnNumbers.sanwaad }, // replaced by the README's newer, larger search test
+  sanwaad: { items: ['Recall@5', 'Tests'], numbers: withdrawnNumbers.sanwaad }, // replaced by the README's newer, larger search test
   'negotiation-gate': {
     items: ['Live-call defects fixed', 'Languages, 5 clients'], // relabelled: defects pinned by checks; live for 5 lenders
     numbers: ['2,732'], // a gate line count reads as padding, not a result

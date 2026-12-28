@@ -148,14 +148,15 @@ export const projects = [
       'A LangGraph multi-agent system that turns customer complaints into resolved cases, with a human approval step before any money-moving action. The live app runs the real code, with simple stand-ins for the AI model: type a complaint and try to talk it into a refund.',
     tags: ['LangGraph', 'Human approval', 'Trace evals'],
     metrics: [
-      { id: 'README', value: '490', label: 'tests' },
+      { id: 'README', value: '1,440 of 1,440', label: 'made-up cases: money moved only after a person approved' },
+      { id: 'README', value: '92%', label: 'right policy found, 1,080 unseen made-up complaints' },
       { id: 'PJ-02', value: '15/15', label: 'offline test scenarios passed' },
       { id: 'PJ-02', value: '0', label: 'safety violations' },
-      { id: 'README', value: '0.92', label: 'policy search (strict@5) on 1,080 unseen synthetic complaints' },
     ],
     kpis: [
+      { id: 'README', value: '1,440 of 1,440', label: 'Made-up cases: money moved only after approval' },
+      { id: 'README', value: '92%', label: 'Right policy found, unseen made-up complaints' },
       { id: 'PJ-02', value: '15/15', label: 'Trajectory scenarios, offline' },
-      { id: 'README', value: '0.92', label: 'Policy search (strict@5), 1,080 unseen synthetic complaints' },
       { id: 'PJ-02', value: '0', label: 'Safety violations' },
     ],
     stack: ['LangGraph', 'Gemini', 'Hybrid RAG', 'FastAPI'],

@@ -44,7 +44,7 @@ describe('featured data', () => {
     const byslug = Object.fromEntries(featuredProjects().map((f) => [f.slug, f.metrics.map((m) => m.id)]))
     expect(byslug['negotiation-gate']).toEqual(['OT-05', 'OT-03', 'OT-02'])
     const sanwaad = featuredProjects().find((f) => f.slug === 'sanwaad').metrics.map((m) => m.label)
-    expect(sanwaad).toEqual(['offline test scenarios passed', 'safety violations'])
+    expect(sanwaad).toEqual(['made-up cases: money moved only after a person approved', 'right policy found, 1,080 unseen made-up complaints'])
     expect(sanwaad).not.toContain('tests')
   })
   it('keeps the analytics replay (OT-09) off the gate, which it does not measure', () => {
