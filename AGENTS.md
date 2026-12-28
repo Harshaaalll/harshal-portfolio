@@ -38,6 +38,9 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
 - Vite 8, React 19 (JSX), react-router 7, plain CSS with tokens in `src/styles/tokens.css`, light/dark via
   `html[data-theme]`. three.js is used only for the 3D desk hero (`src/components/three`).
 - Commands: `npm run dev`, `npm run build`, `npx vitest run --maxWorkers=2`, `npm run lint`.
+- GitHub runs tests, lint, build and `npm audit` on every push to `main` (`.github/workflows/checks.yml`), then
+  `scripts/smoke.mjs` checks the live site. Vercel does not wait for it, so still run the checks before pushing.
+- `src/lib/siteFiles.js` writes `robots.txt`, `sitemap.xml` and `llms.txt` at build time from the project list.
 - Before a push, run `node scripts/check-readmes.mjs`: it checks the site numbers against the GitHub READMEs.
   It also lists commits made in CiteClause, Sanwaad and Voice Agent Audit since the last sync. Bring the pages in line
   with them (only what their GitHub `main` publishes), then move `readmeSynced` in `src/data/readmeNumbers.js` forward.
@@ -60,6 +63,8 @@ Done and pushed:
 - 3D desk hero with a still image for phones and slow laptops.
 - Flagship demos open on a replay, with agent call rows and small state motion.
 - Stoop-inspired feel: springy presses, floating solid nav pill, smoother reveals, tighter headings.
+- Phones only (640 px and under): "Try my work here" on Home, small working cards (`TryHere.jsx`, `TryCards.jsx`).
+  Harshal wants the laptop version left as it is. Ideas came from expokit.in.
 - A hand-drawn SVG ginger kitten (`src/components/motion/Kitten.jsx`, `kitten.css`, `src/lib/kitten.js`) follows
   the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
 - Lifelike moving project pictures (`src/covers`, shared materials in `Frame.jsx`). `src/lib/motion/clock.js` moves only

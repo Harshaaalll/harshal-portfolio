@@ -5,6 +5,7 @@ import Hero from '../components/Hero.jsx'
 import ExperienceBrief from '../components/ExperienceBrief.jsx'
 import Footer from '../components/Footer.jsx'
 import StartHere from '../components/motion/StartHere.jsx'
+import TryHere from '../components/motion/TryHere.jsx'
 import CompanyNote from '../components/motion/CompanyNote.jsx'
 import NowBuilding from '../components/reel/NowBuilding.jsx'
 import { movedTo } from '../lib/pages.js'
@@ -22,6 +23,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <CompanyNote />
         <Hero />
+        <TryHere />
         <ExperienceBrief />
         <StartHere more />
       </main>
