@@ -2,7 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { featuredProjects } from '../data/featured.js'
 import { projectBySlug } from '../data/projects.js'
 import { topics } from '../data/topics.js'
-import ProjectCover from './ProjectCover.jsx'
+import { CoverLink } from './ProjectCover.jsx'
 import { NewTab, originLine } from './motion/StartHere.jsx'
 import './ProjectsSection.css'
 
@@ -25,11 +25,7 @@ function ProjectTile({ project: p }) {
   const demo = `/projects/${p.slug}`
   return (
     <li className={flagship ? 'tile is-flagship' : 'tile'}>
-      {/* The picture is a bigger target for the same link, so keyboards and screen readers skip it.
-          preventDefault on press keeps a mouse click from focusing a hidden link. */}
-      <Link className="tile-cover" to={demo} tabIndex={-1} aria-hidden="true" onMouseDown={(e) => e.preventDefault()}>
-        <ProjectCover project={p} />
-      </Link>
+      <CoverLink project={p} />
       <div className="tile-text">
         <h2 className="tile-title">{p.title}</h2>
         {origin && <p className="tile-origin">{origin}</p>}

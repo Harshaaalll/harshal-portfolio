@@ -58,6 +58,8 @@ Done and pushed:
 - Stoop-inspired feel: springy presses, floating solid nav pill, smoother reveals, tighter headings.
 - A hand-drawn SVG ginger kitten (`src/components/motion/Kitten.jsx`, `kitten.css`, `src/lib/kitten.js`) follows
   the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
+- Lifelike moving project pictures (`src/covers`, shared materials in `Frame.jsx`). `src/lib/motion/clock.js` moves only
+  the ones on screen, 20 times a second; keep blur filters out of them, they are slow.
 - New one-page résumé PDF (`public/resume.pdf`), built from the fact bank.
 - Removed: the metric grains animation and the "Say hello" marquee.
 

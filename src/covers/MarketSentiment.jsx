@@ -1,5 +1,6 @@
-import { Cover, ACCENT_LIGHT, CREAM, NIGHT_2 } from './Frame.jsx'
+import { Cover, mat, ACCENT_LIGHT, CREAM } from './Frame.jsx'
 
+const ID = 'market-sentiment'
 const A = ACCENT_LIGHT.amber
 const UP = '#62c592'
 const DN = '#e9806e'
@@ -19,13 +20,14 @@ const arc = (r, a0, a1) => {
 
 export default function MarketSentimentCover() {
   return (
-    <Cover id="market-sentiment" accent="amber" dark title={['Market', 'Sentiment']} sub="Headlines, scored" size={66} css={css}>
+    <Cover id={ID} accent="amber" dark title={['Market', 'Sentiment']} sub="Headlines, scored" size={66} css={css}>
       <defs>
         <clipPath id="cv-market-sentiment-clip">
           <rect x="336" y="96" width="276" height="232" />
         </clipPath>
       </defs>
-      <rect x="0" y="54" width="640" height="28" fill={NIGHT_2} />
+      <rect x="0" y="51" width="640" height="34" fill={mat(ID, 'bezel')} />
+      <rect x="0" y="55" width="640" height="26" fill="#070b0e" />
       <g className="tape">
         {Array.from({ length: 16 }, (_, i) => {
           const m = MOOD[i % 6]
@@ -38,14 +40,24 @@ export default function MarketSentimentCover() {
           )
         })}
       </g>
+      {/* a dial in a steel rim */}
+      <ellipse cx="176" cy="240" rx="136" ry="15" fill={mat(ID, 'shadow')} />
+      <path d="M46 220 a124 124 0 0 1 248 0 v8 a8 8 0 0 1 -8 8 h-232 a8 8 0 0 1 -8 -8 z" fill={mat(ID, 'steel')} />
+      <path d="M53 220 a117 117 0 0 1 234 0 v6 a4 4 0 0 1 -4 4 h-226 a4 4 0 0 1 -4 -4 z" fill={mat(ID, 'glass')} />
       <path d={arc(100, Math.PI, Math.PI * 0.62)} stroke={DN} strokeWidth="16" fill="none" />
       <path d={arc(100, Math.PI * 0.6, Math.PI * 0.4)} stroke={A} strokeWidth="16" fill="none" />
       <path d={arc(100, Math.PI * 0.38, 0)} stroke={UP} strokeWidth="16" fill="none" />
+      <path d={arc(105, Math.PI, 0)} stroke="#fff" strokeOpacity=".28" strokeWidth="4" fill="none" />
+      <path d={arc(94, Math.PI, 0)} stroke="#000" strokeOpacity=".28" strokeWidth="4" fill="none" />
       <path d={arc(78, Math.PI, 0)} stroke={CREAM} strokeOpacity=".2" strokeWidth="1.5" strokeDasharray="2 6" fill="none" />
       <g className="needle">
-        <path d="M166 220 L170 136 L174 220Z" fill={CREAM} />
+        <path d="M169 224 L174 140 L179 224Z" fill="#000" opacity=".4" />
+        <path d="M165 222 L170 132 L175 222Z" fill={mat(ID, 'tube')} />
+        <path d="M170 132 L175 222 H170Z" fill="#000" opacity=".25" />
       </g>
-      <circle cx="170" cy="220" r="10" fill={CREAM} />
+      <circle cx="170" cy="220" r="14" fill={mat(ID, 'knob')} />
+      <circle cx="170" cy="220" r="5" fill={mat(ID, 'metal')} />
+      <path d="M72 176 a104 104 0 0 1 70 -58 a150 150 0 0 0 -70 58z" fill="#fff" opacity=".12" />
       <g clipPath="url(#cv-market-sentiment-clip)">
         <g className="feed">
           {Array.from({ length: 12 }, (_, i) => {
@@ -54,11 +66,14 @@ export default function MarketSentimentCover() {
             const c = m > 0 ? UP : m < 0 ? DN : A
             return (
               <g key={i}>
-                <rect x="336" y={y} width="276" height="50" rx="8" fill={NIGHT_2} stroke={CREAM} strokeOpacity=".12" />
-                <rect x="336" y={y} width="4" height="50" fill={c} />
+                <rect x="336" y={y + 3} width="276" height="49" rx="8" fill="#05080a" />
+                <rect x="336" y={y} width="276" height="49" rx="8" fill={mat(ID, 'bezel')} />
+                <rect x="337" y={y + 1} width="274" height="47" rx="7" fill={mat(ID, 'glass')} />
+                <rect x="341" y={y + 8} width="4" height="33" rx="2" fill={c} />
                 <rect x="352" y={y + 13} width={[150, 120, 170, 136, 110, 160][i % 6]} height="7" rx="3" fill={CREAM} opacity=".85" />
                 <rect x="352" y={y + 29} width={[100, 130, 84, 116, 140, 96][i % 6]} height="4" rx="2" fill={CREAM} opacity=".35" />
-                <circle cx="586" cy={y + 25} r="12" fill={c} opacity=".2" />
+                <circle cx="586" cy={y + 25} r="14" fill={mat(ID, 'metal')} />
+                <circle cx="586" cy={y + 25} r="11.5" fill="#0b1014" />
                 <path d={m > 0 ? `M580 ${y + 29} l6 -9 l6 9z` : m < 0 ? `M580 ${y + 21} l6 9 l6 -9z` : `M579 ${y + 25} h14`} fill={c} stroke={c} strokeWidth={m ? 0 : 3} />
               </g>
             )

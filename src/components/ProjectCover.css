@@ -1,0 +1,5 @@
+/* The project picture used as a link, on Home and on Projects. */
+.tile-cover { display: block; border-radius: var(--radius-ctl); }
+/* Paused here and moved along by lib/motion/clock.js, only while on screen: twenty pictures at full speed kept
+   the page busy. Reduced motion stops them all (Frame.jsx). */
+.tile-cover * { animation-play-state: paused !important; }

@@ -1,5 +1,6 @@
-import { Cover, ACCENT, INK } from './Frame.jsx'
+import { Cover, Pin, mat, ACCENT, INK } from './Frame.jsx'
 
+const ID = 'medical-bill-ocr'
 const A = ACCENT.rose
 const BADGES = [80, 150, 220, 290]
 const AT = BADGES.map((y) => Math.round(((y - 50) / 310) * 70))
@@ -23,9 +24,14 @@ zig += 'Z'
 export default function MedicalBillOcrCover() {
   const rows = [118, 138, 158, 178, 198, 218, 238]
   return (
-    <Cover id="medical-bill-ocr" accent="rose" title={['Medical', 'Bill OCR']} sub="Scan, then screen" size={66} css={css}>
-      <path d={zig} fill={INK} opacity=".12" transform="translate(6 7)" />
-      <path d={zig} fill="#fffdf8" stroke={INK} strokeOpacity=".25" />
+    <Cover id={ID} accent="rose" title={['Medical', 'Bill OCR']} sub="Scan, then screen" size={66} css={css}>
+      <ellipse cx="444" cy="356" rx="100" ry="16" fill={mat(ID, 'shadow')} />
+      <path d={zig} fill="#000" opacity=".16" transform="translate(7 6)" />
+      <path d={zig} fill="#cfc4ad" transform="translate(2 2.5)" />
+      <path d={zig} fill={mat(ID, 'paper')} stroke="#a99d84" strokeWidth=".8" />
+      {/* the paper bends a little, so the light falls in bands */}
+      <path d="M362 150 H512 V200 H362 Z" fill="#000" opacity=".025" />
+      <path d="M362 96 H512 V112 H362 Z M362 240 H512 V262 H362 Z" fill="#fff" opacity=".6" />
       <rect x="402" y="58" width="70" height="9" rx="2" fill={INK} opacity=".8" />
       <rect x="414" y="74" width="46" height="4" rx="2" fill={INK} opacity=".35" />
       <path d="M376 96 H498 M376 262 H498" stroke={INK} strokeOpacity=".4" strokeDasharray="3 3" />
@@ -40,19 +46,22 @@ export default function MedicalBillOcrCover() {
       <rect x="458" y="278" width="38" height="7" rx="2" fill={INK} opacity=".85" />
       <rect x="378" y="302" width="118" height="22" fill="url(#cv-medical-bill-ocr-dots)" opacity=".5" />
       <g className="scan">
-        <rect x="348" y="46" width="178" height="8" fill={A} opacity=".25" />
-        <rect x="348" y="49" width="178" height="2.5" fill={A} filter="url(#cv-medical-bill-ocr-glow)" />
+        <rect x="352" y="36" width="170" height="28" fill={A} opacity=".1" />
+        <rect x="350" y="44" width="174" height="12" rx="6" fill={A} opacity=".22" />
+        <rect x="346" y="48.5" width="182" height="3" rx="1.5" fill="#ff5d7a" />
       </g>
       {BADGES.map((y, n) => (
         <g key={y} transform={`translate(578 ${y})`}>
           <path d={`M-52 0 H-26`} stroke={A} strokeOpacity=".5" strokeDasharray="2 4" strokeWidth="2" />
-          <rect x="-24" y="-24" width="48" height="48" rx="12" fill="#fffdf8" stroke={INK} strokeOpacity=".35" strokeWidth="2" />
+          <ellipse cx="3" cy="25" rx="32" ry="9" fill={mat(ID, 'shadow')} />
+          <rect x="-26" y="-26" width="52" height="52" rx="14" fill={mat(ID, 'steel')} />
+          <rect x="-23" y="-23" width="46" height="46" rx="11.5" fill={mat(ID, 'paper')} />
           <path d={ICONS[n]} fill="none" stroke={INK} strokeOpacity=".55" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
           <g className={`b${n}`}>
-            <rect x="-24" y="-24" width="48" height="48" rx="12" fill={A} />
+            <rect x="-23" y="-23" width="46" height="46" rx="11.5" fill={mat(ID, 'acc')} />
+            <rect x="-19" y="-21" width="38" height="16" rx="8" fill={mat(ID, 'gloss')} opacity=".6" />
             <path d={ICONS[n]} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx="20" cy="-20" r="10" fill={INK} />
-            <path d="M15 -20 l4 4 l6 -7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+            <g transform="translate(20 -20) scale(.72)"><Pin id={ID} /></g>
           </g>
         </g>
       ))}

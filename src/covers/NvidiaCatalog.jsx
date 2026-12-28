@@ -1,7 +1,8 @@
-import { Cover, ACCENT, INK, PAPER_2 } from './Frame.jsx'
+import { Cover, Paper, mat, ACCENT, INK } from './Frame.jsx'
 
 // Datasheet pages on the left feed a catalog grid on the right; cells fill in one by one,
 // each with a small source pin, and one cell gets a flag.
+const ID = 'nvidia-catalog'
 const A = ACCENT.teal
 const COLS = [356, 418, 480, 542]
 const ROWS = [84, 116, 148, 180]
@@ -22,39 +23,49 @@ ${CELLS.map((c) => cell(c.n)).join('\n')}
 
 export default function NvidiaCatalogCover() {
   return (
-    <Cover id="nvidia-catalog" accent="teal" title={['Marketplace', 'Catalog']} sub="Every cell sourced" size={78} css={css}>
+    <Cover id={ID} accent="teal" title={['Marketplace', 'Catalog']} sub="Every cell sourced" size={78} css={css}>
       {[0, 1, 2].map((i) => (
-        <g key={i} transform={`translate(${46 + i * 22} ${44 + i * 14})`}>
-          <rect width="150" height="150" rx="6" fill="#fffaf0" stroke={INK} strokeOpacity=".25" />
+        <g key={i} transform={`translate(${46 + i * 22} ${52 + i * 12})`}>
+          <Paper id={ID} x={0} y={0} w={150} h={150} />
           <rect x="14" y="16" width="90" height="9" rx="3" fill={INK} opacity=".7" />
           {[40, 54, 68].map((y) => (
             <rect key={y} x="14" y={y} width="118" height="5" rx="2.5" fill={INK} opacity=".22" />
           ))}
           {[86, 102, 118].map((y) => (
             <g key={y}>
-              <rect x="14" y={y} width="50" height="10" fill={PAPER_2} />
-              <rect x="70" y={y} width="62" height="10" fill={PAPER_2} opacity=".6" />
+              <rect x="14" y={y} width="50" height="10" fill="#cbbfa8" />
+              <rect x="70" y={y} width="62" height="10" fill="#cbbfa8" opacity=".55" />
             </g>
           ))}
         </g>
       ))}
-      <rect className="scan" x="90" y="100" width="150" height="3" fill={A} opacity=".55" />
+      <g className="scan">
+        <rect x="88" y="94" width="154" height="16" rx="8" fill={A} opacity=".16" />
+        <rect x="90" y="100" width="150" height="3" rx="1.5" fill={A} opacity=".8" />
+      </g>
       <path className="flow" d="M250 150 C 290 150, 300 130, 336 130" stroke={A} strokeWidth="2.5" fill="none" />
-      <rect x="336" y="64" width="268" height="150" rx="8" fill="#fffaf0" stroke={INK} strokeOpacity=".3" />
-      <rect x="336" y="64" width="268" height="16" rx="8" fill={A} opacity=".85" />
+      {/* the catalog, on a tablet */}
+      <ellipse cx="474" cy="228" rx="160" ry="16" fill={mat(ID, 'shadow')} />
+      <rect x="324" y="52" width="292" height="174" rx="15" fill={mat(ID, 'bezel')} />
+      <rect x="325" y="53" width="290" height="172" rx="14" fill="none" stroke="#fff" strokeOpacity=".3" />
+      <rect x="336" y="64" width="268" height="150" rx="4" fill={mat(ID, 'paper')} />
+      <path d="M336 80 v-12 a4 4 0 0 1 4 -4 h260 a4 4 0 0 1 4 4 v12 z" fill={mat(ID, 'acc')} />
       {COLS.map((x) => (
         <path key={x} d={`M${x - 4} 80 V214`} stroke={INK} strokeOpacity=".1" />
       ))}
       {CELLS.map(({ x, y, n }) => (
         <g key={n} className={`k${n}`}>
           <rect x={x + 4} y={y + 4} width="40" height="8" rx="3" fill={INK} opacity=".55" />
-          <circle cx={x + 50} cy={y + 8} r="3.2" fill={A} />
+          <circle cx={x + 50} cy={y + 8} r="4" fill={mat(ID, 'accBall')} />
         </g>
       ))}
       <g transform="translate(556 142)">
         <g className="a flag">
-          <path d="M0 0 V22" stroke="#b23b3b" strokeWidth="2.5" />
-          <path d="M0 0 H16 L12 6 L16 12 H0 Z" fill="#c2546f" />
+          <ellipse cx="4" cy="26" rx="14" ry="4" fill={mat(ID, 'shadow')} />
+          <path d="M0 -3 V26" stroke="#6b757c" strokeWidth="3" strokeLinecap="round" />
+          <path d="M-.6 -3 V26" stroke="#fff" strokeOpacity=".6" />
+          <path d="M1 -2 C 8 -6, 14 2, 22 -2 L18 6 L22 13 C 14 17, 8 9, 1 13 Z" fill="#c23f4f" />
+          <path d="M1 -2 C 8 -6, 14 2, 22 -2 L20 2 C 14 6, 8 -2, 1 2 Z" fill="#fff" opacity=".3" />
         </g>
       </g>
     </Cover>

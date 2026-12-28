@@ -104,6 +104,17 @@ describe('StartHere', () => {
     expect(out).toContain('class="start-grid"')
   })
 
+  it('on Home gives each card its picture, linked to the demo and hidden from keyboards and screen readers', () => {
+    const covers = render({ more: true }).match(/<a [^>]*class="tile-cover"[^>]*>/g)
+    expect(covers).toHaveLength(4)
+    covers.forEach((c, i) => {
+      expect(c).toContain(`href="/projects/${featured[i].slug}"`)
+      expect(c).toContain('tabindex="-1"')
+      expect(c).toContain('aria-hidden="true"')
+    })
+    expect(html).not.toContain('tile-cover')
+  })
+
   it('puts the secondary links in one row: System design, Code, then Live app', () => {
     const rows = [...decode(html).matchAll(/<span class="start-more">([\s\S]*?)<\/span><\/div><\/li>/g)].map((m) =>
       [...m[1].matchAll(/<a [^>]*>([^<]+)</g)].map((a) => a[1].trim()),

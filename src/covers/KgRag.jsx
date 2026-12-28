@@ -1,5 +1,6 @@
-import { Cover, ACCENT_LIGHT, CREAM } from './Frame.jsx'
+import { Cover, mat, ACCENT_LIGHT } from './Frame.jsx'
 
+const ID = 'kg-rag'
 const A = ACCENT_LIGHT.rose
 const N = [
   [420, 170], [300, 100], [330, 222], [524, 92], [562, 206], [476, 292],
@@ -22,8 +23,8 @@ const css = `
 export default function KgRagCover() {
   const seg = PATH.slice(1).map((b, i) => [PATH[i], b])
   return (
-    <Cover id="kg-rag" accent="rose" dark title={['Knowledge', 'Graph RAG']} sub="Cases as a graph" size={66} css={css}>
-      <g stroke={CREAM} strokeOpacity=".18" strokeWidth="1.5">
+    <Cover id={ID} accent="rose" dark title={['Knowledge', 'Graph RAG']} sub="Cases as a graph" size={66} css={css}>
+      <g stroke="#46525a" strokeWidth="4" strokeLinecap="round">
         {E.map(([a, b]) => (
           <line key={`${a}-${b}`} x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} />
         ))}
@@ -31,7 +32,7 @@ export default function KgRagCover() {
       <g fill="none" stroke={A} strokeLinecap="round">
         {seg.map(([a, b], i) => (
           <g key={i}>
-            <line x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} strokeWidth="2.5" strokeOpacity=".5" />
+            <line x1={N[a][0]} y1={N[a][1]} x2={N[b][0]} y2={N[b][1]} strokeWidth="5" strokeOpacity=".45" />
             <line
               className="pulse"
               pathLength="100"
@@ -40,7 +41,7 @@ export default function KgRagCover() {
               x2={N[b][0]}
               y2={N[b][1]}
               strokeWidth="5"
-              filter="url(#cv-kg-rag-glow)"
+              stroke="#ffd9e1"
               style={{ animationDelay: `${i * 0.8}s` }}
             />
           </g>
@@ -52,15 +53,21 @@ export default function KgRagCover() {
         return (
           <g key={i} transform={`translate(${x} ${y})`}>
             {lit && <circle className="a halo" r="20" fill={A} style={{ animationDelay: `${k * 0.8}s` }} />}
+            <ellipse cx="4" cy={i === 0 ? 22 : 15} rx={i === 0 ? 28 : 19} ry={i === 0 ? 11 : 8} fill={mat(ID, 'shadow')} />
             {i === 0 ? (
               <g className="a core">
-                <circle r="17" fill={A} filter="url(#cv-kg-rag-glow)" />
-                <path d="M-8 -4 h16 M0 -9 v16 M-8 -4 l-4 8 h8 z M8 -4 l-4 8 h8 z" stroke="#12181c" strokeWidth="2" fill="none" strokeLinejoin="round" />
+                <circle r="25" fill={mat(ID, 'steel')} />
+                <circle r="22" fill={mat(ID, 'accBall')} />
+                <path d="M-9 -5 h18 M0 -11 v20 M-6 9 h12 M-9 -5 l-5 9 h10 z M9 -5 l-5 9 h10 z" stroke="#fff6f0" strokeWidth="2.2" fill="none" strokeLinejoin="round" strokeLinecap="round" />
+                <path d="M-15 -8 a17 17 0 0 1 14 -9" stroke="#fff" strokeOpacity=".65" strokeWidth="3" fill="none" strokeLinecap="round" />
               </g>
             ) : (
               <g>
-                <rect x="-8" y="-10" width="16" height="20" rx="2" fill={lit ? A : '#26323a'} stroke={lit ? 'none' : CREAM} strokeOpacity=".4" />
-                <path d="M-4 -4 h8 M-4 0 h8 M-4 4 h5" stroke={lit ? '#12181c' : CREAM} strokeOpacity={lit ? 1 : 0.5} strokeWidth="1.5" />
+                <circle r="15" fill={lit ? mat(ID, 'accBall') : mat(ID, 'metal')} />
+                <circle r="14.4" fill="none" stroke="#fff" strokeOpacity=".22" />
+                <path d="M-5 -7 h7 l4 4 v10 h-11 z" fill={lit ? '#fff6f0' : '#c5cdd2'} />
+                <path d="M-2.5 -1 h5 M-2.5 3 h5" stroke={lit ? '#7a2a3f' : '#3a444b'} strokeWidth="1.5" />
+                <path d="M-10 -5 a11 11 0 0 1 7 -6" stroke="#fff" strokeOpacity=".6" strokeWidth="2" fill="none" strokeLinecap="round" />
               </g>
             )}
           </g>

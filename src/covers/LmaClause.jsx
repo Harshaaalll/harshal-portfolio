@@ -1,5 +1,6 @@
-import { Cover, Lines, ACCENT, INK, PAPER_2 } from './Frame.jsx'
+import { Cover, Lines, Paper, mat, ACCENT, INK } from './Frame.jsx'
 
+const ID = 'lma-clause'
 const A = ACCENT.blue
 const PARAS = [70, 128, 186, 244, 302]
 const HIT = [1, 3, 4]
@@ -14,12 +15,15 @@ const css = `
 
 export default function LmaClauseCover() {
   return (
-    <Cover id="lma-clause" accent="blue" title={['LMA Clause', 'Finder']} sub="Clauses worth review" size={66} css={css}>
+    <Cover id={ID} accent="blue" title={['LMA Clause', 'Finder']} sub="Clauses worth review" size={66} css={css}>
+      <defs>
+        <radialGradient id="cv-lma-clause-lens-shade"><stop offset=".62" stopColor="#6f9ccb" stopOpacity="0" /><stop offset="1" stopColor="#2f5f95" stopOpacity=".42" /></radialGradient>
+      </defs>
       <g transform="rotate(-4 470 220)">
-        <rect x="384" y="40" width="190" height="360" rx="3" fill={PAPER_2} stroke={INK} strokeOpacity=".2" />
+        <Paper id={ID} x={384} y={40} w={190} h={372} />
       </g>
       <g transform="rotate(2 500 220)">
-        <rect x="420" y="34" width="190" height="372" rx="3" fill="#fdfbf6" stroke={INK} strokeOpacity=".25" />
+        <Paper id={ID} x={420} y={34} w={190} h={388} />
         {PARAS.map((y, i) => {
           const k = HIT.indexOf(i)
           return (
@@ -28,7 +32,8 @@ export default function LmaClauseCover() {
                 <>
                   <rect className="a hl" x="432" y={y - 4} width="166" height="52" rx="3" fill={A} opacity=".18" style={{ animationDelay: `${k * 0.7}s` }} />
                   <g className="flag" style={{ animationDelay: `${k * 0.7}s` }}>
-                    <path d={`M610 ${y + 2} h18 l-6 8 l6 8 h-18 z`} fill={A} />
+                    <path d={`M607 ${y + 5} h22 l-6 8 l6 8 h-22 z`} fill="#000" opacity=".2" />
+                    <path d={`M606 ${y + 2} h22 l-6 8 l6 8 h-22 z`} fill={mat(ID, 'acc')} />
                   </g>
                 </>
               )}
@@ -39,8 +44,15 @@ export default function LmaClauseCover() {
         })}
       </g>
       <g className="lens">
-        <path d="M318 196 L380 246" stroke={INK} strokeWidth="14" strokeLinecap="round" />
-        <circle cx="262" cy="148" r="80" fill="#fdfbf6" stroke={INK} strokeWidth="7" />
+        <ellipse cx="282" cy="172" rx="100" ry="92" fill={mat(ID, 'shadow')} />
+        <g transform="translate(320 200) rotate(40)">
+          <rect x="-6" y="-7" width="26" height="14" fill={mat(ID, 'steel')} />
+          <rect x="16" y="-11" width="86" height="22" rx="10" fill={mat(ID, 'dark')} />
+          <rect x="22" y="-8" width="74" height="5" rx="2.5" fill="#fff" opacity=".35" />
+        </g>
+        <circle cx="262" cy="148" r="84" fill={mat(ID, 'steel')} />
+        <circle cx="262" cy="148" r="77.5" fill="#3b444a" />
+        <circle cx="262" cy="148" r="76" fill="#fffef9" />
         <clipPath id="cv-lma-clause-lens">
           <circle cx="262" cy="148" r="76" />
         </clipPath>
@@ -50,7 +62,8 @@ export default function LmaClauseCover() {
           <Lines x={196} y={124} w={140} n={4} gap={16} h={7} fill={INK} opacity=".6" />
           <rect x="186" y="118" width="5" height="60" fill={A} />
         </g>
-        <path d="M212 92 a70 70 0 0 1 40 -14" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" opacity=".8" />
+        <circle cx="262" cy="148" r="76" fill={mat(ID, 'lens-shade')} />
+        <path d="M203 118 a66 66 0 0 1 46 -34 a90 90 0 0 0 -46 34z" fill="#fff" opacity=".9" />
       </g>
     </Cover>
   )

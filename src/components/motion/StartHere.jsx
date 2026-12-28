@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom'
 import { featuredProjects } from '../../data/featured.js'
 import { proofLines } from '../../data/proofLines.js'
 import { statusOf } from '../../demos/registry.js'
+import { CoverLink } from '../ProjectCover.jsx'
 import { stagger } from '../../lib/motion/index.js'
 import './StartHere.css'
 
@@ -36,7 +37,7 @@ export function NewTab({ href, children, hint = ' (opens in a new tab)' }) {
 
 /**
  * On Projects: with the projector (`stage`), the page head doing the talking (`intro={false}`).
- * On Home: two columns of cards and a link to every project (`more`).
+ * On Home: two columns of cards, each with its picture, and a link to every project (`more`).
  */
 export default function StartHere({ stage, intro = true, more = false }) {
   const items = featuredProjects()
@@ -68,6 +69,7 @@ export default function StartHere({ stage, intro = true, more = false }) {
                   onFocus={pick}
                   onClick={pick}
                 >
+                  {!stage && hasDemo && <CoverLink project={p} />}
                   <h3 className="start-title">{p.title}</h3>
                   {origin && <p className="start-origin">{origin}</p>}
                   <p className="start-role">{p.role}</p>

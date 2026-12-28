@@ -1,5 +1,6 @@
-import { Cover, ACCENT_LIGHT, CREAM, NIGHT_2 } from './Frame.jsx'
+import { Cover, Screen, mat, ACCENT_LIGHT, CREAM } from './Frame.jsx'
 
+const ID = 'autotransflow'
 const A = ACCENT_LIGHT.violet
 const R = [1, 0.9, 0.96, 0.72, 0.88]
 const css = `
@@ -48,9 +49,8 @@ const box = { fill: 'none', stroke: A, strokeOpacity: 0.55, strokeDasharray: '5 
 
 export default function AutotransflowCover() {
   return (
-    <Cover id="autotransflow" accent="violet" dark title="AutoTransFlow" sub="Layout stays put" size={66} css={css}>
-      <rect x="116" y="64" width="490" height="232" rx="6" fill="#000" opacity=".35" />
-      <rect x="110" y="58" width="490" height="232" rx="6" fill={NIGHT_2} stroke={CREAM} strokeOpacity=".2" />
+    <Cover id={ID} accent="violet" dark title="AutoTransFlow" sub="Layout stays put" size={66} css={css}>
+      <Screen id={ID} x={110} y={62} w={490} h={228} edge={10}>
       <rect x="126" y="72" width="458" height="34" rx="3" {...box} />
       <Txt x={138} y={92} w={220} n={1} />
       <rect x="126" y="116" width="214" height="160" rx="3" {...box} />
@@ -66,9 +66,15 @@ export default function AutotransflowCover() {
         </g>
       ))}
       <rect x="356" y="210" width="228" height="66" rx="3" {...box} />
-      <path d="M372 266 l40 -34 l26 20 l22 -14 l40 28z" fill={A} opacity=".35" />
-      <circle cx="540" cy="232" r="9" fill={A} opacity=".5" />
-      <rect className="sweep" x="110" y="58" width="3" height="232" fill={A} filter="url(#cv-autotransflow-glow)" />
+      <path d="M372 270 l40 -40 l26 22 l22 -16 l44 34z" fill={mat(ID, 'acc')} opacity=".8" />
+      <path d="M412 230 l26 22 l-14 18 h-20 z" fill="#000" opacity=".22" />
+      <circle cx="544" cy="230" r="10" fill={mat(ID, 'accBall')} />
+      <g className="sweep">
+        <rect x="98" y="62" width="27" height="228" fill={A} opacity=".1" />
+        <rect x="105" y="62" width="13" height="228" fill={A} opacity=".2" />
+        <rect x="110" y="62" width="3" height="228" fill="#efeaff" />
+      </g>
+      </Screen>
     </Cover>
   )
 }

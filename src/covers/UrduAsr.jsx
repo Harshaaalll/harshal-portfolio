@@ -1,5 +1,6 @@
-import { Cover, ACCENT_LIGHT, CREAM } from './Frame.jsx'
+import { Cover, Paper, Screen, mat, ACCENT, ACCENT_LIGHT, INK } from './Frame.jsx'
 
+const ID = 'urdu-asr'
 const A = ACCENT_LIGHT.violet
 // Abstract right-to-left script: connected bowls with ascenders and dots (not real words).
 function word(x, y, n, seed) {
@@ -46,33 +47,44 @@ const css = `
 export default function UrduAsrCover() {
   const bars = Array.from({ length: 22 }, (_, i) => 10 + 90 * Math.abs(Math.sin(i * 0.7) * Math.sin(i * 0.23 + 0.6)))
   return (
-    <Cover id="urdu-asr" accent="violet" dark title={['Multilingual', 'ASR']} sub="Speech to script" size={62} css={css}>
-      {bars.map((h, i) => (
-        <rect
-          key={i}
-          className="a bar"
-          x={44 + i * 8.5}
-          y={150 - h / 2}
-          width="5"
-          height={h}
-          rx="2.5"
-          fill={i % 5 === 2 ? A : CREAM}
-          opacity=".85"
-          style={{ animationDelay: `${(i % 7) * -0.17}s` }}
-        />
+    <Cover id={ID} accent="violet" dark title={['Multilingual', 'ASR']} sub="Speech to script" size={62} css={css}>
+      <defs>
+        <linearGradient id="ua-white" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#8d959b" />
+        </linearGradient>
+      </defs>
+      {/* the recording, on a pocket recorder */}
+      <Screen id={ID} x={44} y={86} w={186} h={118}>
+        {bars.map((h, i) => (
+          <rect
+            key={i}
+            className="a bar"
+            x={51 + i * 8}
+            y={145 - h / 2}
+            width="4.8"
+            height={h}
+            rx="2.4"
+            fill={i % 5 === 2 ? mat(ID, 'acc') : 'url(#ua-white)'}
+            style={{ animationDelay: `${(i % 7) * -0.17}s` }}
+          />
+        ))}
+        <circle cx="56" cy="97" r="4" fill="#e5584d" />
+        <circle cx="54.8" cy="95.6" r="1.3" fill="#fff" opacity=".8" />
+      </Screen>
+      {[250, 262, 274].map((x, i) => (
+        <path key={x} className="chev" d={`M${x} 133 l9 12 l-9 12`} fill="none" stroke={A} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: `${i * 0.2}s` }} />
       ))}
-      {[238, 252, 266].map((x, i) => (
-        <path key={x} className="chev" d={`M${x} 136 l10 14 l-10 14`} fill="none" stroke={A} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" style={{ animationDelay: `${i * 0.2}s` }} />
-      ))}
-      <path d="M296 248 H608" stroke={CREAM} strokeOpacity=".12" />
-      <g fill="none" stroke={CREAM} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+      {/* the same words, written out in ink */}
+      <Paper id={ID} x={298} y={62} w={318} h={184} />
+      {[122, 178, 234].map((y) => <path key={y} d={`M310 ${y} H604`} stroke="#8fa3b5" strokeOpacity=".45" />)}
+      <g fill="none" stroke={INK} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
         {WORDS.map((w, i) => (
           <path key={i} className="w" pathLength="1" d={w.d} style={{ animationDelay: `${(i * 0.45).toFixed(2)}s` }} />
         ))}
       </g>
-      <g fill={A}>
+      <g fill={ACCENT.violet}>
         {WORDS.flatMap((w) => w.dots).map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="3" />
+          <circle key={i} cx={x} cy={y} r="3.2" />
         ))}
       </g>
     </Cover>

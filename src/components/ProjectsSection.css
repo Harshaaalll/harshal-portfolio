@@ -13,9 +13,6 @@
   gap: var(--s-8) var(--s-6);
 }
 .tile { min-width: 0; }
-.tile-cover { display: block; border-radius: var(--radius-ctl); }
-/* Still pictures: twenty looping covers kept the page busy while idle. Each shows complete without motion. */
-.tile-cover * { animation: none !important; }
 .tile-text { display: grid; gap: var(--s-1); padding-top: var(--s-3); min-width: 0; }
 .tile-title { font-size: 1.15rem; font-weight: 500; line-height: 1.25; letter-spacing: 0; }
 .tile-role { color: var(--muted); }
@@ -36,5 +33,7 @@
     align-items: start;
   }
   .tile:not(.is-flagship) .tile-text { padding-top: 0; }
+}
+@media (max-width: 640px), (pointer: coarse) {
   .tile .btn { min-height: 44px; }
 }

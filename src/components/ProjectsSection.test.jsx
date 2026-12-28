@@ -55,9 +55,9 @@ describe('Projects grid', () => {
     if (work > 1) expect(all).toContain(WORK_NOTE)
   })
 
-  it('keeps the pictures still, so twenty looping covers never run at once', () => {
-    const css = readFileSync(new URL('./ProjectsSection.css', import.meta.url), 'utf8')
-    expect(css).toMatch(/\.tile-cover \* \{ animation: none !important; \}/)
+  it('leaves the motion to the slow picture clock, so twenty covers never run at once', () => {
+    const css = readFileSync(new URL('./ProjectCover.css', import.meta.url), 'utf8')
+    expect(css).toMatch(/\.tile-cover \* \{ animation-play-state: paused !important; \}/)
   })
 
   it('links code and deployed apps, saying they open in a new tab', () => {

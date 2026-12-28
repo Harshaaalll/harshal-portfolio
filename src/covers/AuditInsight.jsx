@@ -1,5 +1,6 @@
-import { Cover, ACCENT, INK } from './Frame.jsx'
+import { Cover, mat, ACCENT, INK } from './Frame.jsx'
 
+const ID = 'audit-insight'
 const A = ACCENT.amber
 const CL = [
   { c: [176, 142], col: '#f5cf7e', tone: A, notes: [[-38, -30, -6], [8, -38, 4], [-30, 14, 3], [18, 8, -5], [-4, -6, 8]] },
@@ -17,22 +18,35 @@ const sc = (i, j) => [((i * 97 + j * 61) % 180) - 90, ((i * 53 + j * 131) % 120)
 
 export default function AuditInsightCover() {
   return (
-    <Cover id="audit-insight" accent="amber" title={['Audit', 'Insight']} sub="Findings, clustered" size={76} css={css}>
+    <Cover id={ID} accent="amber" title={['Audit', 'Insight']} sub="Findings, clustered" size={76} css={css}>
+      <defs>
+        <linearGradient id="ai-note" x1="0" y1="0" x2=".6" y2="1">
+          <stop offset="0" stopColor="#fff" stopOpacity=".35" /><stop offset=".55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopOpacity=".16" />
+        </linearGradient>
+        <radialGradient id="ai-pin" cx="35%" cy="28%" r="80%">
+          <stop offset="0" stopColor="#fff" stopOpacity=".85" /><stop offset=".4" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopOpacity=".45" />
+        </radialGradient>
+      </defs>
       {CL.map(({ c: [cx, cy], tone }, i) => (
         <ellipse key={i} className="a ring" cx={cx} cy={cy} rx="84" ry="72" fill="none" stroke={tone} strokeWidth="2.4" strokeDasharray="6 6" />
       ))}
       {CL.map(({ c: [cx, cy], col, tone, notes }, i) =>
         notes.map(([dx, dy, r], j) => {
-          const [sx, sy] = sc(i, j)
+          const [sx, y] = sc(i, j)
+          const sy = Math.max(y, 78 - cy - dy) // scattered notes stay below the label
           return (
             <g key={`${i}-${j}`} transform={`translate(${cx + dx} ${cy + dy}) rotate(${r})`}>
               <g className="n" style={{ '--sx': `${sx}px`, '--sy': `${sy}px` }}>
-                <rect x="-21" y="-19" width="44" height="44" fill={INK} opacity=".12" />
-                <rect x="-23" y="-22" width="44" height="44" fill={col} />
-                <rect x="-23" y="-22" width="44" height="8" fill={INK} opacity=".07" />
+                {/* a sticky note whose lower corner lifts off the wall */}
+                <ellipse cx="4" cy="23" rx="31" ry="9" fill={mat(ID, 'shadow')} />
+                <path d="M-23 -22 h45 v38 q-3 7 -11 7 h-34 z" fill={col} />
+                <path d="M-23 -22 h45 v38 q-3 7 -11 7 h-34 z" fill="url(#ai-note)" />
+                <path d="M22 16 q-3 7 -11 7 q4 -2 4 -6 q4 1 7 -1 z" fill="#000" opacity=".22" />
                 <rect x="-16" y="-6" width="30" height="3.5" rx="1.7" fill={INK} opacity=".45" />
                 <rect x="-16" y="2" width="22" height="3.5" rx="1.7" fill={INK} opacity=".45" />
-                <circle cx="13" cy="13" r="4" fill={tone} />
+                <ellipse cx="3" cy="-14" rx="7" ry="4" fill="#000" opacity=".25" />
+                <circle cy="-18" r="6" fill={tone} />
+                <circle cy="-18" r="6" fill="url(#ai-pin)" />
               </g>
             </g>
           )
