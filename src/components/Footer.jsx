@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import CopyEmail from './reel/CopyEmail.jsx'
 import { links } from '../lib/links.js'
+import { pages } from '../lib/pages.js'
 import { setKittenOn, useKittenOn } from '../lib/kitten.js'
 
 const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>
@@ -34,8 +35,11 @@ export default function Footer() {
           </a>
         </div>
         <div className="footer-inner">
-          <span>
-            <Link to="/">Harshal</Link> <span className="muted">/</span> <Link to="/#projects">Projects</Link>
+          <span className="footer-pages">
+            <Link to="/">Home</Link>
+            {pages.map((p) => (
+              <Link key={p.to} to={p.to}>{p.label}</Link>
+            ))}
           </span>
           <span className="footer-end">
             <button type="button" className="footer-kitten" onClick={() => setKittenOn(!kitten)}>

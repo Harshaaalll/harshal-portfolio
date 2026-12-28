@@ -8,6 +8,7 @@ export default function ScrollManager() {
   const { pathname, hash, key } = useLocation()
   const navType = useNavigationType()
   const keyRef = useRef(key)
+  const pathRef = useRef(pathname)
 
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
@@ -18,16 +19,25 @@ export default function ScrollManager() {
 
   useLayoutEffect(() => {
     keyRef.current = key
+    // Every page renders its own menu, so the link just used is gone and keyboard focus falls to <body>.
+    // Put it on the new page's content instead.
+    if (pathRef.current !== pathname) {
+      pathRef.current = pathname
+      if (document.activeElement === document.body) document.getElementById('main')?.focus({ preventScroll: true })
+    }
+    // Retries stop when the address changes, so an old section link that redirects never scrolls the new page.
+    let frame = 0
+    const stop = () => cancelAnimationFrame(frame)
     if (hash) {
       const id = decodeURIComponent(hash.slice(1))
       let tries = 0
       const tryScroll = () => {
         const el = document.getElementById(id)
         if (el) el.scrollIntoView({ block: 'start' })
-        else if (tries++ < 30) requestAnimationFrame(tryScroll)
+        else if (tries++ < 30) frame = requestAnimationFrame(tryScroll)
       }
       tryScroll()
-      return
+      return stop
     }
     if (navType === 'POP' && positions.has(key)) {
       const y = positions.get(key)
@@ -35,12 +45,13 @@ export default function ScrollManager() {
       // Lazy pages may not be tall enough yet; retry briefly.
       const restore = () => {
         window.scrollTo(0, y)
-        if (Math.abs(window.scrollY - y) > 2 && tries++ < 30) requestAnimationFrame(restore)
+        if (Math.abs(window.scrollY - y) > 2 && tries++ < 30) frame = requestAnimationFrame(restore)
       }
-      requestAnimationFrame(restore)
-      return
+      frame = requestAnimationFrame(restore)
+      return stop
     }
     window.scrollTo(0, 0)
+    return undefined
   }, [pathname, hash, key, navType])
 
   return null

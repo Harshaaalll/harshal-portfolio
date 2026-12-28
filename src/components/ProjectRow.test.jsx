@@ -51,10 +51,10 @@ describe('More work', () => {
     expect(html).toContain('<h2 id="projects-h">More work</h2>')
   })
 
-  it('skips the flagships, the clause finder and anything unbuilt', () => {
+  it('skips the flagships and anything unbuilt, and lists the clause finder (Experience is another page)', () => {
     const slugs = pool.map((x) => x.slug)
     for (const f of featured) expect(slugs).not.toContain(f.slug)
-    expect(slugs).not.toContain('lma-clause')
+    expect(slugs).toContain('lma-clause')
     expect(pool.every((x) => statusOf(x) !== 'upcoming')).toBe(true)
     expect(html.match(/class="project-row"/g)).toHaveLength(pool.length)
     expect(pool.length).toBeLessThan(projects.length)

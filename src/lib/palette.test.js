@@ -10,11 +10,11 @@ import {
 const items = buildPaletteItems({ projects, statusOf, links })
 
 describe('buildPaletteItems', () => {
-  it('lists the site sections and a theme switch', () => {
+  it('lists the site pages and a theme switch', () => {
     const labels = items.map((i) => i.label)
     expect(labels).toEqual(expect.arrayContaining(['Experience', 'Projects', 'Skills', 'About', 'Résumé', 'Switch to dark theme']))
     // On phones the palette is the menu: Experience comes right after Start here.
-    expect(items[1]).toMatchObject({ id: 'sec-experience', label: 'Experience', to: '/#experience' })
+    expect(items[1]).toMatchObject({ id: 'sec-experience', label: 'Experience', to: '/experience' })
     expect(filterItems(items, 'work').map((i) => i.id)).toContain('sec-experience')
     expect(items.find((i) => i.label === 'Résumé').href).toBe(links.resume)
   })
@@ -67,7 +67,7 @@ describe('filterItems', () => {
 describe('groupItems', () => {
   it('keeps first-seen group order', () => {
     const g = groupItems(items)
-    expect(g[0].group).toBe('Sections')
+    expect(g[0].group).toBe('Pages')
     expect(g[1].group).toBe('Theme')
     expect(g.reduce((n, x) => n + x.items.length, 0)).toBe(items.length)
   })

@@ -39,7 +39,7 @@ export default function SystemDesignPage() {
             The diagrams for {project.title} ship together with its demo. {project.summary}
           </p>
           <div className="demo-progress-links">
-            <Link className="btn btn-primary" to="/#projects">
+            <Link className="btn btn-primary" to="/projects">
               <span aria-hidden="true">←</span> Back to all projects
             </Link>
           </div>

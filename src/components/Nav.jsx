@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import ThemeToggle from './ThemeToggle.jsx'
 import SearchButton from './SearchButton.jsx'
 import { links } from '../lib/links.js'
+import { pages } from '../lib/pages.js'
 
 export default function Nav() {
   return (
@@ -13,16 +14,22 @@ export default function Nav() {
         <nav aria-label="Main">
           <ul className="nav-links">
             {/* Small phones show "Work": the hidden span drops out of the name, so it matches what is seen. */}
-            <li>
-              <Link to="/#experience">
-                <span className="nav-long">Experience</span>
-                <span className="nav-short">Work</span>
-              </Link>
-            </li>
-            <li><Link to="/#projects">Projects</Link></li>
-            <li><Link to="/#skills">Skills</Link></li>
-            <li><Link to="/#about">About</Link></li>
-            <li>
+            {pages.map((p) => (
+              <li key={p.to}>
+                {/* NavLink marks the current page with aria-current="page". */}
+                <NavLink to={p.to}>
+                  {p.short ? (
+                    <>
+                      <span className="nav-long">{p.label}</span>
+                      <span className="nav-short">{p.short}</span>
+                    </>
+                  ) : (
+                    p.label
+                  )}
+                </NavLink>
+              </li>
+            ))}
+            <li className="nav-resume">
               <a href={links.resume} target="_blank" rel="noopener noreferrer">
                 Résumé <span aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>

@@ -14,16 +14,16 @@ import { useSyncExternalStore } from 'react'
  * @property {string} keywords  Extra words the filter matches on.
  */
 
-/** Builds every palette entry: site sections, theme switch, then each project's pages and links. */
+/** Builds every palette entry: pages, theme switch, then each project's pages and links. */
 export function buildPaletteItems({ projects, statusOf, links, theme = 'light' }) {
   const items = [
-    { id: 'sec-start', group: 'Sections', label: 'Start here', to: '/#start', keywords: 'flagship best featured top projects first section' },
-    { id: 'sec-experience', group: 'Sections', label: 'Experience', to: '/#experience', keywords: 'work jobs roles oto standard chartered section' },
-    { id: 'sec-projects', group: 'Sections', label: 'Projects', to: '/#projects', keywords: 'work demos section' },
-    { id: 'sec-skills', group: 'Sections', label: 'Skills', to: '/#skills', keywords: 'stack tools section' },
-    { id: 'sec-about', group: 'Sections', label: 'About', to: '/#about', keywords: 'bio contact email section' },
-    { id: 'sec-colophon', group: 'Sections', label: 'How this site is built', to: '/colophon', keywords: 'colophon design motion library credits' },
-    { id: 'sec-resume', group: 'Sections', label: 'Résumé', hint: 'Opens in a new tab', href: links.resume, keywords: 'resume cv pdf' },
+    { id: 'sec-start', group: 'Pages', label: 'Start here', to: '/#start', keywords: 'flagship best featured top projects first section' },
+    { id: 'sec-experience', group: 'Pages', label: 'Experience', to: '/experience', keywords: 'work jobs roles oto standard chartered page' },
+    { id: 'sec-projects', group: 'Pages', label: 'Projects', to: '/projects', keywords: 'work demos page' },
+    { id: 'sec-skills', group: 'Pages', label: 'Skills', to: '/experience#skills', keywords: 'stack tools section' },
+    { id: 'sec-about', group: 'Pages', label: 'About', to: '/about', keywords: 'bio contact email page' },
+    { id: 'sec-colophon', group: 'Pages', label: 'How this site is built', to: '/colophon', keywords: 'colophon design motion library credits' },
+    { id: 'sec-resume', group: 'Pages', label: 'Résumé', hint: 'Opens in a new tab', href: links.resume, keywords: 'resume cv pdf' },
     theme === 'dark'
       ? { id: 'theme-light', group: 'Theme', label: 'Switch to light theme', action: 'theme-light', keywords: 'theme colour color mode light' }
       : { id: 'theme-dark', group: 'Theme', label: 'Switch to dark theme', action: 'theme-dark', keywords: 'theme colour color mode dark night' },

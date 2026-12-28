@@ -12,11 +12,10 @@ export default function AboutSection() {
   const [length, setLength] = useState('short')
   const bioId = useId()
   return (
-    <section id="about" className="section" aria-labelledby="about-h">
+    <section id="about" className="section" aria-labelledby="page-h">
       <div ref={ref} className="container about">
         <div className="about-intro">
           {/* The hero already says who and what; this column keeps the signature and says where and how. */}
-          <h2 id="about-h">About</h2>
           <Signature className="about-sign" />
           <p className="about-lead">
             Based in Bangalore. Say hello

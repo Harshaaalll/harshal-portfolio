@@ -1,0 +1,46 @@
+/* Shared by the separate pages (Projects, Experience, About). Tokens only. */
+.page-head { padding-top: var(--s-12); }
+.page-head h1 {
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.page-head p { color: var(--muted); margin-top: var(--s-3); max-width: 60ch; }
+.page-head + .section { padding-top: var(--s-10); }
+/* On a page with its own title, the headings inside it step down one size. */
+.page-head ~ .section .section-head { margin-bottom: var(--s-5); }
+.page-head ~ .section .section-head h2 { font-size: var(--fs-h3); letter-spacing: 0; }
+
+/* The end of a short list on Home that has a full page of its own. */
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s-4);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.25em;
+}
+.more-link:hover { text-decoration-color: currentColor; }
+
+.next-page { padding-top: var(--section-gap); }
+.next-page:last-child { padding-bottom: var(--s-12); }
+.next-page a {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-5) 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+.next-page-label { font-size: var(--fs-h3); font-weight: 500; }
+.next-page-note { color: var(--muted); }
+.next-page a:hover .next-page-label { text-decoration: underline; text-underline-offset: 0.2em; text-decoration-color: var(--border-strong); }
+
+/* Jobs in brief, on Home */
+.exp-brief .exp-row { padding: var(--s-4) 0; }
+.exp-brief .exp-body { gap: var(--s-1); }

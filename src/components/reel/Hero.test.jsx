@@ -80,9 +80,13 @@ describe('Hero emphasis and proof', () => {
     expect(html).not.toContain('a-sticker')
   })
   it('links one proof line to the Negotiation Gate system design', () => {
-    const proof = html.match(/<p class="hero-proof hero-line" style="--i:5">([\s\S]*?)<\/p>/)[1]
+    const proof = html.match(/<p class="hero-proof hero-line" style="--i:4">([\s\S]*?)<\/p>/)[1]
     expect(proof).toMatch(/^<a href="\/projects\/negotiation-gate\/system-design"[^>]*>/)
     expect(text(proof)).toBe('A collections voice agent live for 5 lenders in 10 languages; 49 live-call defects, each pinned by a regression check.')
+  })
+  it('puts the proof line straight after the headline, before the sub sentence', () => {
+    expect(html.indexOf('hero-proof')).toBeGreaterThan(html.indexOf('</h1>'))
+    expect(html.indexOf('hero-proof')).toBeLessThan(html.indexOf('hero-sub'))
   })
   it('makes the avatar card a parallax host with a far and a near layer', () => {
     // The 2D card sits inside the 3D desk stage (three/DeskHero.jsx), which keeps it as the fallback.

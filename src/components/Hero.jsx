@@ -73,14 +73,14 @@ export default function Hero() {
               Agents that <Mark delay={850}>follow the policy</Mark>.
             </span>
           </h1>
-          <p className="hero-sub hero-line" style={line(4)}>
-            I read the rulebook first, then build agents that work inside it, and test them until I trust them.
-          </p>
-          <p className="hero-proof hero-line" style={line(5)}>
+          <p className="hero-proof hero-line" style={line(4)}>
             <Link to="/projects/negotiation-gate/system-design">
               A collections voice agent live for 5 lenders in 10 languages; 49 live-call defects, each pinned by a
               regression check.
             </Link>
+          </p>
+          <p className="hero-sub hero-line" style={line(5)}>
+            I read the rulebook first, then build agents that work inside it, and test them until I trust them.
           </p>
           <div className="hero-actions hero-line" style={line(6)}>
             <a className="btn btn-primary" href="#start">

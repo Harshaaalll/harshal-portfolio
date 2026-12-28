@@ -141,8 +141,13 @@
   .nav-search-phone { display: inline; white-space: nowrap; }
   .palette-foot { display: none; }
 }
-/* Narrow phones (under 375px): icon only; the word stays as the visually hidden name. */
-@media (max-width: 374px) {
+/* Small tablets: no room for the shortcut hint. */
+@media (max-width: 800px) {
+  .nav-search kbd { display: none; }
+  .nav-search { padding-right: 0.75rem; }
+}
+/* Phones (up to 540px): icon only, so the page links fit; the word stays as the visually hidden name. */
+@media (max-width: 540px) {
   .nav-search { width: 44px; padding: 0; justify-content: center; }
   .nav-search-phone {
     position: absolute;

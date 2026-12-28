@@ -14,14 +14,13 @@ const FILTERS = [
   { id: 'live-apps', label: 'Deployed apps', test: (p) => Boolean(p.liveApp) },
 ]
 
-// Shown elsewhere on the page, so never listed twice: Start here owns the flagships, and the
-// Standard Chartered row in Experience links to the clause finder.
-const ELSEWHERE = new Set([...featured.map((f) => f.slug), 'lma-clause'])
+// Start here, above this list on the same page, owns the flagships, so they are never listed twice.
+const ELSEWHERE = new Set(featured.map((f) => f.slug))
 const isYear = (f) => /^\d{4}$/.test(f.id)
 // Years shown open; older years sit behind one disclosure.
 const OPEN_YEARS = new Set([2026, 2025])
 
-/** The projects this section lists: not featured, not shown in Experience, not unbuilt. */
+/** The projects this section lists: not featured, not unbuilt. */
 export const moreWork = (list = projects) => list.filter((p) => !ELSEWHERE.has(p.slug) && statusOf(p) !== 'upcoming')
 
 export { FILTERS }

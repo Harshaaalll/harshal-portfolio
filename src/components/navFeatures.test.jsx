@@ -50,10 +50,10 @@ describe('nav', () => {
     expect(html).toContain('<span class="nav-search-phone">Jump to</span>')
     expect(html).toContain('<span class="nav-long">Experience</span><span class="nav-short">Work</span>')
   })
-  it('lists Experience first, before Projects, and keeps Résumé last', () => {
+  it('lists the three pages, then Résumé', () => {
     const html = render(h(Nav))
-    const items = [...html.matchAll(/<li><a [^>]*href="([^"]+)"/g)].map((m) => m[1])
-    expect(items).toEqual(['/#experience', '/#projects', '/#skills', '/#about', links.resume])
+    const items = [...html.matchAll(/<li[^>]*><a [^>]*href="([^"]+)"/g)].map((m) => m[1])
+    expect(items).toEqual(['/projects', '/experience', '/about', links.resume])
   })
 })
 
@@ -111,8 +111,8 @@ describe('about: contact and signature', () => {
     expect(html).not.toContain('tel:')
     expect(text(html)).not.toContain('Phone')
   })
-  it('owns the hand-drawn signature, under the About heading (the hero already names him)', () => {
-    expect(html).toMatch(/<h2 id="about-h">About<\/h2><p class="a-sign about-sign">/)
+  it('owns the hand-drawn signature, at the top of the About page (its page head holds the title)', () => {
+    expect(html).toMatch(/<div class="about-intro"><p class="a-sign about-sign">/)
   })
 })
 

@@ -13,9 +13,9 @@ const html = renderToStaticMarkup(h(MemoryRouter, null, h(ExperienceSection)))
 const text = html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ')
 
 describe('Experience section', () => {
-  it('is the #experience section with a sentence-case h2', () => {
-    expect(html).toMatch(/<section id="experience" class="section[^"]*" aria-labelledby="experience-h">/)
-    expect(html).toContain('<h2 id="experience-h">Experience</h2>')
+  it('is the #experience section, named by its page head, with a hidden h2 to keep heading order', () => {
+    expect(html).toMatch(/<section id="experience" class="section[^"]*" aria-labelledby="page-h">/)
+    expect(html).toContain('<h2 class="sr-only">Jobs and education</h2>')
   })
 
   it('lists the three employers newest first, in an ordered list', () => {

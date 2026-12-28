@@ -47,7 +47,7 @@ export default function DemoLayout({ project: p, view = 'demo', children }) {
     <div className="demo-shell" style={{ '--stripe': accentVar(p.accent) }}>
       <header className="demo-header">
         <div className="container demo-header-inner">
-          <Link to="/#projects" className="back-link">
+          <Link to="/projects" className="back-link">
             <span aria-hidden="true">←</span> All projects
           </Link>
           <div className="demo-header-actions">

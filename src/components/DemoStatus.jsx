@@ -31,7 +31,7 @@ export function DemoInProgress({ project, steps }) {
       </p>
       <Stepper steps={planned} />
       <div className="demo-progress-links">
-        <Link className="btn btn-primary" to="/#projects">
+        <Link className="btn btn-primary" to="/projects">
           <span aria-hidden="true">←</span> Back to all projects
         </Link>
         {project.liveApp && (

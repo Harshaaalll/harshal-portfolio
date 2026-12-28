@@ -88,6 +88,9 @@ button { font: inherit; color: inherit; }
   padding: 0 var(--gutter);
 }
 
+/* Focus moves here on a page change; it is a landing spot, not a control, so it shows no ring. */
+#main:focus-visible { outline: none; }
+
 /* Section rhythm: one --section-gap above each section and none below, so two sections never stack
    their padding. The last section closes the page with the same gap. The first section after the
    hero (.section-tight) sits closer, since the hero already ends with its own space. */

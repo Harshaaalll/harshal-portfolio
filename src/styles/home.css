@@ -38,6 +38,7 @@
 }
 .nav-links a { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
 .nav-links a:hover { color: var(--text); text-decoration: none; }
+.nav-links a[aria-current='page'] { color: var(--text); box-shadow: 0 2px 0 var(--accent); }
 
 /* Hero */
 .hero { padding: var(--s-12) 0 var(--s-10); }
@@ -76,16 +77,16 @@
   line-height: 1.5;
   text-wrap: balance;
 }
-.hero-sub { color: var(--muted); font-size: 1.12rem; max-width: 46ch; }
-/* One quiet proof line: muted text, a hairline underline that firms up on hover. */
-.hero-proof { margin-top: var(--s-4); max-width: 52ch; font-size: 0.95rem; font-weight: 400; }
+/* The strongest proof comes first, in full text colour, with a hairline underline that firms up on hover. */
+.hero-proof { max-width: 46ch; font-size: 1.12rem; font-weight: 400; }
+.hero-sub { color: var(--muted); margin-top: var(--s-4); max-width: 46ch; }
 .hero-proof a {
-  color: var(--muted);
+  color: var(--text);
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 0.25em;
 }
-.hero-proof a:hover { color: var(--text); text-decoration-color: currentColor; }
+.hero-proof a:hover { text-decoration-color: currentColor; }
 /* One row on desktop: Start here, Résumé, Copy email, then GitHub and LinkedIn as quiet text. */
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-6); }
 .hero-email { white-space: nowrap; }
@@ -362,6 +363,7 @@
 .footer { border-top: 1px solid var(--border); padding: var(--s-8) 0; margin-top: var(--s-8); }
 .footer-inner { display: flex; justify-content: space-between; gap: var(--s-4); font-size: 0.92rem; }
 .footer a { color: var(--text); font-weight: 500; }
+.footer-pages { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
 .footer-end { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-4); }
 .footer-kitten { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); cursor: pointer; }
 .footer-kitten:hover { color: var(--text); }
@@ -409,9 +411,8 @@
   .nav .nav-inner { gap: var(--s-3); padding: 0 var(--s-1) 0 var(--s-3); }
   .nav-links { gap: var(--s-4); }
   .nav-links a { white-space: nowrap; }
-  /* Phones keep Experience and Résumé; Projects, Skills and About are a scroll away. */
-  .nav-links li:nth-child(2), .nav-links li:nth-child(3), .nav-links li:nth-child(4) { display: none; }
   .nav-links a { display: inline-flex; align-items: center; gap: 0.25em; min-height: 44px; }
+  .nav-links a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--accent); }
   .hero + .section.section-tight { padding-top: var(--s-8); }
   .hero { padding-top: var(--s-8); }
   .skill-group { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
@@ -445,34 +446,43 @@
   .skills-section { --panel-pad: 0; }
   .skills-panel { border: 0; border-radius: 0; background: none; }
 }
-/* Small phones keep both pages recruiters look for: "Work" (Experience) and Résumé. The theme is one
-   44px icon button and "Jump to" opens every section and project, so nothing else needs the bar. */
+/* Small phones: all three pages stay in the bar, with "Work" for Experience. Search (CommandPalette.css)
+   and the theme are 44px icon buttons. */
 .nav-short { display: none; }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .nav .nav-inner { gap: var(--s-2); }
   .nav-links { gap: var(--s-3); }
   .nav-long { display: none; }
   .nav-short { display: inline; }
 }
-/* Phones up to 400px: drop the decorative new-tab arrow (the link still says so to screen readers).
-   At 375px the bar otherwise ends 2px from the screen edge; this gives back about 16px of gutter. */
+/* Phones and the smallest tablets: the bar keeps the three pages. Résumé is in the hero, on About, in
+   every footer and in search. */
+@media (max-width: 730px) {
+  .nav-links .nav-resume { display: none; }
+}
 .wordmark { flex: none; }
-@media (max-width: 400px) {
-  .nav-links a > span[aria-hidden='true'] { display: none; }
+/* Narrow phones: slightly smaller links, so the search button never covers the last one. */
+@media (max-width: 380px) {
+  .nav-links { gap: var(--s-2); }
+  .nav-links a { font-size: var(--fs-small); }
+}
+/* The very smallest phones: About moves to the footer and search. */
+@media (max-width: 352px) {
+  .nav-links li:nth-child(3) { display: none; }
 }
 
 /* ---- Hero: lines fade and rise in one after another (opacity/transform only: no layout shift) ---- */
 /* LCP: the h1 is the largest paint, and Chrome does not count it while it sits at opacity 0. So the
    h1 lines never fade: they are visible on the first frame and only settle 8px (transform only).
    Everything else keeps the stagger, in steps that skip the h1 (--hero-step overrides the inline --i):
-   role and background 0, sub 1, proof 2, actions 3, card 4. */
+   role and background 0, proof 1, sub 2, actions 3, card 4. */
 .hero-line {
   animation: hero-line-in 0.6s var(--ease) both;
   animation-delay: calc(var(--hero-step, var(--i, 0)) * 110ms + 60ms);
 }
 .hero-role, .hero-background { --hero-step: 0; }
-.hero-sub { --hero-step: 1; }
-.hero-proof { --hero-step: 2; }
+.hero-proof { --hero-step: 1; }
+.hero-sub { --hero-step: 2; }
 .hero-actions { --hero-step: 3; }
 .hero-card { --hero-step: 4; }
 .hero h1 .hero-line {

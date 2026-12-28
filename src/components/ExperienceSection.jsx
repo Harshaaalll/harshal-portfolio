@@ -65,11 +65,10 @@ export const EDUCATION = {
 
 export default function ExperienceSection({ hasDemo = (slug) => demoSlugs.has(slug) }) {
   return (
-    <section id="experience" className="section section-tight experience" aria-labelledby="experience-h">
+    <section id="experience" className="section experience" aria-labelledby="page-h">
       <div className="container">
-        <div className="section-head">
-          <h2 id="experience-h">Experience</h2>
-        </div>
+        {/* The page head names the page; this keeps the heading order for screen readers. */}
+        <h2 className="sr-only">Jobs and education</h2>
         <ol className="exp-list">
           {EXPERIENCE.map((r) => (
             <li key={r.id} className="exp-row">

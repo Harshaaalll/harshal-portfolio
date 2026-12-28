@@ -1,33 +1,29 @@
 import { useEffect } from 'react'
+import { Navigate, useLocation } from 'react-router-dom'
 import Nav from '../components/Nav.jsx'
 import Hero from '../components/Hero.jsx'
-import ExperienceSection from '../components/ExperienceSection.jsx'
-import ProjectsSection from '../components/ProjectsSection.jsx'
-import SkillsSection from '../components/SkillsSection.jsx'
-import AboutSection from '../components/AboutSection.jsx'
+import ExperienceBrief from '../components/ExperienceBrief.jsx'
 import Footer from '../components/Footer.jsx'
 import StartHere from '../components/motion/StartHere.jsx'
 import CompanyNote from '../components/motion/CompanyNote.jsx'
-import Projector from '../components/reel/Projector.jsx'
 import NowBuilding from '../components/reel/NowBuilding.jsx'
+import { movedTo } from '../lib/pages.js'
 
-const projectorStage = (slug) => <Projector slug={slug} />
-
+/** A short front page: who, jobs in brief, four best projects. The rest has its own pages. */
 export default function Home() {
+  const moved = movedTo(useLocation().hash)
   useEffect(() => {
-    document.title = 'Harshal Bhambhani | AI Engineer'
-  }, [])
+    if (!moved) document.title = 'Harshal Bhambhani | AI Engineer'
+  }, [moved])
+  if (moved) return <Navigate to={moved} replace />
   return (
     <>
       <Nav />
       <main id="main" tabIndex={-1}>
         <CompanyNote />
         <Hero />
-        <ExperienceSection />
-        <StartHere stage={projectorStage} />
-        <ProjectsSection />
-        <SkillsSection />
-        <AboutSection />
+        <ExperienceBrief />
+        <StartHere more />
       </main>
       <Footer />
       <NowBuilding variant="home" />

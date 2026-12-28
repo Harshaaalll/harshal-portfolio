@@ -25,7 +25,7 @@ describe('Footer contact and colophon', () => {
   })
   it('keeps the existing links and Back to top', () => {
     expect(html).toContain('href="/"')
-    expect(html).toContain('href="/#projects"')
+    for (const p of ['/projects', '/experience', '/about']) expect(html).toContain(`href="${p}"`)
     expect(text(html)).toContain('Back to top')
   })
   it('ends with one colophon line linking to /colophon', () => {

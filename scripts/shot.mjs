@@ -1,6 +1,7 @@
 // Screenshots at real phone and laptop sizes, for review boards. Uses installed Chrome, no packages.
 //   node scripts/shot.mjs <url> <out.png> [--w=390] [--h=844] [--theme=dark|light] [--full] [--sel=".css"] [--wait=1500]
-// --full: the whole page. --sel: only that element. Motion is reduced. Prints anything cut off at the right edge.
+// --full: the whole page. --sel: only that element. --js: run this first, to
+// mock up a change without touching the code. Motion is reduced. Prints anything cut off at the right edge.
 import { spawn } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -47,6 +48,7 @@ try {
   await send('Page.navigate', { url })
   await load
   await sleep(Number(opt.wait ?? 1500))
+  if (opt.js) await evaluate(opt.js)
   const params = { format: 'png' }
   if ('full' in opt || opt.sel) {
     const target = JSON.stringify(opt.sel ?? 'html')
@@ -65,7 +67,7 @@ try {
       .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.right > document.documentElement.clientWidth + 1 && !scrolls(e) })
       .slice(0, 3).map((e) => e.tagName + '.' + (e.getAttribute('class') ?? '')).join(', ')
   })()`)
-  console.log(out, `${width}px ${theme}`, cut ? `CUT OFF: ${cut}` : 'nothing cut off')
+  console.log(out, `${width}px ${theme}`, cut ? `CUT OFF: ${cut}` : 'nothing cut off', '|', await evaluate('location.pathname + location.hash + " | " + document.title'))
   await Promise.race([send('Browser.close').catch(() => {}), sleep(1000)])
 } finally {
   clearTimeout(killer)

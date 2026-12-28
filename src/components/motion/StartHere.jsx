@@ -34,7 +34,11 @@ function NewTab({ href, children, hint = ' (opens in a new tab)' }) {
   )
 }
 
-export default function StartHere({ stage }) {
+/**
+ * On Projects: with the projector (`stage`), the page head doing the talking (`intro={false}`).
+ * On Home: two columns of cards and a link to every project (`more`).
+ */
+export default function StartHere({ stage, intro = true, more = false }) {
   const items = featuredProjects()
   const [selected, setSelected] = useState(items[0]?.slug)
   if (!items.length) return null
@@ -44,7 +48,7 @@ export default function StartHere({ stage }) {
       <div className="container">
         <div className="section-head">
           <h2 id="start-h">Start here</h2>
-          <p>Four projects to try first. Each opens as a working demo with its system design.</p>
+          {intro && <p>Four projects to try first. Each opens as a working demo with its system design.</p>}
         </div>
 
         <div className={stage ? 'start-grid has-stage' : 'start-grid'}>
@@ -99,6 +103,7 @@ export default function StartHere({ stage }) {
           </ol>
           {stage && <div className="start-stage">{stage(selected)}</div>}
         </div>
+        {more && <Link className="more-link" to="/projects">All projects</Link>}
       </div>
     </section>
   )
