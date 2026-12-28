@@ -16,6 +16,11 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
    phone, away from the laptop, so say what changed, why, and what is next.
 6. **Low-memory laptop.** Run tests with `npx vitest run --maxWorkers=2`. Stop any dev or preview server you start
    (match it by its port). After a rebuild, restart `vite preview`, or it keeps serving the old files.
+7. **Show the work visually in every round.** Put a short visual board in the chat: screenshots of the page now, a
+   mock-up or before/after of the change, and one or two simple lines on each. Label mock-ups as mock-ups. Harshal
+   picks what to improve from it. It must read well on a phone.
+8. **Use the small agent team** in `docs/TEAM.md`: product manager and designer debate big choices, the tester checks
+   every change. Small fixes skip the debate.
 
 ## Honesty rules for the content
 
@@ -52,7 +57,6 @@ Done and pushed:
 
 Open items (ask Harshal before starting any of them):
 - Permission to name the 5 lenders on the voice-agent project.
-- Check the Negotiation Gate "My part" sentence.
 - Add companies to `src/data/companies.js` (for `/hi/:company` links).
 - Record demo videos (`docs/DEMO_VIDEO_PLAN.md`).
 - After the next deploy, check the share preview with LinkedIn Post Inspector.
