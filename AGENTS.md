@@ -46,6 +46,10 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
 
 ## Current state (28 Dec 2026)
 
+Pages: Home (`/`, short: hero, jobs in brief, four flagships), `/projects`, `/experience` (with skills), `/about`, plus a
+demo and a system design page per project. The list lives in `src/lib/pages.js`, which also redirects old `/#section`
+links. `node scripts/shot.mjs` takes screenshots.
+
 Done and pushed:
 - 3D desk hero with a still image for phones and slow laptops.
 - Flagship demos open on a replay, with agent call rows and small state motion.
