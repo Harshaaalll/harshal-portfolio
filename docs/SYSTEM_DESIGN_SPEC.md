@@ -63,6 +63,7 @@ design = {
 
   // new (optional in code, REQUIRED for a finished port)
   tldr: { problem: string, approach: string, impact: string },   // old tldr-box, verbatim; **bold** allowed
+  myPart: string[],   // optional: what Harshal did himself; green box under the three cards. Only facts he confirmed
   flow: {                                 // old flowchart-wrap
     title: string,                        // old flowchart-title (the "A → B → C" line), verbatim
     caption?: string,                     // old flowchart-caption, verbatim (strip <em>)

@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { readFileSync } from 'node:fs'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import SystemDesign from './SystemDesign.jsx'
@@ -50,6 +51,13 @@ describe('RichText', () => {
 })
 
 describe('SystemDesign', () => {
+  it('caps its grid columns, so a wide diagram cannot push the page off a phone screen', () => {
+    const css = readFileSync('src/styles/demo.css', 'utf8').replace(/\r/g, '')
+    for (const c of ['system-design', 'sd-section']) {
+      expect(css).toMatch(new RegExp(`\\n\\.${c} \\{ display: grid; grid-template-columns: minmax\\(0, 1fr\\);`))
+    }
+  })
+
   it('renders the full voice-agent-audit port in the spec order', () => {
     const html = render(SystemDesign, { design: vaa.design, project: projectBySlug['voice-agent-audit'] })
     const order = ['At a glance', 'How it works', 'Architecture', 'Decisions and results', 'How this demo differs'].map((h) =>
@@ -80,6 +88,14 @@ describe('SystemDesign', () => {
     expect(html).toContain('>Architecture</h2>')
     expect(html).toContain('role="tablist"')
     expect(html).toContain('<title')
+  })
+
+  it('shows the My part box only when a design has one', () => {
+    expect(render(SystemDesign, { design: vaa.design })).not.toContain('my-part')
+    const html = render(SystemDesign, { design: { ...vaa.design, myPart: ['Wrote it', 'Tested it'] } })
+    expect(html).toContain('<h3>My part</h3><ul><li>Wrote it</li><li>Tested it</li></ul>')
+    expect(html.indexOf('My part')).toBeGreaterThan(html.indexOf('The impact'))
+    expect(html.indexOf('My part')).toBeLessThan(html.indexOf('>How it works</h2>'))
   })
 
   it('falls back to card metrics when a project has no kpis', () => {

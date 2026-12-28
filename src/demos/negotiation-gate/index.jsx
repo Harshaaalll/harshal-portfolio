@@ -18,10 +18,16 @@ const design = {
     problem:
       'A collections call is regulated and irreversible, and **a policy written in a prompt is only a suggestion**. The model conceded early, hung up mid-negotiation, invented figures, read internal refusals aloud and disclosed loan details to strangers.',
     approach:
-      'Move negotiation policy out of prose into a **deterministic Python gate** (4 gated tools, 6 severity bands, 3 concession steps) that approves or refuses each tool call in plain code, with no model call, before the model speaks. All situational content moved into tool responses, so the prompt carries only what is true on every turn. My part: I wrote the gate, traced each live-call defect into a regression check, and built the call simulator.',
+      'Move negotiation policy out of prose into a **deterministic Python gate** (4 gated tools, 6 severity bands, 3 concession steps) that approves or refuses each tool call in plain code, with no model call, before the model speaks. All situational content moved into tool responses, so the prompt carries only what is true on every turn.',
     impact:
       'Prompt tokens per turn fell **78%** (16,558 to 3,596). **49 defects** found in live-call reviews are each pinned by a committed regression check (201 at the first milestone), with the control arm byte-identical on every change. A simulated-borrower harness runs **500+ calls per change** in seconds.',
   },
+  // Confirmed by Harshal on 28 Dec 2026.
+  myPart: [
+    'Wrote the gate',
+    'Traced each live-call defect into a regression check',
+    'Built the call simulator',
+  ],
   flow: {
     title: 'Call → Gemini Live → gate → tool response → telemetry and regression',
     caption:
@@ -155,7 +161,7 @@ const design = {
     },
     {
       label: 'Repository',
-      text: '**Private company repository** at OTO Capital. Open items: the latest gate version has not yet run on a real call, and Hinglish transcription accuracy has not been measured against the roughly 400 romanised patterns the gate relies on.',
+      text: '**Private company repository** at OTO Capital. Open item: Hinglish transcription accuracy has not been measured against the roughly 400 romanised patterns the gate relies on.',
     },
   ],
   demoDiffers:

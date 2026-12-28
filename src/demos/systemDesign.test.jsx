@@ -93,6 +93,7 @@ describe('system design objects', () => {
       it('optional new fields have the right shape', () => {
         const d = design
         if (d.tldr) for (const k of ['problem', 'approach', 'impact']) expect(isStr(d.tldr[k]), `tldr.${k}`).toBe(true)
+        if (d.myPart) expect(d.myPart.length > 0 && d.myPart.every(isStr), 'myPart').toBe(true)
         if (d.flow) {
           expect(isStr(d.flow.title), 'flow.title').toBe(true)
           expect(d.flow.stages.length).toBeGreaterThan(0)

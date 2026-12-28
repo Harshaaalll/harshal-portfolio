@@ -33,13 +33,14 @@ export default function SystemDesign({ design, project }) {
 
   const kpis = (project?.kpis?.length ? project.kpis : project?.metrics) ?? []
   const tldr = design.tldr && TLDR.filter(([k]) => design.tldr[k])
+  const myPart = design.myPart ?? []
   const steps = design.workflow ?? []
   const info = design.info ?? []
   const insights = design.insights ?? []
   const hasDecisions = design.decisions?.length > 0 || info.length > 0 || insights.length > 0
 
   const parts = [
-    (kpis.length > 0 || tldr?.length > 0) && ['glance', 'At a glance'],
+    (kpis.length > 0 || tldr?.length > 0 || myPart.length > 0) && ['glance', 'At a glance'],
     (design.flow || steps.length > 0) && ['how', 'How it works'],
     tabs.length > 0 && ['arch', 'Architecture'],
     hasDecisions && ['decide', 'Decisions and results'],
@@ -91,7 +92,7 @@ export default function SystemDesign({ design, project }) {
         </nav>
       )}
 
-      {(kpis.length > 0 || tldr?.length > 0) && (
+      {(kpis.length > 0 || tldr?.length > 0 || myPart.length > 0) && (
         <section className="sd-section" aria-labelledby={sid('glance')}>
           <h2 id={sid('glance')} className="sd-h2">At a glance</h2>
           {kpis.length > 0 && (
@@ -115,6 +116,16 @@ export default function SystemDesign({ design, project }) {
                 </section>
               ))}
             </div>
+          )}
+          {myPart.length > 0 && (
+            <section className="my-part" aria-label="My part">
+              <h3>My part</h3>
+              <ul>
+                {myPart.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </section>
           )}
         </section>
       )}
