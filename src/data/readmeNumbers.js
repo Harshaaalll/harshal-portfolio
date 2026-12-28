@@ -13,6 +13,16 @@ export const readmeNumbers = {
   'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,004', '853'],
 }
 
+// Numbers from a project repo that is not public yet, read from its own notes (tag: 'PROJECT-NOTES').
+// check-readmes.mjs cannot check these. Once the repo is public, move them to readmeNumbers.
+export const projectNotes = {
+  // cricket-edge, docs/changelog.md and docs/decisions.md, 28 Dec 2026 (commit 547a448)
+  'cricket-ai': [
+    '9,243', '8,141', '2,151', '141', '512', '858', '2021', '2024', '2025', '2026',
+    '0.693', '0.593', '0.499', '0.443', '0.430', '0.413', '0.474', '0.457',
+  ],
+}
+
 // The last commit of each project that this site was brought in line with.
 // check-readmes.mjs lists everything newer. Move a value forward only after the site has been updated.
 export const readmeSynced = {

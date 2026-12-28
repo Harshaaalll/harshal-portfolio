@@ -64,6 +64,8 @@ Done and pushed:
   the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
 - Lifelike moving project pictures (`src/covers`, shared materials in `Frame.jsx`). `src/lib/motion/clock.js` moves only
   the ones on screen, 20 times a second; keep blur filters out of them, they are slow.
+- Cricket AI (`src/demos/cricket-ai`): a blind replay of saved model output. Its repo is not public, so its numbers sit in
+  `projectNotes` (`readmeNumbers.js`). Projects page only, play money in one line, no betting words in the demo.
 - New one-page résumé PDF (`public/resume.pdf`), built from the fact bank.
 - Removed: the metric grains animation and the "Say hello" marquee.
 

@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { projects, projectBySlug } from '../data/projects.js'
 import { oldPortfolio } from '../data/oldPortfolio.js'
-import { readmeNumbers, withdrawnNumbers } from '../data/readmeNumbers.js'
+import { readmeNumbers, projectNotes, withdrawnNumbers } from '../data/readmeNumbers.js'
 import { numberTokens, allStrings, normalise } from '../lib/numbers.js'
 import { plain } from '../components/RichText.jsx'
 import SystemDesign from '../components/SystemDesign.jsx'
@@ -16,7 +16,7 @@ const designs = [
   ...Object.entries(designOnly).map(([p, m]) => [p.split('/').pop().replace(/\.js$/, ''), m.default ?? m.design, 'design-only']),
 ]
 
-const SOURCE = /^(?:[A-Z]{2,}-\d+|(?:NV-)?README|OLD-PORTFOLIO)$/
+const SOURCE = /^(?:[A-Z]{2,}-\d+|(?:NV-)?README|PROJECT-NOTES|OLD-PORTFOLIO)$/
 const valueTokens = (list = []) => list.flatMap((m) => numberTokens(String(m.value)))
 
 // Projects whose own README replaced the old write-up entirely: none of the old text or numbers carries over.
@@ -29,7 +29,7 @@ const oldNumbers = (slug) =>
 /** Numbers this project may print: its card metrics, its KPIs, its README, and what still stands of its old write-up. */
 function approvedNumbers(slug) {
   const p = projectBySlug[slug] ?? {}
-  return new Set([...valueTokens(p.metrics), ...valueTokens(p.kpis), ...(readmeNumbers[slug] ?? []), ...oldNumbers(slug)])
+  return new Set([...valueTokens(p.metrics), ...valueTokens(p.kpis), ...(readmeNumbers[slug] ?? projectNotes[slug] ?? []), ...oldNumbers(slug)])
 }
 
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0
@@ -67,8 +67,8 @@ describe('project numbers carry a source tag', () => {
   for (const p of projects) {
     it(`${p.slug}: every metric and KPI is tagged and approved`, () => {
       const old = new Set(oldNumbers(p.slug))
-      const readme = new Set(readmeNumbers[p.slug] ?? [])
-      for (const m of [...(p.metrics ?? []), ...(p.kpis ?? [])].filter((x) => x.id === 'README')) {
+      const readme = new Set(readmeNumbers[p.slug] ?? projectNotes[p.slug] ?? [])
+      for (const m of [...(p.metrics ?? []), ...(p.kpis ?? [])].filter((x) => x.id === 'README' || x.id === 'PROJECT-NOTES')) {
         for (const t of numberTokens(`${m.value} ${m.label}`)) expect(readme.has(t), `${t} is not in readmeNumbers.js`).toBe(true)
       }
       const metricVals = new Set(valueTokens(p.metrics))
@@ -79,7 +79,7 @@ describe('project numbers carry a source tag', () => {
         expect(isStr(k.value) && isStr(k.label)).toBe(true)
         for (const t of numberTokens(k.value)) {
           if (k.id === 'OLD-PORTFOLIO') expect(old.has(t), `${t} is not in the old ${p.slug} write-up`).toBe(true)
-          else if (k.id !== 'README') expect(metricVals.has(t) || old.has(t), `${t} (${k.id}) is not a fact-bank metric`).toBe(true)
+          else if (k.id !== 'README' && k.id !== 'PROJECT-NOTES') expect(metricVals.has(t) || old.has(t), `${t} (${k.id}) is not a fact-bank metric`).toBe(true)
         }
       }
     })
@@ -151,7 +151,7 @@ describe('system design objects', () => {
         }
       })
 
-      if (design.flow && !REWRITTEN.has(slug)) {
+      if (design.flow && !REWRITTEN.has(slug) && !projectNotes[slug]) {
         it('keeps every item and number from the old portfolio write-up', () => {
           const old = oldPortfolio[slug]
           expect(old, `no old write-up for ${slug}`).toBeTruthy()

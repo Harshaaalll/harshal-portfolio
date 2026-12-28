@@ -1,5 +1,6 @@
 // Animated cover per project slug (decorative SVG). Keyed by `slug` from src/data/projects.js.
 import NvidiaCatalogCover from './NvidiaCatalog.jsx'
+import CricketAiCover from './CricketAi.jsx'
 import RegragCover from './Regrag.jsx'
 import VoiceAgentAuditCover from './VoiceAgentAudit.jsx'
 import NegotiationGateCover from './NegotiationGate.jsx'
@@ -23,6 +24,7 @@ import StemcellsDbmsCover from './StemcellsDbms.jsx'
 
 export const covers = {
   'nvidia-catalog': NvidiaCatalogCover,
+  'cricket-ai': CricketAiCover,
   regrag: RegragCover,
   'voice-agent-audit': VoiceAgentAuditCover,
   'negotiation-gate': NegotiationGateCover,

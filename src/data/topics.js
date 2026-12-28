@@ -11,6 +11,6 @@ export const topics = [
   {
     id: 'ml',
     label: 'ML & data',
-    slugs: ['airfare-ml', 'hastkala-setu', 'market-sentiment', 'audit-insight', 'hydrera', 'road-safety', 'stemcells-dbms'],
+    slugs: ['cricket-ai', 'airfare-ml', 'hastkala-setu', 'market-sentiment', 'audit-insight', 'hydrera', 'road-safety', 'stemcells-dbms'],
   },
 ]
