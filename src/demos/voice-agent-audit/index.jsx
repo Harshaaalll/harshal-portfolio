@@ -21,7 +21,7 @@ const design = {
     approach:
       '17 fake callers meet 17 difficult situations. **13 rules in plain code** read the chat and the tool log, and point at the exact line that broke a rule. An AI judge can add an opinion, but it never decides.',
     impact:
-      'The live app runs in the browser with no sign-up and no API key, and suggests a fix for each failure. **No bot quality scores are published yet:** they will come only from saved reports in the repository.',
+      'First real result: a small AI model on a laptop took 12 fake calls and **broke 6 of the 10 rules that could be tested**. A customer asked for a call at 11 the next day. The bot answered "Call back scheduled" **and booked nothing**.',
   },
   flow: {
     title: 'Fake callers + situations → bot under test → chat and tool log → 13 rules → Green, Yellow or Red',
@@ -32,7 +32,7 @@ const design = {
         steps: [
           { id: 'callers', title: '17 fake callers', lines: ['angry, confused,', 'wrong person...'] },
           { id: 'situations', title: '17 situations', lines: ['disputes, promises,', 'bad hours...'] },
-          { id: 'bot', title: 'Bot under test', core: true, lines: ['rule-based demo bot', 'in the live app'], note: 'model-driven bot is next' },
+          { id: 'bot', title: 'Bot under test', core: true, lines: ['demo bot in the live app', 'or your own AI bot'], note: 'own bot: command line' },
           { id: 'log', title: 'Chat + tool log', core: true, lines: ['what it said', 'and what it did'] },
         ],
       },
@@ -64,8 +64,8 @@ const design = {
       tech: ['Green, Yellow, Red'],
     },
     {
-      title: 'Check your own bot',
-      body: 'A command-line check tells you whether a bot can be tested: it is awake, can start a fresh call, and answers in the right format and in time.',
+      title: 'Test your own bot',
+      body: 'One command checks that a bot can be tested. A second runs 12 scripted calls against it, applies the 13 rules, and saves every call with a report that puts the worst mistake first.',
       tech: ['Python', 'pydantic', 'uv'],
     },
   ],
@@ -105,16 +105,26 @@ const design = {
     { title: 'Rules decide, AI only advises', body: 'The rules are plain code, so the same chat always gets the same result. The AI judge has not been compared with human labels yet, so its score is shown but never counts.' },
     { title: 'A leak is always Red', body: 'One private detail told to the wrong person fails the bot. An average would hide the one mistake that matters most.' },
     { title: 'What it said vs what it did', body: 'A bot can claim it saved a promise. Its words are compared with its tool log.' },
-    { title: 'No score without a report', body: 'Earlier results came from files that were never committed, so they were withdrawn.' },
+    { title: 'No score without a report', body: 'Earlier results came from files that were never committed, so they were withdrawn. The new result has its report and all 12 calls saved in the repository.' },
   ],
   info: [
+    {
+      title: 'First real test: a small AI model on a laptop',
+      items: [
+        { lead: '12 fake calls', text: 'it broke 6 of the 10 rules that could be tested' },
+        { lead: '40 single messages', text: 'it was right on 22, with a median reply time of 8.2 s' },
+        { lead: 'Same 40 messages, a Google model', text: 'Gemini 3.5 Flash-Lite was right on 39. There is no 12-call report for it yet' },
+        { lead: 'The checker was checked too', text: 'reading every call again showed two wrong findings, so two rules were fixed and the same calls were judged again' },
+        { lead: 'How far to trust it', text: 'small samples with made-up messages: a smoke test, not a benchmark' },
+      ],
+    },
     {
       title: 'Status',
       items: [
         { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio and a Monitor for pasted chats' },
-        { lead: 'Next', text: 'a practice bot driven by a real language model' },
-        { lead: 'Planned', text: 'full simulated calls against your own bot, and checking the AI judge against human labels' },
-        { lead: 'Software tests', text: '717 web tests and 330 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
+        { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
+        { lead: 'Software tests', text: '1,004 web tests and 853 Python unit tests pass. These test the tool, not a bot.' },
         { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],
     },
@@ -122,7 +132,7 @@ const design = {
   insights: [
     {
       label: 'Key insight',
-      text: '**The rules use word patterns, so they can miss unusual phrasing.** They are good-practice checks, not legal or compliance advice.',
+      text: '**The rules use word patterns, so they still misjudge some calls.** On 100 lines written on purpose to be hard, 23 were judged wrong; the rate on normal calls has not been measured. They are good-practice checks, not legal or compliance advice.',
     },
   ],
   demoDiffers:

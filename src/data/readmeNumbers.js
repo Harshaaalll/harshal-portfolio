@@ -8,9 +8,17 @@ export const readmeNumbers = {
     '307', '404', '442', '482', '511', '269', '148', '109', '44', '42', '38', '37',
   ],
   // github.com/Harshaaalll/sanwaad, "Results" and "Run it"
-  sanwaad: ['490', '0.93', '0.79', '29'],
-  // github.com/Harshaaalll/Voice_Agent_Audit. It publishes no bot quality scores yet.
-  'voice-agent-audit': ['17', '13', '717', '330'],
+  sanwaad: ['490', '0.93', '0.79', '29', '0.92', '0.45', '1,080', '23'],
+  // github.com/Harshaaalll/Voice_Agent_Audit, "What it found in a real AI bot", "How it is tested", "Limits"
+  'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,004', '853'],
+}
+
+// The last commit of each project that this site was brought in line with.
+// check-readmes.mjs lists everything newer. Move a value forward only after the site has been updated.
+export const readmeSynced = {
+  regrag: '8bac157',
+  sanwaad: 'b93ee84',
+  'voice-agent-audit': '90f6d22',
 }
 
 // Old write-up numbers the owner has replaced. They may not appear on the site again.

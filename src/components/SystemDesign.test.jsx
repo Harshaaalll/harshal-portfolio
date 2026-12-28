@@ -68,7 +68,7 @@ describe('SystemDesign', () => {
     expect(html).toContain('<dl class="kpi-grid">')
     // Outcome tiles only: the test-count tile (175) was dropped; the count stays in the design text.
     expect(html).toContain('data-source="README"')
-    expect(html).toContain('<dd>None yet</dd>')
+    expect(html).toContain('<dd>6 of 10</dd>')
     expect(html).not.toContain('<dd>175</dd>')
     expect(html).toContain('The problem')
     // Withdrawn by the README until they are re-run.

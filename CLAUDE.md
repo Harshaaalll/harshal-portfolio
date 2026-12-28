@@ -10,6 +10,8 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
    Do not create repos.
 2. **A push to `main` updates the live site.** Harshal does the final review, so show him the change before pushing.
    Never deploy or publish in any other way.
+   One exception, agreed with Harshal on 28 Dec 2026: the daily project sync (CiteClause, Sanwaad, Voice Agent Audit)
+   may push its own updates to those three once all checks and the tester pass, then sends a short note.
 3. **Ask doubts as multiple-choice questions** (2 to 4 options, recommended one first). Ask before big changes.
 4. **No new npm packages and no global installs without asking.**
 5. **Explain all work in simple language, every time.** Short sentences, no jargon. Harshal often reads updates on his
@@ -37,6 +39,8 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
   `html[data-theme]`. three.js is used only for the 3D desk hero (`src/components/three`).
 - Commands: `npm run dev`, `npm run build`, `npx vitest run --maxWorkers=2`, `npm run lint`.
 - Before a push, run `node scripts/check-readmes.mjs`: it checks the site numbers against the GitHub READMEs.
+  It also lists commits made in CiteClause, Sanwaad and Voice Agent Audit since the last sync. Bring the pages in line
+  with them (only what their GitHub `main` publishes), then move `readmeSynced` in `src/data/readmeNumbers.js` forward.
 - **Every change must pass the tests, lint and build before you commit.**
 - `src/styles/designRules.test.js` enforces the design rules. Key ones: hex colours only in `tokens.css`; no looping
   (`infinite`) animations; heading weight 500; no uppercase tracked labels; nav is solid, not glass; hover never

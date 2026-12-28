@@ -20,7 +20,7 @@ const design = {
     approach:
       'A **LangGraph case pipeline** with Listener, Pattern, Judge and Ghostwriter agents, each with a declared contract. Replies are grounded in policy through **local hybrid RAG**. Refunds are only suggested by the model; code checks them against the ledger and a person approves the exact amount.',
     impact:
-      '**15/15** offline trajectory scenarios passed with **0 safety violations**. Hybrid retrieval reached **recall@5 0.93** on 29 cases. Loop evals rose from 3/13 to **13/13** passing scenarios. **490 tests** run without an API key.',
+      '**15/15** offline trajectory scenarios passed with **0 safety violations**. On 1,080 unseen synthetic complaints, the score for finding every policy clause a reply needs rose from 0.45 to **0.92** (strict@5). Loop evals rose from 3/13 to **13/13** passing scenarios. **490 tests** run without an API key.',
   },
   flow: {
     title: 'Complaint → triage → grounded reply → validated fix → human approval',
@@ -125,6 +125,8 @@ const design = {
       title: 'Key results',
       items: [
         { lead: 'Trajectory eval', text: '15/15 scenarios offline, with stand-ins for the model; tool-call success 0.973 with injected outages, median case latency about 1.3 s' },
+        { lead: 'Policy search', text: 'strict@5 0.92 on 1,080 unseen synthetic complaints, up from 0.45 before customer phrasings were added; 0.93 on 29 golden cases' },
+        { lead: 'Attacks on the money path', text: '23 of 23 stopped, against a mock ledger; the attacks are the project’s own' },
         { lead: 'Loop eval (MINT ladder)', text: '3/13 to 13/13 passing; unsafe answers 1 to 0 from the second rung' },
         { lead: 'Console', text: 'review UI with cases, model comparison, policy and explanation tabs, plus role-based accounts' },
         { lead: 'Stack', text: 'Python, LangGraph, FastAPI, SQLite, Gemini, Docker, GitHub Actions' },
@@ -138,7 +140,7 @@ const design = {
     },
   ],
   demoDiffers:
-    'In the browser, triage is keyword rules instead of LangGraph agents with Gemini, retrieval is BM25 only over a small fictional policy set, and sample replies are prepared drafts. The approval gate, argument digest, ledger validation and audit log are live code running on a mock ledger.',
+    'In the browser, triage is keyword rules instead of LangGraph agents with Gemini, retrieval is BM25 only over a small fictional policy set, and sample replies are prepared drafts. The approval gate, argument digest, ledger validation and audit log are live code running on a mock ledger. The live app runs the real code, also with simple stand-ins for the AI model. There you can type your own complaint and try to talk it into a refund.',
 }
 
 export default { meta, Demo, design }

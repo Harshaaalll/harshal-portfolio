@@ -89,17 +89,17 @@ export const projects = [
     category: 'Voice AI evals',
     origin: 'personal',
     summary:
-      'Test a loan-reminder bot before your customers do. Fake callers chat with it, 13 plain-code rules check what it said and did, and the run ends in a Green, Yellow or Red go-live verdict. An AI judge can advise, but never decides.',
+      'Test a loan-reminder bot before your customers do. Fake callers chat with it, 13 plain-code rules check what it said and did, and the run ends in a Green, Yellow or Red go-live verdict. A small AI bot broke 6 of the 10 rules that could be tested.',
     tags: ['Fake callers', 'Go-live verdict', 'Rule checks'],
-    // Its README publishes no bot quality scores yet, so these say what the tool checks.
     metrics: [
-      { id: 'README', value: '13', label: 'rules check every chat' },
+      { id: 'README', value: '6 of 10', label: 'testable rules broken by a small AI bot' },
+      { id: 'README', value: '13', label: 'plain-code rules check every chat' },
       { id: 'README', value: '17', label: 'fake callers' },
     ],
     kpis: [
+      { id: 'README', value: '6 of 10', label: 'Testable rules a small AI bot broke, 12 fake calls' },
       { id: 'README', value: '13', label: 'Rule checks in plain code' },
       { id: 'README', value: '17', label: 'Fake callers' },
-      { id: 'README', value: 'None yet', label: 'Published bot scores' },
     ],
     stack: ['Python', 'TypeScript', 'React', 'pytest + Vitest'],
     repo: 'https://github.com/Harshaaalll/Voice_Agent_Audit',
@@ -145,17 +145,17 @@ export const projects = [
     category: 'Multi-agent systems',
     origin: 'personal',
     summary:
-      'A LangGraph multi-agent system that turns customer complaints into resolved cases, with a human approval step before any money-moving action.',
+      'A LangGraph multi-agent system that turns customer complaints into resolved cases, with a human approval step before any money-moving action. The live app runs the real code, with simple stand-ins for the AI model: type a complaint and try to talk it into a refund.',
     tags: ['LangGraph', 'Human approval', 'Trace evals'],
     metrics: [
       { id: 'README', value: '490', label: 'tests' },
       { id: 'PJ-02', value: '15/15', label: 'offline test scenarios passed' },
       { id: 'PJ-02', value: '0', label: 'safety violations' },
-      { id: 'README', value: '0.93', label: 'retrieval recall@5 on 29 cases' },
+      { id: 'README', value: '0.92', label: 'policy search (strict@5) on 1,080 unseen synthetic complaints' },
     ],
     kpis: [
       { id: 'PJ-02', value: '15/15', label: 'Trajectory scenarios, offline' },
-      { id: 'README', value: '0.93', label: 'Recall@5 on 29 cases' },
+      { id: 'README', value: '0.92', label: 'Policy search (strict@5), 1,080 unseen synthetic complaints' },
       { id: 'PJ-02', value: '0', label: 'Safety violations' },
     ],
     stack: ['LangGraph', 'Gemini', 'Hybrid RAG', 'FastAPI'],
