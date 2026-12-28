@@ -23,7 +23,7 @@ function Page({ x, y, r, shade, children }) {
 
 export default function RegragCover() {
   return (
-    <Cover id="regrag" accent="teal" title="RegRAG" sub="Cited or not found" size={112} css={css}>
+    <Cover id="regrag" accent="teal" title="CiteClause" sub="Cited or not found" size={92} css={css}>
       <rect x="0" y="300" width="640" height="100" fill={`url(#cv-regrag-dots)`} opacity=".14" />
       <Page x={250} y={74} r={-9} shade={PAPER_2}>
         <Lines x={22} y={30} w={150} n={14} gap={15} fill={INK} opacity=".22" />

@@ -52,7 +52,7 @@ describe('3D desk: objects and actions', () => {
   })
   it('the projector runs the project it is showing', () => {
     expect(resolveAction('wall', 'regrag')).toEqual({ type: 'demo', slug: 'regrag' })
-    expect(hotspotLabel('wall', 'RegRAG')).toBe('Projector: run the RegRAG demo')
+    expect(hotspotLabel('wall', 'CiteClause')).toBe('Projector: run the CiteClause demo')
   })
   it('demo hotspots point at real projects', () => {
     for (const h of HOTSPOTS) {
@@ -61,7 +61,7 @@ describe('3D desk: objects and actions', () => {
     }
   })
   it('the click hint lives in the tooltip, not on the slide', () => {
-    expect(hotspotHint('wall', 'RegRAG')).toBe('Click to run the RegRAG demo')
+    expect(hotspotHint('wall', 'CiteClause')).toBe('Click to run the CiteClause demo')
     expect(hotspotHint('lamp')).toBe(hotspotLabel('lamp'))
     const scene = readFileSync(new URL('./deskScene.js', import.meta.url), 'utf8')
     expect(scene).not.toMatch(/Click to run|Now showing|slide\.role/)

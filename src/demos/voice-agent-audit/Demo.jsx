@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
-import { SampleButton, WhatHappened, Prepared, CallRow } from '../../components/demo-kit.jsx'
+import { SampleButton, Spoken, WhatHappened, Prepared, CallRow } from '../../components/demo-kit.jsx'
 import { useReducedMotion } from '../../lib/motion.js'
 import { CALLS, POLICY } from './calls.js'
 import { audit, RULES } from './rules.js'
+import { englishFor } from '../hinglish.js'
 import './audit.css'
 
 const VERDICT = {
@@ -110,7 +111,7 @@ export default function Demo() {
                   {editing ? (
                     <textarea className="va-edit" value={t.text} onChange={(e) => setTurn(i, e.target.value)} aria-label={`Edit turn ${i + 1}`} />
                   ) : (
-                    <div className="va-bubble">{t.text}</div>
+                    <div className="va-bubble"><Spoken text={t.text} english={englishFor(t.text)} /></div>
                   )}
                   {fl.length > 0 && (
                     <div className="va-flags">

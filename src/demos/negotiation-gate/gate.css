@@ -39,4 +39,10 @@
 .ng-idrow input { width: 100%; }
 .ng-form select:focus-visible, .ng-form input:focus-visible, .ng-idrow input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ng-idtest p { margin: 0; font-size: 0.9rem; }
+/* Phones: samples two by two and one title line, so the call itself starts on the first screen. */
+@media (max-width: 480px) {
+  .ng-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-bar .sample-btn { min-height: 44px; white-space: normal; text-align: left; line-height: 1.25; }
+  .ng-controls .btn { min-height: 44px; }
+}
 @media (max-width: 480px) { .ng-turn.is-borrower { max-width: 100%; } .ng-dl { grid-template-columns: 1fr; } }

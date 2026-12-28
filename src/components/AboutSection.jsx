@@ -89,7 +89,7 @@ export function ShortBio() {
  *   OT-06, OT-11 (seeded call simulator, A/B tests), OT-07 (telemetry per call), OT-13 (RBI audit of collector calls)
  *   WE-02, SC-01, SC-03, SC-06 (Standard Chartered GBS, Dataiku NLP pipeline for LMA loan agreements, DistilBERT, SBERT)
  *   WE-03, DG-01, DG-02 (DG Liger Consulting, RAG chatbot over client PDFs, model quantized to run without a GPU)
- *   PJ-01 RegRAG, PJ-02 Sanwaad, PJ-03 Voice Agent Audit (what each project is)
+ *   PJ-01 CiteClause (formerly RegRAG), PJ-02 Sanwaad, PJ-03 Voice Agent Audit (what each project is)
  *   EDUCATION (BITS Pilani Hyderabad, B.E. Electrical & Electronics Engineering, minor in Computing & Intelligence)
  * The only numbers are 5 and 10 (OT-02; "10 languages" is also in projects.js) and 2026 (already in the short text).
  */
@@ -115,10 +115,10 @@ export function LongBio() {
         runs on a laptop without a GPU.
       </ScrollLit>
       <ScrollLit>
-        On my own time I work on the same problems from other sides. RegRAG answers questions on RBI rules with page
-        citations and says &quot;not found&quot; when the sources do not back an answer. Sanwaad is a LangGraph
-        multi-agent flow for complaints, where a person approves every action that moves money. Voice Agent Audit is
-        an evaluation kit for a Hinglish payment-reminder voice agent. Each has a working demo on this site.
+        On my own time I work on the same problems from other sides. CiteClause finds the RBI rule that answers a question,
+        shows its page, and says &quot;not found&quot; when the match is weak. Sanwaad is a LangGraph
+        multi-agent flow for complaints, where a person approves every action that moves money. Voice Agent Audit
+        tests a loan-reminder bot with fake callers before it goes live. Each has a working demo on this site.
       </ScrollLit>
       <ScrollLit>
         I studied Electrical and Electronics Engineering, with a minor in Computing &amp; Intelligence, at BITS Pilani

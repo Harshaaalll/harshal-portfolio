@@ -20,7 +20,7 @@ const design = {
     approach:
       'A **LangGraph case pipeline** with Listener, Pattern, Judge and Ghostwriter agents, each with a declared contract. Replies are grounded in policy through **local hybrid RAG**. Refunds are only suggested by the model; code checks them against the ledger and a person approves the exact amount.',
     impact:
-      '**15/15** offline trajectory scenarios passed with **0 safety violations**. Hybrid retrieval reached **recall@5 1.00**. Loop evals rose from 3/13 to **13/13** passing scenarios. **472 tests** run without an API key.',
+      '**15/15** offline trajectory scenarios passed with **0 safety violations**. Hybrid retrieval reached **recall@5 0.93** on 29 cases. Loop evals rose from 3/13 to **13/13** passing scenarios. **490 tests** run without an API key.',
   },
   flow: {
     title: 'Complaint → triage → grounded reply → validated fix → human approval',
@@ -116,7 +116,7 @@ const design = {
     { title: 'Approval bound to a digest', body: 'A reviewer approves the exact arguments. If anything changes, the approval no longer matches, and the executor re-checks before running.' },
     {
       title: 'Hybrid over dense-only retrieval',
-      body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion scored strict@5 1.00 against 0.89 for dense-only on 19 golden cases, and handles Hindi, English and Hinglish policy text.',
+      body: 'BM25 plus multilingual embeddings fused by reciprocal rank fusion scored strict@5 0.93 against 0.79 for dense-only on 29 golden cases, and handles Hindi, English and Hinglish policy text.',
     },
     { title: 'Earned autonomy', body: 'A reply type posts without review only after reviewers have agreed with it repeatedly; policy thresholds are editable only within hard bounds, with a revertible log.' },
   ],
@@ -124,7 +124,7 @@ const design = {
     {
       title: 'Key results',
       items: [
-        { lead: 'Trajectory eval', text: '15/15 scenarios, tool-call success 0.973 with injected outages, median case latency about 1.3 s' },
+        { lead: 'Trajectory eval', text: '15/15 scenarios offline, with stand-ins for the model; tool-call success 0.973 with injected outages, median case latency about 1.3 s' },
         { lead: 'Loop eval (MINT ladder)', text: '3/13 to 13/13 passing; unsafe answers 1 to 0 from the second rung' },
         { lead: 'Console', text: 'review UI with cases, model comparison, policy and explanation tabs, plus role-based accounts' },
         { lead: 'Stack', text: 'Python, LangGraph, FastAPI, SQLite, Gemini, Docker, GitHub Actions' },

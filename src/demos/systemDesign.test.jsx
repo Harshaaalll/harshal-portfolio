@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { projects, projectBySlug } from '../data/projects.js'
 import { oldPortfolio } from '../data/oldPortfolio.js'
+import { readmeNumbers, withdrawnNumbers } from '../data/readmeNumbers.js'
 import { numberTokens, allStrings, normalise } from '../lib/numbers.js'
 import { plain } from '../components/RichText.jsx'
 import SystemDesign from '../components/SystemDesign.jsx'
@@ -15,13 +16,20 @@ const designs = [
   ...Object.entries(designOnly).map(([p, m]) => [p.split('/').pop().replace(/\.js$/, ''), m.default ?? m.design, 'design-only']),
 ]
 
-const SOURCE = /^(?:[A-Z]{2,}-\d+|NV-README|OLD-PORTFOLIO)$/
+const SOURCE = /^(?:[A-Z]{2,}-\d+|(?:NV-)?README|OLD-PORTFOLIO)$/
 const valueTokens = (list = []) => list.flatMap((m) => numberTokens(String(m.value)))
 
-/** Numbers this project may print: its card metrics, its KPIs, and its old-portfolio write-up. */
+// Projects whose own README replaced the old write-up entirely: none of the old text or numbers carries over.
+const REWRITTEN = new Set(['regrag', 'voice-agent-audit'])
+
+/** Old write-up numbers that still stand: not withdrawn, and not from a rewritten project. */
+const oldNumbers = (slug) =>
+  REWRITTEN.has(slug) ? [] : (oldPortfolio[slug]?.numbers ?? []).filter((n) => !withdrawnNumbers[slug]?.includes(n))
+
+/** Numbers this project may print: its card metrics, its KPIs, its README, and what still stands of its old write-up. */
 function approvedNumbers(slug) {
   const p = projectBySlug[slug] ?? {}
-  return new Set([...valueTokens(p.metrics), ...valueTokens(p.kpis), ...(oldPortfolio[slug]?.numbers ?? [])])
+  return new Set([...valueTokens(p.metrics), ...valueTokens(p.kpis), ...(readmeNumbers[slug] ?? []), ...oldNumbers(slug)])
 }
 
 const isStr = (s) => typeof s === 'string' && s.trim().length > 0
@@ -29,10 +37,7 @@ const isStr = (s) => typeof s === 'string' && s.trim().length > 0
 // Old write-up items and numbers deliberately dropped from a port, each with its reason.
 // Anything not listed here must still survive (see 'keeps every item and number' below).
 const RETIRED = {
-  regrag: {
-    items: ['Pipelines compared', 'Unit tests'], // "compared" overstated a benchmark not yet run; 49 tests contradicts résumé R3 (42)
-    numbers: ['49'],
-  },
+  sanwaad: { items: [], numbers: withdrawnNumbers.sanwaad }, // replaced by the README's newer figures
   'negotiation-gate': {
     items: ['Live-call defects fixed', 'Languages, 5 clients'], // relabelled: defects pinned by checks; live for 5 lenders
     numbers: ['2,732'], // a gate line count reads as padding, not a result
@@ -46,8 +51,10 @@ const RETIRED = {
 describe('honesty checker catches invented numbers', () => {
   it('rejects a number that no approved source holds, and an untagged KPI', () => {
     const ok = approvedNumbers('voice-agent-audit')
-    expect(ok.has('175')).toBe(true) // OLD-PORTFOLIO
-    expect(ok.has('43.5%')).toBe(true) // fact bank PJ-03
+    expect(ok.has('13')).toBe(true) // README
+    expect(approvedNumbers('sanwaad').has('13/13')).toBe(true) // OLD-PORTFOLIO
+    for (const n of ['119/120', '43.5%', '0.53', '175']) expect(ok.has(n), `${n} is withdrawn`).toBe(false)
+    expect(approvedNumbers('regrag').has('0.92')).toBe(false)
     expect(numberTokens('cut cost by 37% across 812 calls').filter((t) => !ok.has(t))).toEqual(['37%', '812'])
     expect(String(undefined)).not.toMatch(SOURCE)
     expect('MADE-UP').not.toMatch(SOURCE)
@@ -59,7 +66,11 @@ describe('honesty checker catches invented numbers', () => {
 describe('project numbers carry a source tag', () => {
   for (const p of projects) {
     it(`${p.slug}: every metric and KPI is tagged and approved`, () => {
-      const old = new Set(oldPortfolio[p.slug]?.numbers ?? [])
+      const old = new Set(oldNumbers(p.slug))
+      const readme = new Set(readmeNumbers[p.slug] ?? [])
+      for (const m of [...(p.metrics ?? []), ...(p.kpis ?? [])].filter((x) => x.id === 'README')) {
+        for (const t of numberTokens(`${m.value} ${m.label}`)) expect(readme.has(t), `${t} is not in readmeNumbers.js`).toBe(true)
+      }
       const metricVals = new Set(valueTokens(p.metrics))
       for (const m of p.metrics ?? []) expect(m.id, `${p.slug} metric "${m.label}" has no source id`).toMatch(SOURCE)
       expect((p.kpis ?? []).length, 'at most 4 KPIs').toBeLessThanOrEqual(4)
@@ -68,7 +79,7 @@ describe('project numbers carry a source tag', () => {
         expect(isStr(k.value) && isStr(k.label)).toBe(true)
         for (const t of numberTokens(k.value)) {
           if (k.id === 'OLD-PORTFOLIO') expect(old.has(t), `${t} is not in the old ${p.slug} write-up`).toBe(true)
-          else expect(metricVals.has(t) || old.has(t), `${t} (${k.id}) is not a fact-bank metric`).toBe(true)
+          else if (k.id !== 'README') expect(metricVals.has(t) || old.has(t), `${t} (${k.id}) is not a fact-bank metric`).toBe(true)
         }
       }
     })
@@ -140,7 +151,7 @@ describe('system design objects', () => {
         }
       })
 
-      if (design.flow) {
+      if (design.flow && !REWRITTEN.has(slug)) {
         it('keeps every item and number from the old portfolio write-up', () => {
           const old = oldPortfolio[slug]
           expect(old, `no old write-up for ${slug}`).toBeTruthy()

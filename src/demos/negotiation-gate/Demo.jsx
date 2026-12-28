@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CallRow, SampleButton, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
+import { CallRow, SampleButton, Spoken, WhatHappened, Prepared } from '../../components/demo-kit.jsx'
 import { useReducedMotion } from '../../lib/motion.js'
 import { BORROWER, CALLS } from './calls.js'
+import { englishFor } from '../hinglish.js'
 import { CONSEQUENCES, DATE_LADDER, LADDER, TOOLS, gate, identitySignal, initialState, prettyDate, rupees, runCall } from './gate.js'
 import './gate.css'
 
@@ -69,10 +70,6 @@ export default function Demo() {
 
   return (
     <div className="ng">
-      <p className="ng-note">
-        Fictional borrower ({BORROWER.first} {BORROWER.last}), lender ({BORROWER.lender}) and amounts, written for this demo. The gate
-        rules run live in your browser. The model's proposals are scripted and its spoken lines are prepared text.
-      </p>
       <div className="ng-bar" role="group" aria-label="Sample calls">
         {CHIPS.map((c) => (
           <SampleButton
@@ -94,13 +91,8 @@ export default function Demo() {
           </div>
           <p className="ng-replay">
             <Prepared kind="replay">Replay of a scripted call</Prepared>
-            {opening && <span className="ng-small">Showing the whole call. Press Restart to step through it turn by turn.</span>}
+            {opening && <span className="ng-small">Press Restart to step through it.</span>}
           </p>
-          <ol className="ng-turns" aria-live="polite">
-            {events.slice(0, shown).map((e, i) => (
-              <Turn key={`${call.id}-${i}`} e={e} i={i} index={opening ? i : 0} />
-            ))}
-          </ol>
           <div className="ng-controls">
             <button type="button" className="btn btn-primary btn-sm" onClick={next} disabled={done}>
               Next turn
@@ -112,11 +104,16 @@ export default function Demo() {
               Restart
             </button>
             <span className="ng-meta">
-              Turn <span className="m-pop" key={`t-${callId}-${shown}`}>{shown}</span> of {events.length}. Gate approved{' '}
+              Turn <span className="m-pop" key={`t-${callId}-${shown}`}>{shown}</span> of {events.length}. Approved{' '}
               <span className="m-pop" key={`a-${callId}-${counts.approve}`}>{counts.approve}</span>, refused{' '}
-              <span className="m-pop" key={`r-${callId}-${counts.refuse}`}>{counts.refuse}</span> (counted live)
+              <span className="m-pop" key={`r-${callId}-${counts.refuse}`}>{counts.refuse}</span> (live)
             </span>
           </div>
+          <ol className="ng-turns" aria-live="polite">
+            {events.slice(0, shown).map((e, i) => (
+              <Turn key={`${call.id}-${i}`} e={e} i={i} index={opening ? i : 0} />
+            ))}
+          </ol>
         </section>
 
         <aside className="ng-side">
@@ -124,6 +121,11 @@ export default function Demo() {
           <TryMove state={state} today={call.today} key={`${call.id}-${shown}`} />
         </aside>
       </div>
+
+      <p className="ng-note">
+        Fictional borrower ({BORROWER.first} {BORROWER.last}), lender ({BORROWER.lender}) and amounts, written for this demo. The gate
+        rules run live in your browser. The model's proposals are scripted and its spoken lines are prepared text.
+      </p>
 
       <IdentityTester />
 
@@ -144,7 +146,7 @@ function Turn({ e, i, index }) {
     return (
       <li className="ng-turn is-borrower m-row-enter" style={{ '--i': index }}>
         <span className="ng-who">Borrower, turn {i + 1}</span>
-        <div className="ng-bubble">{e.turn.text}</div>
+        <div className="ng-bubble"><Spoken text={e.turn.text} english={englishFor(e.turn.text)} /></div>
         <div className="ng-signals">
           <span className="ng-chip">{SIGNAL_TEXT[e.identity]}</span>
           {REPLY_TEXT[e.reply] && <span className="ng-chip">{REPLY_TEXT[e.reply]}</span>}
@@ -169,7 +171,7 @@ function Turn({ e, i, index }) {
         {ok && e.turn.say && (
           <div className="ng-say">
             <Prepared>Prepared phrasing</Prepared>
-            <p>{e.turn.say}</p>
+            <p><Spoken text={e.turn.say} english={englishFor(e.turn.say)} /></p>
           </div>
         )}
         {!ok && (
@@ -178,7 +180,7 @@ function Turn({ e, i, index }) {
             {e.turn.recover && (
               <>
                 <Prepared>Prepared phrasing</Prepared>
-                <p>{e.turn.recover}</p>
+                <p><Spoken text={e.turn.recover} english={englishFor(e.turn.recover)} /></p>
               </>
             )}
           </div>
@@ -313,11 +315,12 @@ function IdentityTester() {
       <label className="ng-idrow">
         <span>Person says</span>
         <input value={text} onChange={(ev) => setText(ev.target.value)} />
+        {englishFor(text) && <span className="spoken-en">{englishFor(text)}</span>}
       </label>
       <p aria-live="polite">
         <strong>{SIGNAL_TEXT[sig]}</strong>
         {sig === 'strong' && '. Identity latches; the gate may now discuss the loan.'}
-        {sig === 'weak' && `. Nothing is disclosed; the agent asks "Kya main ${BORROWER.first} ji se baat kar raha hoon?"`}
+        {sig === 'weak' && `. Nothing is disclosed; the agent asks "Kya main ${BORROWER.first} ji se baat kar raha hoon?" (Am I speaking with ${BORROWER.first}?)`}
         {sig === 'denied' && '. Nothing is disclosed; the agent ends politely.'}
         {sig === 'none' && '. Nothing is disclosed yet.'}
       </p>

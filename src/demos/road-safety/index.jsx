@@ -101,7 +101,7 @@ const design = {
       { id: 'out', lane: 'Output', title: 'Mapped analysis', sub: 'Severity by location' },
     ],
     edges: [
-      { from: 'tw', to: 'news', label: 'pivot' },
+      { from: 'tw', to: 'news' },
       { from: 'yt', to: 'news', label: 'pivot' },
       { from: 'news', to: 'scraper' },
       { from: 'scraper', to: 'filter' },

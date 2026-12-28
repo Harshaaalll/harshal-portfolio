@@ -34,6 +34,10 @@
 .demo-role { color: var(--muted); font-size: 1.05rem; margin-top: var(--s-1); }
 .demo-main .project-note { margin-bottom: 1.25rem; }
 .demo-stage { margin-top: 1.5rem; }
+.demo-steps { margin-top: var(--s-8); }
+.demo-steps h2 { font-size: var(--fs-h3); font-weight: 500; margin-bottom: var(--s-3); }
+/* Plain English under a Hinglish line in the voice demos. */
+.spoken-en { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
 
 /* Mode badge */
 .mode-badge {
@@ -207,6 +211,7 @@
 
 .diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .diagram { display: block; margin: 0 auto; max-width: none; font-family: var(--font-sans); }
+.swimlanes { max-width: 100%; height: auto; }
 .d-lane { fill: var(--surface-2); }
 .d-lane-alt { fill: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); }
 .d-lane-title { fill: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: 0; }

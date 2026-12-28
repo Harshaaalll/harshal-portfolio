@@ -24,6 +24,7 @@ const design = {
   },
   // Confirmed by Harshal on 28 Dec 2026.
   myPart: [
+    'Built the real-time voice agent (Gemini Live, Pipecat, FastAPI)',
     'Wrote the gate',
     'Traced each live-call defect into a regression check',
     'Built the call simulator',

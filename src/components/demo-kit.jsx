@@ -154,3 +154,13 @@ export function Prepared({ kind = 'prepared', children }) {
   const text = children || (kind === 'replay' ? 'Replay of a recorded run' : 'Prepared output')
   return <span className={`prepared-label prepared-${kind}`}>{text}</span>
 }
+
+/** A spoken Hinglish line with its plain English underneath, when there is one. */
+export function Spoken({ text, english }) {
+  return (
+    <>
+      <span lang="hi-Latn">{text}</span>
+      {english && <span className="spoken-en">{english}</span>}
+    </>
+  )
+}

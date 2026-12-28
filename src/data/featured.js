@@ -5,9 +5,9 @@ import { projectBySlug } from './projects.js'
 
 // Production work first: Negotiation Gate re-creates the agent that is live at OTO Capital.
 export const featured = [
-  { slug: 'negotiation-gate', metrics: [1, 3, 2] },
+  { slug: 'negotiation-gate', metrics: [1, 0, 2] },
   { slug: 'sanwaad', metrics: [1, 2] },
-  { slug: 'voice-agent-audit', metrics: [1, 0] },
+  { slug: 'voice-agent-audit', metrics: [0, 1] },
   { slug: 'regrag', metrics: [0, 1] },
 ]
 

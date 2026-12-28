@@ -14,7 +14,7 @@ const render = (el) => renderToStaticMarkup(h(MemoryRouter, null, el))
 const css = readFileSync(new URL('./now-building.css', import.meta.url), 'utf8')
 
 describe('Now building: data', () => {
-  it('picks RegRAG today, from the data', () => {
+  it('picks CiteClause today, from the data', () => {
     expect(pickNowBuilding()?.slug).toBe('regrag')
   })
   it('picks nothing when no project runs to the present', () => {
@@ -34,8 +34,8 @@ describe('Now building: widget', () => {
   it('collapsed pill is a round button named "Now building: <name>", hidden until placed', () => {
     const html = render(h(NowBuilding, { variant: 'demo' }))
     expect(html).toMatch(/<aside class="now-building" aria-label="Now building" data-variant="demo" data-shown="false" inert="">/)
-    expect(html).toMatch(/<button type="button" class="nb-pill" aria-label="Now building: RegRAG" aria-expanded="false">/)
-    expect(html).toContain('<span class="nb-label" aria-hidden="true">Now building: RegRAG</span>')
+    expect(html).toMatch(/<button type="button" class="nb-pill" aria-label="Now building: CiteClause" aria-expanded="false">/)
+    expect(html).toContain('<span class="nb-label" aria-hidden="true">Now building: CiteClause</span>')
     expect(html).not.toContain('role="dialog"')
   })
   it('home: shows only after the hero has gone, and never over Start here, All projects or the footer', () => {

@@ -4,7 +4,7 @@
 export const HOTSPOTS = [
   { id: 'laptop', label: 'Laptop: start here', action: { type: 'scroll', target: 'start' } },
   { id: 'wall', label: 'Projector: run the demo on the wall', action: { type: 'demo', slug: 'slide' } },
-  { id: 'books', label: 'Rulebooks: RegRAG demo', action: { type: 'demo', slug: 'regrag' } },
+  { id: 'books', label: 'Rulebooks: CiteClause demo', action: { type: 'demo', slug: 'regrag' } },
   { id: 'headset', label: 'Headset: Voice Agent Audit demo', action: { type: 'demo', slug: 'voice-agent-audit' } },
   { id: 'lamp', label: 'Lamp: switch the lights', action: { type: 'theme' } },
 ]

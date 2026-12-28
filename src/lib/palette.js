@@ -31,7 +31,7 @@ export function buildPaletteItems({ projects, statusOf, links, theme = 'light' }
 
   for (const p of projects) {
     const hasDemo = statusOf(p) !== 'upcoming'
-    const words = [p.title, p.role, p.category, ...(p.tags || []), ...(p.stack || [])].join(' ')
+    const words = [p.title, p.slug, p.role, p.category, ...(p.tags || []), ...(p.stack || [])].join(' ')
     const group = p.title
     if (hasDemo) {
       items.push({ id: `${p.slug}-demo`, group, label: `${p.title}: demo`, to: `/projects/${p.slug}`, keywords: `${words} launch demo` })

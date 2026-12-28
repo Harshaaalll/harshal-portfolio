@@ -10,7 +10,7 @@
  *
  * @typedef {Object} DemoMeta
  * @property {string} slug         Must equal the folder name and a slug in src/data/projects.js.
- * @property {DemoStep[]} steps    3 to 4 steps, shown as the numbered stepper above the demo.
+ * @property {DemoStep[]} steps    3 to 4 steps, shown as the numbered stepper under the demo.
  *
  * @typedef {Object} DesignNode
  * @property {string} id

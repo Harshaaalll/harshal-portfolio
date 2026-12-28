@@ -14,6 +14,8 @@ export default function Swimlanes({ data, title, desc = 'The same content is lis
         viewBox={`0 0 ${L.width} ${L.height}`}
         width={L.width}
         height={L.height}
+        // Shrinks to fit its card, down to the smallest size that still reads; below that the card scrolls.
+        style={{ minWidth: Math.round(L.width * 0.85) }}
         role="img"
         aria-labelledby={`${uid}-title ${uid}-desc`}
       >
@@ -43,14 +45,16 @@ export default function Swimlanes({ data, title, desc = 'The same content is lis
         {L.nodes.map((n) => (
           <g key={n.id} transform={`translate(${n.x} ${n.y})`}>
             <rect width={L.nodeW} height={L.nodeH} rx="10" className="d-node" />
-            <text x={L.nodeW / 2} y={n.sub ? 24 : 33} textAnchor="middle" className="d-node-title">
+            <text x={L.nodeW / 2} y={n.subLines.length ? 24 : 33} textAnchor="middle" className="d-node-title">
               {n.titleLines.map((t, k) => (
                 <tspan key={k} x={L.nodeW / 2} dy={k ? 14 : 0}>{t}</tspan>
               ))}
             </text>
-            {n.sub && (
+            {n.subLines.length > 0 && (
               <text x={L.nodeW / 2} y={n.titleLines.length > 1 ? 52 : 41} textAnchor="middle" className="d-node-sub">
-                {n.sub}
+                {n.subLines.map((t, k) => (
+                  <tspan key={k} x={L.nodeW / 2} dy={k ? 13 : 0}>{t}</tspan>
+                ))}
               </text>
             )}
           </g>

@@ -40,17 +40,15 @@ describe('featured data', () => {
       expect(src).not.toContain(m.label)
     }
   })
-  it('leads Negotiation Gate with defects, the replay and languages, and drops the test count from Sanwaad', () => {
+  it('leads Negotiation Gate with defects, prompt tokens and languages, and drops the test count from Sanwaad', () => {
     const byslug = Object.fromEntries(featuredProjects().map((f) => [f.slug, f.metrics.map((m) => m.id)]))
-    expect(byslug['negotiation-gate']).toEqual(['OT-05', 'OT-09', 'OT-02'])
+    expect(byslug['negotiation-gate']).toEqual(['OT-05', 'OT-03', 'OT-02'])
     const sanwaad = featuredProjects().find((f) => f.slug === 'sanwaad').metrics.map((m) => m.label)
-    expect(sanwaad).toEqual(['trajectory scenarios passed', 'safety violations'])
+    expect(sanwaad).toEqual(['offline test scenarios passed', 'safety violations'])
     expect(sanwaad).not.toContain('tests')
   })
-  it('adds the replay metric last, so earlier indices never shift', () => {
-    const ms = projectBySlug['negotiation-gate'].metrics
-    expect(ms.at(-1)).toEqual({ id: 'OT-09', value: '99.1%', label: 'agreement on a 3,110-call replay' })
-    expect(ms.slice(0, 3).map((m) => m.id)).toEqual(['OT-03', 'OT-05', 'OT-02'])
+  it('keeps the analytics replay (OT-09) off the gate, which it does not measure', () => {
+    expect(projectBySlug['negotiation-gate'].metrics.map((m) => m.id)).toEqual(['OT-03', 'OT-05', 'OT-02'])
   })
 })
 

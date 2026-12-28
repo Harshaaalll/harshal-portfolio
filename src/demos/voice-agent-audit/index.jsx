@@ -10,132 +10,123 @@ const meta = {
   ],
 }
 
+// Written from the Voice Agent Audit README of 28 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
 const design = {
-  headline: 'Layered evaluation and a retrieval service',
+  headline: 'Fake callers, plain-code rules and a go-live verdict',
   intro:
-    'AI callers phone a Hinglish collections bot, every broken rule is pinned to the exact turn, and each run ends in a Green, Yellow or Red go-live verdict. Bot Studio, Test Studio and Monitor run in the browser with no API key. Underneath is the evaluation kit: rule checks, an LLM judge to be scored against human labels (not yet measured), hybrid retrieval evals, and a FastAPI service on PostgreSQL with pgvector.',
+    'Fake callers chat with a loan-reminder bot, 13 rules check what it said and did, and each run ends in a Green, Yellow or Red answer: is it ready to go live? It is text only, and all data is synthetic.',
   tldr: {
     problem:
-      'A voice agent that calls borrowers must follow strict rules: no threats, no invented fees, and never reveal loan details to a wrong number. You cannot test it on real calls, **and an LLM judge cannot be trusted until it has been checked against people**.',
+      'A loan-reminder bot can sound polite and still tell a stranger how much someone owes, or say "I have noted your promise" **when it saved nothing**. Reading a few chats by hand misses this.',
     approach:
-      "Synthetic Hinglish borrowers with speech-recognition noise, **seven rule checks**, a judge model whose agreement with human labels will be scored with Cohen's kappa once labels exist, BLEU and chrF with a fact check, harmless-edit tests, and **hybrid retrieval over a policy corpus in pgvector**, all behind a FastAPI service with Redis and Langfuse tracing.",
+      '17 fake callers meet 17 difficult situations. **13 rules in plain code** read the chat and the tool log, and point at the exact line that broke a rule. An AI judge can add an opinion, but it never decides.',
     impact:
-      'On 120 real-model scenarios per prompt variant, retrieving only the matching rules cut prompt tokens by **43.5%** (806 to 455) and the right action was chosen **119/120** times. Hybrid retrieval reached **recall@3 0.53**, against 0.45 for BM25 alone. **175 tests** run without an API key.',
+      'The live app runs in the browser with no sign-up and no API key, and suggests a fix for each failure. **No bot quality scores are published yet:** they will come only from saved reports in the repository.',
   },
   flow: {
-    title: 'Synthetic call → agent → rule checks → judge, to be checked against humans → retrieval and service',
+    title: 'Fake callers + situations → bot under test → chat and tool log → 13 rules → Green, Yellow or Red',
     caption:
-      'Practice calls with known answers go to the agent. Rules catch the clear mistakes, and a second model judges the rest. Its agreement with human labels is to be measured before it is trusted; until labels exist it reads as unmeasured. The same agent is also served with retrieved policy, traced and queued.',
+      'Each fake caller is put in a difficult situation with the bot. Rules in plain code read the chat and the log of what the bot really did. The verdict says whether it is ready, and the bot is fixed and run again.',
     stages: [
       {
         steps: [
-          { id: 'calls', title: 'Synthetic calls', lines: ['6 intents, 3 language styles', 'ASR noise added on purpose', 'right answer known in advance'] },
-          { id: 'agent', title: 'Agent under test', core: true, lines: ['Gemini, Ollama or mock', 'static vs pruned prompt', 'reply plus tool call'] },
-          { id: 'rules', title: 'Rule checks', core: true, lines: ['7 deterministic checks:', 'format, action, amounts, threats, disclosure, length'] },
-          { id: 'judge', title: 'Judge vs humans', core: true, lines: ['Judge must be a different model from the agent', "Cohen's kappa vs human labels, once they exist"], note: 'bias probes' },
+          { id: 'callers', title: '17 fake callers', lines: ['angry, confused,', 'wrong person...'] },
+          { id: 'situations', title: '17 situations', lines: ['disputes, promises,', 'bad hours...'] },
+          { id: 'bot', title: 'Bot under test', core: true, lines: ['rule-based demo bot', 'in the live app'], note: 'model-driven bot is next' },
+          { id: 'log', title: 'Chat + tool log', core: true, lines: ['what it said', 'and what it did'] },
         ],
       },
       {
         steps: [
-          { id: 'retrieval', title: 'Hybrid retrieval', core: true, lines: ['Policy chunks in pgvector', 'BM25 + multilingual embeddings, fused by RRF'], note: 'recall@3 0.53 on 49 queries' },
-          { id: 'api', title: 'FastAPI service', core: true, lines: ['/respond /evaluate /retrieve', 'PostgreSQL store', 'Docker Compose'], note: '175 tests, run offline' },
-          { id: 'redis', title: 'Redis', core: true, lines: ['Judge-call cache', 'Job queue and worker'], note: 'runs resume after a stop' },
-          { id: 'langfuse', title: 'Langfuse dashboard', lines: ['Traces, tokens, latency', 'Static HTML dashboard'], note: 'unmeasured is shown as such' },
+          { id: 'rules', title: '13 rule checks', core: true, lines: ['Plain code, no AI', 'same chat, same result'] },
+          { id: 'judge', title: 'AI judge', lines: ['Optional and advisory', 'no human labels yet'], note: 'never decides' },
+          { id: 'verdict', title: 'Verdict', core: true, lines: ['Green, Yellow or Red', 'a leak is always Red'] },
+          { id: 'fix', title: 'Fix and run again', lines: ['The failing line is shown', 'with a suggested fix'] },
         ],
       },
     ],
-    footnote: 'Every number is either measured on the pipeline above or labeled as unmeasured.',
+    footnote: 'Rules decide, AI only advises.',
   },
   workflow: [
     {
-      title: 'Synthetic calls',
-      body: 'Generated borrowers across six intents (pay, need time, hardship, dispute, wrong number, abusive) and three language styles, with noise that mimics speech recognition. The correct action is known in advance.',
-      tech: ['Python', 'seeded generator'],
+      title: 'Fake calls',
+      body: 'Callers who are angry, confused or the wrong person, in situations such as disputes, promises and bad hours. They are text chats, so accents and noise are not tested.',
+      tech: ['TypeScript', 'React'],
     },
     {
-      title: 'Layered checks',
-      body: 'Seven deterministic rules, a judge model that must differ from the agent, kappa against human labels once they exist, bias probes for position and length, BLEU and chrF with a fact check, and metamorphic tests.',
-      tech: ['pytest', 'promptfoo', 'CI'],
+      title: 'Rule checks',
+      body: 'The rules use word patterns and the tool log. Claims such as "I have booked a callback" are compared with what the bot really saved.',
+      tech: ['plain code'],
     },
     {
-      title: 'Hybrid retrieval',
-      body: '34 policy chunks in pgvector, searched with BM25 plus multilingual embeddings fused by reciprocal rank fusion, then scored with recall, hit rate and MRR.',
-      tech: ['pgvector', 'BM25', 'RRF'],
+      title: 'Verdict and fix',
+      body: 'One private detail told to the wrong person fails the bot, however good its average score. Each failure points at its line and suggests a fix.',
+      tech: ['Green, Yellow, Red'],
     },
     {
-      title: 'Service and tracing',
-      body: 'FastAPI endpoints store runs in PostgreSQL. Redis caches judge calls and queues evaluation jobs for a worker. Langfuse traces each call, and real-model runs resume after a quota stop.',
-      tech: ['FastAPI', 'Redis', 'Langfuse'],
+      title: 'Check your own bot',
+      body: 'A command-line check tells you whether a bot can be tested: it is awake, can start a fresh call, and answers in the right format and in time.',
+      tech: ['Python', 'pydantic', 'uv'],
     },
   ],
   swimlanes: {
-    lanes: ['Scenarios', 'Agent', 'Evaluation', 'Service'],
+    lanes: ['Callers', 'Bot', 'Checks', 'Result'],
     nodes: [
-      { id: 'gen', lane: 'Scenarios', title: 'Synthetic calls', sub: 'several intents and language styles' },
-      { id: 'noise', lane: 'Scenarios', title: 'ASR noise', sub: 'added on purpose; right answer known' },
-      { id: 'agent', lane: 'Agent', title: 'Agent under test', sub: 'Gemini, Ollama or mock' },
-      { id: 'prompt', lane: 'Agent', title: 'Static vs pruned prompt', sub: 'only the matching rules retrieved' },
-      { id: 'rules', lane: 'Evaluation', title: 'Rule checks', sub: 'format, action, amounts, threats, disclosure, length' },
-      { id: 'judge', lane: 'Evaluation', title: 'LLM judge', sub: 'must differ from the agent model' },
-      { id: 'kappa', lane: 'Evaluation', title: 'Judge vs humans', sub: "Cohen's kappa, bias probes" },
-      { id: 'api', lane: 'Service', title: 'FastAPI', sub: '/respond /evaluate /retrieve' },
-      { id: 'pg', lane: 'Service', title: 'PostgreSQL + pgvector', sub: 'runs and policy chunks' },
-      { id: 'redis', lane: 'Service', title: 'Redis + Langfuse', sub: 'judge cache, job queue, traces' },
+      { id: 'callers', lane: 'Callers', title: '17 fake callers', sub: 'angry, confused, wrong person' },
+      { id: 'situations', lane: 'Callers', title: '17 situations', sub: 'disputes, promises, bad hours' },
+      { id: 'bot', lane: 'Bot', title: 'Bot under test', sub: 'text chat' },
+      { id: 'log', lane: 'Bot', title: 'Chat + tool log', sub: 'what it said and did' },
+      { id: 'judge', lane: 'Checks', title: 'AI judge', sub: 'optional, advisory' },
+      { id: 'rules', lane: 'Checks', title: '13 rule checks', sub: 'plain code, no AI' },
+      { id: 'verdict', lane: 'Result', title: 'Green, Yellow or Red', sub: 'a leak is always Red' },
+      { id: 'fix', lane: 'Result', title: 'Suggested fix', sub: 'at the failing line' },
     ],
     edges: [
-      { from: 'gen', to: 'noise' }, { from: 'noise', to: 'agent', label: 'call' }, { from: 'agent', to: 'prompt' },
-      { from: 'prompt', to: 'rules', label: 'reply + tool call' }, { from: 'rules', to: 'judge', label: 'what rules cannot see' },
-      { from: 'judge', to: 'kappa' }, { from: 'api', to: 'pg' }, { from: 'api', to: 'redis' }, { from: 'pg', to: 'prompt', label: 'hybrid retrieval' },
+      { from: 'callers', to: 'situations' }, { from: 'situations', to: 'bot', label: 'chat' }, { from: 'bot', to: 'log' },
+      { from: 'log', to: 'rules' }, { from: 'rules', to: 'verdict', label: 'decides' }, { from: 'log', to: 'judge' },
+      { from: 'verdict', to: 'fix' }, { from: 'fix', to: 'bot', label: 'run again' },
     ],
   },
   sequence: [
-    { from: 'Scenario generator', to: 'Agent', label: 'borrower turn with ASR noise' },
-    { from: 'Agent', to: 'Retriever', label: 'fetch matching policy rules' },
-    { from: 'Retriever', to: 'Agent', label: 'BM25 + embeddings, fused by RRF' },
-    { from: 'Agent', to: 'Rule checks', label: 'reply and tool call' },
-    { from: 'Rule checks', to: 'Judge', label: 'passes deterministic rules' },
-    { from: 'Judge', to: 'Report', label: 'scores, or "unmeasured" without human labels' },
-    { from: 'Rule checks', to: 'Report', label: 'pass/fail per rule' },
+    { from: 'Fake caller', to: 'Bot', label: 'message' },
+    { from: 'Bot', to: 'Tool log', label: 'what it really did' },
+    { from: 'Bot', to: 'Fake caller', label: 'reply' },
+    { from: 'Bot', to: 'Rules', label: 'full chat' },
+    { from: 'Tool log', to: 'Rules', label: 'compared with its claims' },
+    { from: 'Rules', to: 'Verdict', label: 'pass or fail, with the line' },
   ],
   dataModel: [
-    { entity: 'Scenario', fields: ['intent (pay, need time, hardship, dispute, wrong number, abusive)', 'language style', 'expected action', 'noisy transcript'] },
-    { entity: 'AgentRun', fields: ['scenario', 'prompt variant', 'reply', 'tool call', 'tokens', 'latency'] },
-    { entity: 'RuleResult', fields: ['run', 'rule', 'pass', 'evidence'] },
-    { entity: 'JudgeScore', fields: ['run', 'criterion', 'score', 'judge model', 'human label (optional)'] },
-    { entity: 'PolicyChunk', fields: ['text', 'embedding (pgvector)', 'source rule'] },
+    { entity: 'Caller', fields: ['mood', 'who they are', 'way of speaking'] },
+    { entity: 'Situation', fields: ['goal', 'account facts (fictional)', 'time of call'] },
+    { entity: 'Chat', fields: ['turns', 'tool log'] },
+    { entity: 'RuleResult', fields: ['rule', 'pass or fail', 'failing line', 'suggested fix'] },
   ],
   decisions: [
-    { title: 'Judge must differ from the agent', body: 'Enforced in code, and the report prints "unmeasured" for any criterion with no human labels yet.' },
-    {
-      title: 'Hybrid over dense-only retrieval',
-      body: 'A multilingual embedding model alone scored recall@3 0.54 on English queries but only 0.11 on Hinglish. Adding BM25 and fusing the two by reciprocal rank fusion recovered the Hinglish queries.',
-    },
-    { title: 'Rules before judges', body: 'Clear-cut failures (threats, disclosure, wrong amounts) are caught by deterministic checks that are cheap, repeatable and never disagree with themselves.' },
-    { title: 'Built for free-tier limits', body: 'Retries, a fail-fast on daily quota and an on-disk response cache mean a stopped run costs nothing to resume.' },
+    { title: 'Rules decide, AI only advises', body: 'The rules are plain code, so the same chat always gets the same result. The AI judge has not been compared with human labels yet, so its score is shown but never counts.' },
+    { title: 'A leak is always Red', body: 'One private detail told to the wrong person fails the bot. An average would hide the one mistake that matters most.' },
+    { title: 'What it said vs what it did', body: 'A bot can claim it saved a promise. Its words are compared with its tool log.' },
+    { title: 'No score without a report', body: 'Earlier results came from files that were never committed, so they were withdrawn.' },
   ],
   info: [
     {
-      title: 'Key results',
+      title: 'Status',
       items: [
-        { lead: 'Prompt pruning', text: '806 to 455 tokens; decision 120/120 (static) vs 119/120 (pruned); account-disclosure check 118/120 vs 115/120, within noise.' },
-        {
-          lead: 'RAG costs accuracy here',
-          text: 'On 40 scenarios the decision was right 40/40 with the full static prompt, 39/40 pruned, and 31/40 with retrieved policy; context recall was only 0.39 (95% CI 0.26 to 0.53).',
-        },
-        { lead: 'Metric blind spot', text: 'BLEU scored a wrong-amount translation about 0.90; a fact check catches it.' },
-        { lead: 'Process', text: 'An independent test agent found 29 issues across four slices (24 defects, 5 minor) before they were merged.' },
-        { lead: 'Stack', text: 'Python, FastAPI, PostgreSQL with pgvector, Redis, Docker Compose, Langfuse, GitHub Actions, promptfoo.' },
+        { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio and a Monitor for pasted chats' },
+        { lead: 'Next', text: 'a practice bot driven by a real language model' },
+        { lead: 'Planned', text: 'full simulated calls against your own bot, and checking the AI judge against human labels' },
+        { lead: 'Software tests', text: '717 web tests and 330 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],
     },
   ],
   insights: [
     {
       label: 'Key insight',
-      text: '**The data is synthetic and the retrieval gold set is small, so these numbers show that the pipeline works and where retrieval breaks, not how a production agent performs.** Judge-versus-human agreement is reported only once human labels exist, and until then it is shown as unmeasured.',
+      text: '**The rules use word patterns, so they can miss unusual phrasing.** They are good-practice checks, not legal or compliance advice.',
     },
   ],
   demoDiffers:
-    'The browser demo keeps only the deterministic rule layer, rewritten in JavaScript for three fictional transcripts, and runs it live as you edit. The LLM-judge panel shows prepared text for the unedited samples; there is no agent, retrieval, database or tracing in the browser.',
+    'This page runs a smaller set of rules on three fictional transcripts, live as you edit. The judge panel shows prepared text. The live app has the full set of rules, the fake callers and the demo bot.',
 }
 
 export default { meta, Demo, design }

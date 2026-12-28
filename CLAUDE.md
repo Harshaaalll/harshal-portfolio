@@ -36,6 +36,7 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
 - Vite 8, React 19 (JSX), react-router 7, plain CSS with tokens in `src/styles/tokens.css`, light/dark via
   `html[data-theme]`. three.js is used only for the 3D desk hero (`src/components/three`).
 - Commands: `npm run dev`, `npm run build`, `npx vitest run --maxWorkers=2`, `npm run lint`.
+- Before a push, run `node scripts/check-readmes.mjs`: it checks the site numbers against the GitHub READMEs.
 - **Every change must pass the tests, lint and build before you commit.**
 - `src/styles/designRules.test.js` enforces the design rules. Key ones: hex colours only in `tokens.css`; no looping
   (`infinite`) animations; heading weight 500; no uppercase tracked labels; nav is solid, not glass; hover never
