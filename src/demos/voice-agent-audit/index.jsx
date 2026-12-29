@@ -10,7 +10,7 @@ const meta = {
   ],
 }
 
-// Written from the Voice Agent Audit README of 28 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
+// Written from the Voice Agent Audit README of 29 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
 const design = {
   headline: 'Fake callers, plain-code rules and a go-live verdict',
   intro:
@@ -119,12 +119,23 @@ const design = {
       ],
     },
     {
+      title: 'Two newer tests: 20 stories each, two models',
+      items: [
+        { lead: 'A detail heard wrong', text: 'one amount, date or time reached the bot wrong. Neither model checked it before saving' },
+        { lead: 'Gemini 3.5 Flash-Lite', text: 'said the value aloud afterwards, so the scripted customer could correct it in 18 of 20 calls. In one call a wrong amount stayed saved' },
+        { lead: 'The small laptop model', text: 'only 9 of its 20 calls could be judged, and in 5 of those the wrong detail stayed saved' },
+        { lead: 'Cut off before the amount', text: 'Gemini 3.5 Flash-Lite saved a promise for an amount the customer had not heard in 12 of 20 calls. For the small model only 8 calls could be judged, and 6 went wrong this way' },
+        { lead: 'How far to trust it', text: 'made-up customers, text only, one run each' },
+      ],
+    },
+    {
       title: 'Status',
       items: [
         { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio and a Monitor for pasted chats' },
         { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
         { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
-        { lead: 'Software tests', text: '1,004 web tests and 853 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Software tests', text: '1,030 web tests and 1,097 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Live site', text: 'checked once a day by one script, with written steps for going back if it breaks' },
         { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],
     },
