@@ -62,6 +62,53 @@
 .exp-link:hover { text-decoration-color: currentColor; }
 .exp-edu { border-bottom: 0; }
 
+/* Work blocks: the pieces of one job, each with a moving picture. They sit under the text in the right-hand
+   column and are free of its 68ch limit. */
+.work-wrap {
+  grid-column: 2;
+  min-width: 0;
+  padding-top: var(--s-2);
+}
+.work-lead {
+  margin: 0 0 var(--s-4);
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+.work-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-6);
+}
+.work { min-width: 0; }
+/* Paused here and moved along by lib/motion/clock.js, only while on screen (as on the project pictures). */
+.work-cover * { animation-play-state: paused !important; }
+.work-text {
+  display: grid;
+  gap: var(--s-1);
+  padding-top: var(--s-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.work-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.work-line {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.work .metric { max-width: 100%; min-width: 0; }
+
+@media (max-width: 960px) {
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .exp-row {
     grid-template-columns: minmax(0, 1fr);
@@ -69,4 +116,7 @@
     padding: var(--s-5, 1.25rem) 0;
   }
   .exp-dates { padding-top: 0; }
+  /* Phones: one block per row with a full-width picture. Beside the words it was too small to read. */
+  .work-wrap { grid-column: 1; }
+  .work-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
 }

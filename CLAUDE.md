@@ -23,6 +23,9 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
    picks what to improve from it. It must read well on a phone.
 8. **Use the small agent team** in `docs/TEAM.md`: product manager and designer debate big choices, the tester checks
    every change. Small fixes skip the debate.
+9. **At most 15 commits a day in total, across all of Harshal's projects** (India time). If there is more work,
+   hold it and spread the commits over the next days, on their real dates. Until then, show Harshal a local live demo
+   of each round. Count first: `bash ~/.claude/commits-today.sh`.
 
 ## Honesty rules for the content
 
@@ -69,6 +72,10 @@ Done and pushed:
   the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
 - Lifelike moving project pictures (`src/covers`, shared materials in `Frame.jsx`). `src/lib/motion/clock.js` moves only
   the ones on screen, 20 times a second; keep blur filters out of them, they are slow.
+- Experience page: the OTO job shows six work blocks (`WorkBlocks.jsx`, the `work` list in `ExperienceSection.jsx`),
+  each with a moving picture from `src/covers/work` (no lettering; words and numbers are real text below). Facts
+  come from the fact bank and Harshal's OTO work record (kept outside the repo). Never name lenders or colleagues,
+  never claim money recovered or the whole agent.
 - Cricket AI (`src/demos/cricket-ai`): a blind replay of saved model output. Its repo is not public, so its numbers sit in
   `projectNotes` (`readmeNumbers.js`). Projects page only, play money in one line, no betting words in the demo.
 - New one-page résumé PDF (`public/resume.pdf`), built from the fact bank.

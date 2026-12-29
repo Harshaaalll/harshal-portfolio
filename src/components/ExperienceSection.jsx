@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { demoSlugs } from '../demos/registry.js'
+import WorkBlocks from './WorkBlocks.jsx'
 import './ExperienceSection.css'
 
 /*
@@ -10,6 +11,15 @@ import './ExperienceSection.css'
  *   WE-03 DG Liger Consulting: bullets D1 and D2 (DG-01, DG-02)
  *   EDUCATION: degree, minor and years only.
  * Date ranges are written with "to".
+ *
+ * `work` (OTO only): six pieces of that job, each shown with a moving picture (src/covers/work). Sources:
+ *   gate OT-04 and OT-05 (845 checks by October, 201 in the first suite), listen OT-05, sim OT-06,
+ *   prompt OT-03 and OT-08, switch OT-09, audit OT-13.
+ *   The wording of how each piece works (five borrower types, no audio, two bugs on the simulator's first run,
+ *   the gate ruling before the agent speaks, defects traced to a line of code, safety fixes tested on the right
+ *   person) comes from Harshal's own OTO work record (29 Dec 2026, kept outside this public repo).
+ * Never here: lender or colleague names, money recovered (it was not measured), or "built the whole agent".
+ * `metrics` stays as the short list for Home (ExperienceBrief); this page shows the work blocks instead.
  */
 export const EXPERIENCE = [
   {
@@ -20,7 +30,50 @@ export const EXPERIENCE = [
     dates: 'Aug 2026 to present',
     summary: [
       'Real-time Gemini Live voice agent for loan-collection calls (Pipecat, FastAPI, PostgreSQL), live for 5 lenders in 10 languages.',
-      'Moved post-call analytics to a new model after a 3,110-call replay showed 99.1% agreement.',
+    ],
+    work: [
+      {
+        id: 'gate',
+        title: 'Code decides, not the prompt',
+        line: 'The agent asks first. Python code approves or refuses each action before the agent speaks.',
+        value: '845',
+        label: 'checks on the gate by October, up from a 201-check suite',
+      },
+      {
+        id: 'listen',
+        title: 'Listening to live calls',
+        line: 'Each defect was traced to its line of code and fixed. Safety fixes are also tested on the right person.',
+        value: '49',
+        label: 'defects fixed over 16 review rounds',
+      },
+      {
+        id: 'sim',
+        title: 'Pretend borrowers',
+        line: 'Five borrower types test the negotiation rules after every change, in seconds and with no audio. The first run found two real bugs.',
+        value: '500+',
+        label: 'simulated calls per change',
+      },
+      {
+        id: 'prompt',
+        title: 'A much shorter prompt',
+        line: 'Rules moved out of the prompt and into code. Also fixed a caching bug that made 140 caches where 23 were needed.',
+        value: '78%',
+        label: 'fewer prompt tokens per turn (16,558 to 3,596)',
+      },
+      {
+        id: 'switch',
+        title: 'A safe model switch',
+        line: 'Post-call analytics moved to a new model, with the old one kept as backup. Cost per call fell from INR 0.58 to INR 0.22 across 8,402 calls.',
+        value: '99.1%',
+        label: 'agreement in a 3,110-call replay before the switch',
+      },
+      {
+        id: 'audit',
+        title: 'Lessons from human calls',
+        line: 'Audited human collector calls against RBI norms and locked the banned practices out of the agent.',
+        value: '26',
+        label: 'calls audited: 17 practices flagged, 9 locked out',
+      },
     ],
     metrics: [
       { value: '78%', label: 'fewer prompt tokens per turn (16,558 to 3,596)' },
@@ -83,7 +136,7 @@ export default function ExperienceSection({ hasDemo = (slug) => demoSlugs.has(sl
                     {s}
                   </p>
                 ))}
-                {r.metrics.length > 0 && (
+                {!r.work && r.metrics.length > 0 && (
                   <ul className="exp-metrics" aria-label={`${r.company} results`}>
                     {r.metrics.map((m) => (
                       <li key={m.label} className="metric">
@@ -99,6 +152,7 @@ export default function ExperienceSection({ hasDemo = (slug) => demoSlugs.has(sl
                   </Link>
                 )}
               </div>
+              {r.work && <WorkBlocks company={r.company} work={r.work} />}
             </li>
           ))}
         </ol>

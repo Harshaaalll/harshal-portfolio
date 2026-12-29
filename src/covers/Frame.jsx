@@ -143,7 +143,8 @@ export function Cover({ id, accent, dark = false, title, sub, size = 64, css = '
   const a = tone(accent, dark)
   const bg = dark ? NIGHT : PAPER
   const fg = dark ? CREAM : INK
-  const lines = Array.isArray(title) ? title : [title]
+  // Without a title the picture fills the frame: the Experience work pictures carry their words as real text below.
+  const lines = title ? [title].flat() : []
   const lh = size * 0.9
   const y0 = 366 - (lines.length - 1) * lh
   const base = `.${c} .a{transform-box:fill-box;transform-origin:center}
@@ -166,10 +167,14 @@ export function Cover({ id, accent, dark = false, title, sub, size = 64, css = '
       </defs>
       <rect width="640" height="400" fill={`url(#${c}-vig)`} />
       {children}
-      <rect x="36" y="34" width="22" height="4" fill={a} />
-      <text x="66" y="40" fontFamily={MONO} fontSize="14" fill={a} fontWeight="500">
-        {sub}
-      </text>
+      {sub && (
+        <>
+          <rect x="36" y="34" width="22" height="4" fill={a} />
+          <text x="66" y="40" fontFamily={MONO} fontSize="14" fill={a} fontWeight="500">
+            {sub}
+          </text>
+        </>
+      )}
       <g transform={`translate(34 ${y0}) scale(0.86 1)`}>
         {lines.map((t, i) => (
           <text

@@ -4,6 +4,7 @@ import { createElement as h } from 'react'
 import { MemoryRouter } from 'react-router-dom'
 import ExperienceSection, { EXPERIENCE } from './ExperienceSection.jsx'
 import { demoSlugs } from '../demos/registry.js'
+import { workCovers } from '../covers/work/index.js'
 
 // Built from parts so this file never contains the guarded strings themselves (designRules guard).
 const WORK_MAIL = ['oto', 'capital', '.in'].join('')
@@ -46,13 +47,40 @@ describe('Experience section', () => {
   })
 
   it('carries the fact-bank numbers, unfilled metric rows and links to the related demos', () => {
-    for (const n of ['5 lenders in 10 languages', '78%', '16,558 to 3,596', '49', '201-check', '3,110-call', '99.1%', 'INR 0.22', 'INR 0.58', '8,402', '90%', '98.6%', '30+', '6 GB to 2 GB']) {
+    for (const n of ['5 lenders in 10 languages', '78%', '16,558 to 3,596', '49', '201-check', '3,110-call', '99.1%', 'INR 0.22', 'INR 0.58', '8,402', '90%', '98.6%', '30+', '6 GB to 2 GB', '845', '16 review rounds', '500+', '140 caches where 23 were needed', '26 calls audited: 17 practices flagged, 9 locked out']) {
       expect(text).toContain(n)
     }
     for (const r of EXPERIENCE) {
       if (demoSlugs.has(r.link.slug)) expect(html).toContain(`href="/projects/${r.link.slug}"`)
     }
     expect(html).toContain('href="/projects/negotiation-gate"')
+  })
+
+  it('shows the OTO job as six work blocks, each with a decorative picture, a title, a line and one number', () => {
+    const oto = EXPERIENCE.find((r) => r.id === 'oto')
+    expect(EXPERIENCE.filter((r) => r.work).map((r) => r.id)).toEqual(['oto'])
+    expect(oto.work.map((w) => w.id)).toEqual(Object.keys(workCovers))
+    expect(oto.work).toHaveLength(6)
+    const blocks = html.split('<li class="work">').slice(1)
+    expect(blocks).toHaveLength(6)
+    oto.work.forEach((w, i) => {
+      expect(blocks[i]).toContain(`<h4 class="work-title">${w.title}</h4>`)
+      expect(blocks[i]).toContain(`<strong>${w.value}</strong>`)
+      expect(blocks[i]).toMatch(/<div class="project-cover work-cover"><div[^>]*><svg class="cv-work-/)
+    })
+    // The numbers live in the blocks here, so the short list kept for Home is not repeated.
+    expect(html).not.toContain('aria-label="OTO Capital results"')
+    expect(html).toContain('aria-label="Standard Chartered Global Business Services results"')
+  })
+
+  it('keeps the work blocks inside what Harshal may claim', () => {
+    const words = EXPERIENCE.flatMap((r) => r.work ?? []).map((w) => `${w.title} ${w.line} ${w.label}`).join(' ')
+    // No lender or colleague names. This list of the only proper nouns allowed keeps the names themselves out of the repo.
+    const sentences = EXPERIENCE.flatMap((r) => r.work ?? []).flatMap((w) => [w.title, ...w.line.split(/(?<=\.) /), w.label])
+    const named = sentences.flatMap((s) => s.split(' ').slice(1)).map((word) => word.replace(/[.,:]$/, '')).filter((word) => /^[A-Z]/.test(word))
+    expect(named.filter((word) => !['Python', 'RBI', 'INR', 'October'].includes(word))).toEqual([])
+    // Nothing about money recovered, and no claim to the whole agent.
+    expect(words).not.toMatch(/recover|built the|whole agent|one check per/i)
   })
 
   it('hides a demo link whose route does not exist', () => {
