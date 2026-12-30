@@ -37,7 +37,7 @@
   color: var(--muted);
   font-weight: 400;
 }
-.exp-summary { margin: 0; }
+.exp-summary { margin: 0; overflow-wrap: anywhere; }
 .exp-metrics {
   list-style: none;
   display: grid;
@@ -79,9 +79,11 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-8) var(--s-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-10) var(--s-6);
 }
+/* Three blocks would leave a hole in two columns, so they share one row. */
+.work-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .work { min-width: 0; }
 /* Paused here and moved along by lib/motion/clock.js, only while on screen (as on the project pictures). */
 .work-cover * { animation-play-state: paused !important; }
@@ -94,19 +96,21 @@
 }
 .work-title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.25;
 }
 .work-line {
   margin: 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 1rem;
 }
 .work .metric { max-width: 100%; min-width: 0; }
 
+/* Narrow laptops and tablets: the blocks take the full row width, so two per row stay large. */
 @media (max-width: 960px) {
-  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-wrap { grid-column: 1 / -1; }
+  .work-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
@@ -118,5 +122,5 @@
   .exp-dates { padding-top: 0; }
   /* Phones: one block per row with a full-width picture. Beside the words it was too small to read. */
   .work-wrap { grid-column: 1; }
-  .work-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .work-grid, .work-grid-3 { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
 }

@@ -24,7 +24,7 @@ export default function WorkBlocks({ company, work }) {
       <p className="work-lead">
         My work there, in {work.length} parts
       </p>
-      <ul className="work-grid" aria-label={`${company}: pieces of work`}>
+      <ul className={work.length === 3 ? 'work-grid work-grid-3' : 'work-grid'} aria-label={`${company}: pieces of work`}>
         {work.map((w) => (
           <li key={w.id} className="work">
             <WorkPicture id={w.id} />
