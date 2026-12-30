@@ -131,7 +131,7 @@ const design = {
     {
       title: 'Status',
       items: [
-        { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio and a Monitor for pasted chats' },
+        { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio, a Monitor for pasted chats and a go-live checklist: 12 questions to answer before a bot calls real people' },
         { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
         { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
         { lead: 'Software tests', text: '1,057 web tests and 1,097 Python unit tests pass. These test the tool, not a bot.' },

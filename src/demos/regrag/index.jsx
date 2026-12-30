@@ -128,6 +128,14 @@ const design = {
         { lead: 'Not scored yet', text: 'the separate Python pipelines (classic, hybrid, agentic) are written and unit-tested, with no end-to-end scores' },
       ],
     },
+    {
+      title: 'Status',
+      items: [
+        { lead: 'Live site', text: 'a script checks the pages, the search and one written answer once a day (the answer only while Gemini has free quota left). GitHub sends an email if the check fails' },
+        { lead: 'Answer server', text: 'has its own automatic tests with a fake Gemini: bad requests, the limit for one visitor, no quota left, and Gemini being down' },
+        { lead: 'When Gemini fails', text: 'a model that fails twice in a row is left alone for a minute, so visitors do not wait for nothing' },
+      ],
+    },
   ],
   insights: [
     {

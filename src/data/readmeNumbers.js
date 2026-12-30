@@ -26,9 +26,9 @@ export const projectNotes = {
 // The last commit of each project that this site was brought in line with.
 // check-readmes.mjs lists everything newer. Move a value forward only after the site has been updated.
 export const readmeSynced = {
-  regrag: '8bac157',
+  regrag: 'ad7c786',
   sanwaad: '9851c23',
-  'voice-agent-audit': '9f8dc52',
+  'voice-agent-audit': '03914a5',
 }
 
 // Old write-up numbers the owner has replaced. They may not appear on the site again.
