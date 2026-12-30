@@ -12,14 +12,16 @@ import './ExperienceSection.css'
  *   EDUCATION: degree, minor and years only.
  * Date ranges are written with "to".
  *
- * `work` (OTO only): six pieces of that job, each shown with a moving picture (src/covers/work). Sources:
- *   gate OT-04 and OT-05 (845 checks by October, 201 in the first suite), listen OT-05, sim OT-06,
+ * `work`: the pieces of each job, each shown with a moving picture (src/covers/work). Sources:
+ *   clause SC-01 and SC-04, rare SC-03, filter SC-05 and SC-06, pdfchat DG-01, shrink DG-02 (DG-03 is left to the
+ *   Market Sentiment project, never both). For OTO: gate OT-04 and OT-05 (845 checks by October, 201 in the first suite), listen OT-05, sim OT-06,
  *   prompt OT-03 and OT-08, switch OT-09, audit OT-13.
  *   The wording of how each piece works (five borrower types, no audio, two bugs on the simulator's first run,
  *   the gate ruling before the agent speaks, defects traced to a line of code, safety fixes tested on the right
  *   person) comes from Harshal's own OTO work record (29 Dec 2026, kept outside this public repo).
  * Never here: lender or colleague names, money recovered (it was not measured), or "built the whole agent".
- * `metrics` stays as the short list for Home (ExperienceBrief); this page shows the work blocks instead.
+ * `metrics` and `summary` stay as the short text for Home (ExperienceBrief). This page shows the work blocks instead of
+ * the metrics, and `intro` instead of the summary where the summary would repeat the blocks.
  */
 export const EXPERIENCE = [
   {
@@ -93,6 +95,29 @@ export const EXPERIENCE = [
       { value: '90%', label: 'less audit time' },
       { value: '98.6%', label: 'recall on rare clauses' },
     ],
+    work: [
+      {
+        id: 'clause',
+        title: 'A clause finder for auditors',
+        line: 'Reads long loan agreements and pulls out the clauses auditors need. It first screens out the text that does not matter: 90%+ of it.',
+        value: '90%',
+        label: 'less audit time',
+      },
+      {
+        id: 'rare',
+        title: 'Catching rare clauses',
+        line: 'Fine-tuned DistilBERT with 20x more weight on rare legal clauses, so the uncommon ones are rarely missed.',
+        value: '98.6%',
+        label: 'recall on rare clauses',
+      },
+      {
+        id: 'filter',
+        title: 'Fewer false alarms',
+        line: 'A confidence cut-off drops weak matches before a person reviews them. Semantic search shows the closest clauses first.',
+        value: '95%+',
+        label: 'of false positives removed before review',
+      },
+    ],
     link: { slug: 'lma-clause', label: 'See the clause finder' },
   },
   {
@@ -105,7 +130,24 @@ export const EXPERIENCE = [
       'Multi-turn RAG chatbot (LangChain, all-MiniLM-L6-v2, FAISS) over 30+ client PDFs, with answers in under a second.',
       'Quantized StableLM Zephyr 3B from 6 GB to 2 GB so it runs on client laptops without a GPU.',
     ],
+    intro: ['A chatbot over client documents, and a smaller version of its language model that runs on laptops without a GPU.'],
     metrics: [],
+    work: [
+      {
+        id: 'pdfchat',
+        title: 'A chatbot over client PDFs',
+        line: 'Answers questions and follow-ups from the client documents, built with LangChain, all-MiniLM-L6-v2 and FAISS.',
+        value: '30+',
+        label: 'client PDFs, with answers in under a second',
+      },
+      {
+        id: 'shrink',
+        title: 'A model that fits a laptop',
+        line: 'Quantized StableLM Zephyr 3B so it runs on client laptops without a GPU.',
+        value: '6 GB to 2 GB',
+        label: 'model size after quantizing',
+      },
+    ],
     link: { slug: 'rag-chatbot', label: 'See the chatbot' },
   },
 ]
@@ -131,7 +173,7 @@ export default function ExperienceSection({ hasDemo = (slug) => demoSlugs.has(sl
                 <p className="exp-company">
                   {r.company}, {r.place}
                 </p>
-                {r.summary.map((s) => (
+                {(r.intro ?? r.summary).map((s) => (
                   <p key={s} className="exp-summary">
                     {s}
                   </p>

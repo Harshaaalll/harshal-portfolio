@@ -72,8 +72,10 @@ Done and pushed:
   the pointer on every page. It walks, sits, sleeps and can be petted, and the footer has a "Hide the kitten" switch.
 - Lifelike moving project pictures (`src/covers`, shared materials in `Frame.jsx`). `src/lib/motion/clock.js` moves only
   the ones on screen, 20 times a second; keep blur filters out of them, they are slow.
-- Experience page: the OTO job shows six work blocks (`WorkBlocks.jsx`, the `work` list in `ExperienceSection.jsx`),
-  each with a moving picture from `src/covers/work` (no lettering; words and numbers are real text below). Facts
+- Experience page: each job shows work blocks, six for OTO, three and two for the older jobs (`WorkBlocks.jsx`, the
+  `work` list in `ExperienceSection.jsx`),
+  each with a moving picture from `src/covers/work` (no lettering; words and numbers are real text below). Two blocks
+  per row on laptops (three when a job has exactly three), one on phones; shared drawing parts are in `src/covers/work/parts.jsx`. Facts
   come from the fact bank and Harshal's OTO work record (kept outside the repo). Never name lenders or colleagues,
   never claim money recovered or the whole agent.
 - Cricket AI (`src/demos/cricket-ai`): a blind replay of saved model output. Its repo is not public, so its numbers sit in

@@ -6,6 +6,11 @@ import SimPhones from './SimPhones.jsx'
 import PromptCut from './PromptCut.jsx'
 import ModelSwitch from './ModelSwitch.jsx'
 import AuditLock from './AuditLock.jsx'
+import ClauseClock from './ClauseClock.jsx'
+import RareFind from './RareFind.jsx'
+import FalseAlarms from './FalseAlarms.jsx'
+import PdfChat from './PdfChat.jsx'
+import ShrinkFit from './ShrinkFit.jsx'
 
 export const workCovers = {
   gate: GateStamp,
@@ -14,4 +19,9 @@ export const workCovers = {
   prompt: PromptCut,
   switch: ModelSwitch,
   audit: AuditLock,
+  clause: ClauseClock,
+  rare: RareFind,
+  filter: FalseAlarms,
+  pdfchat: PdfChat,
+  shrink: ShrinkFit,
 }
