@@ -134,7 +134,7 @@ const design = {
         { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio and a Monitor for pasted chats' },
         { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
         { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
-        { lead: 'Software tests', text: '1,030 web tests and 1,097 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Software tests', text: '1,057 web tests and 1,097 Python unit tests pass. These test the tool, not a bot.' },
         { lead: 'Live site', text: 'checked once a day by one script, with written steps for going back if it breaks' },
         { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],

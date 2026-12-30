@@ -10,7 +10,7 @@ export const readmeNumbers = {
   // github.com/Harshaaalll/sanwaad: README "Results", and the detail in its GUIDE.md
   sanwaad: ['1,200', '1,440', '1,080', '45%', '92%', '13%', '55%', '50%', '0.93', '0.79', '29', '23'],
   // github.com/Harshaaalll/Voice_Agent_Audit, "What it found in a real AI bot", "How it is tested", "Limits"
-  'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,030', '1,097', '20', '18', '9', '5', '8'],
+  'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,057', '1,097', '20', '18', '9', '5', '8'],
 }
 
 // Numbers from a project repo that is not public yet, read from its own notes (tag: 'PROJECT-NOTES').
