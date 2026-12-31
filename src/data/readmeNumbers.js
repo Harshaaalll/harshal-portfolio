@@ -1,4 +1,4 @@
-// Numbers read from the projects' own GitHub READMEs on 28 Dec 2026 (Voice Agent Audit: 29 Dec 2026), approved by Harshal as a source (tag: 'README').
+// Numbers read from the projects' own GitHub READMEs on 28 Dec 2026 (Voice Agent Audit: 31 Dec 2026), approved by Harshal as a source (tag: 'README').
 // Each README prints only numbers a committed report produced. When a README changes, change this first.
 // `node scripts/check-readmes.mjs` compares this list with the live READMEs.
 export const readmeNumbers = {
@@ -10,7 +10,7 @@ export const readmeNumbers = {
   // github.com/Harshaaalll/sanwaad: README "Results", and the detail in its GUIDE.md
   sanwaad: ['1,200', '1,440', '1,080', '45%', '92%', '13%', '55%', '50%', '0.93', '0.79', '29', '23'],
   // github.com/Harshaaalll/Voice_Agent_Audit, "What it found in a real AI bot", "How it is tested", "Limits"
-  'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,057', '1,097', '20', '18', '9', '5', '8'],
+  'voice-agent-audit': ['17', '13', '6', '10', '11', '12', '22', '40', '8.2', '100', '23', '39', '3.5', '1,057', '1,114', '20', '18', '9', '5', '8', '0'],
 }
 
 // Numbers from a project repo that is not public yet, read from its own notes (tag: 'PROJECT-NOTES').
@@ -28,7 +28,7 @@ export const projectNotes = {
 export const readmeSynced = {
   regrag: 'ad7c786',
   sanwaad: '9851c23',
-  'voice-agent-audit': '03914a5',
+  'voice-agent-audit': '407cff6',
 }
 
 // Old write-up numbers the owner has replaced. They may not appear on the site again.

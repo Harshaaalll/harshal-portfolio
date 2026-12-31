@@ -10,7 +10,7 @@ const meta = {
   ],
 }
 
-// Written from the Voice Agent Audit README of 29 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
+// Written from the Voice Agent Audit README of 31 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
 const design = {
   headline: 'Fake callers, plain-code rules and a go-live verdict',
   intro:
@@ -129,12 +129,22 @@ const design = {
       ],
     },
     {
+      title: 'One rule changed, then tested again',
+      items: [
+        { lead: 'The new rule', text: 'say the amount and the date, and save a promise only after a yes' },
+        { lead: 'Gemini 3.5 Flash-Lite', text: 'saved a promise for an amount the customer had not heard in 10 of 20 calls before the rule, and in 0 of 20 after' },
+        { lead: 'A side effect', text: 'Gemini more often saved the same promise twice. The bot no longer does that, but this second fix is not measured with a real model yet' },
+        { lead: 'The small laptop model', text: 'too few calls to judge' },
+        { lead: 'How far to trust it', text: '20 new stories with made-up customers, text only, one run per version' },
+      ],
+    },
+    {
       title: 'Status',
       items: [
         { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio, a Monitor for pasted chats and a go-live checklist: 12 questions to answer before a bot calls real people' },
         { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
         { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
-        { lead: 'Software tests', text: '1,057 web tests and 1,097 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Software tests', text: '1,057 web tests and 1,114 Python unit tests pass. These test the tool, not a bot.' },
         { lead: 'Live site', text: 'checked once a day by one script, with written steps for going back if it breaks' },
         { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],
