@@ -116,6 +116,17 @@ const design = {
       ],
     },
     {
+      title: 'Added since the first version',
+      items: [
+        { lead: 'Next-over model', text: 'predicts the next over for each bowler. On 30,230 overs from 871 unseen women’s T20Is, its error for a big over (eight runs or more) was 0.5673, against 0.6160 for an average-ball guess, and for a wicket 0.5911 against 0.6039 (log loss). It still expects too few big overs' },
+        { lead: 'Match simulator', text: 'plays a women’s T20I out ball by ball. On 803 unseen matches its first-innings total was off by 17.53 runs on average, against 18.95 for a simple guess. It did not beat the whole-XI model on win chance, so that model keeps that job' },
+        { lead: 'Interviewer agent', text: 'plain code picks the big moments of a match, an AI model writes one multiple-choice question, and code checks it. In a live match the cricket model’s number stays hidden until the person has answered. So far it has run on one replay only' },
+        { lead: 'Idea tester', text: 'a cricket idea in plain words becomes a test card, the card is locked, and matches from 2025 and 2026 decide once. Failed ideas stay in the log' },
+        { lead: 'Ideas tested so far', text: 'one held: a bowler who has bowled well today went for 0.30 fewer runs an over, on 947 men’s T20Is. Two ideas about slow days did not have enough data' },
+        { lead: 'First live match', text: 'one women’s T20I was followed live at saved moments, with scores read by hand. One match proves nothing, so no score is claimed from it' },
+      ],
+    },
+    {
       title: 'Limits',
       items: [
         { lead: 'India alone', text: 'the error fell from 0.474 to 0.457 on 141 matches, too few to be sure' },
