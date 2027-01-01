@@ -23,9 +23,6 @@ Owner: Harshal Bhambhani, AI engineer. The goal of this site is to get shortlist
    picks what to improve from it. It must read well on a phone.
 8. **Use the small agent team** in `docs/TEAM.md`: product manager and designer debate big choices, the tester checks
    every change. Small fixes skip the debate.
-9. **At most 15 commits a day in total, across all of Harshal's projects** (India time). If there is more work,
-   hold it and spread the commits over the next days, on their real dates. Until then, show Harshal a local live demo
-   of each round. Count first: `bash ~/.claude/commits-today.sh`.
 
 ## Honesty rules for the content
 
