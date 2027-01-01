@@ -10,11 +10,11 @@ const meta = {
   ],
 }
 
-// Written from the Voice Agent Audit README of 31 Dec 2026; numbers are listed in src/data/readmeNumbers.js.
+// Written from the Voice Agent Audit README of 1 Jan 2027; numbers are listed in src/data/readmeNumbers.js.
 const design = {
   headline: 'Fake callers, plain-code rules and a go-live verdict',
   intro:
-    'Fake callers chat with a loan-reminder bot, 13 rules check what it said and did, and each run ends in a Green, Yellow or Red answer: is it ready to go live? It is text only, and all data is synthetic.',
+    'Fake callers chat with a loan-reminder bot, 13 rules check what it said and did, and each run ends in a Green, Yellow or Red answer: is it ready to go live? The calls are text only, and all data is synthetic.',
   tldr: {
     problem:
       'A loan-reminder bot can sound polite and still tell a stranger how much someone owes, or say "I have noted your promise" **when it saved nothing**. Reading a few chats by hand misses this.',
@@ -139,12 +139,23 @@ const design = {
       ],
     },
     {
+      title: 'How often is a detail misheard?',
+      items: [
+        { lead: 'The test', text: 'a computer voice said 1,008 made-up sentences with an amount, a date or a time, and a small free speech program wrote down what it heard' },
+        { lead: 'Clear sound', text: '895 of 1,008 were right, and 17 came out as another, real-looking value' },
+        { lead: 'Phone-like sound', text: '817 of 1,008 were right, and 51 came out as another value. With either sound, the rest could not be read' },
+        { lead: 'The weak word', text: '"lakh" was heard right in only 16 of 80 sentences, even with clear sound' },
+        { lead: 'How far to trust it', text: 'computer voices only, so this says nothing about real calls. A few sentences used odd wording on purpose ("eighty hundred"), and they make half of the wrong amounts' },
+      ],
+    },
+    {
       title: 'Status',
       items: [
         { lead: 'Live', text: 'a web app with a Test Studio, a Bot Studio, a Monitor for pasted chats and a go-live checklist: 12 questions to answer before a bot calls real people' },
         { lead: 'On the command line', text: 'a practice bot driven by a real language model (local or Gemini), and 12 scripted calls against your own bot' },
+        { lead: 'On your own computer', text: 'a talking page for the practice bot: tap, speak, correct what was heard, send, and the answer is read aloud. English only. The live Voice Agent Audit web app never uses the microphone' },
         { lead: 'Planned', text: 'checking the AI judge against human labels; there are none so far' },
-        { lead: 'Software tests', text: '1,057 web tests and 1,114 Python unit tests pass. These test the tool, not a bot.' },
+        { lead: 'Software tests', text: '1,057 web tests and 1,490 Python unit tests pass. These test the tool, not a bot.' },
         { lead: 'Live site', text: 'checked once a day by one script, with written steps for going back if it breaks' },
         { lead: 'Stack', text: 'Python, pydantic, pytest, mypy, TypeScript, React, Vite, Vitest, GitHub Actions, Docker' },
       ],
